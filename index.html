@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="nl" data-kleur="lavendel">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#7048e8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Doorstroom">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Doorstroomtrainer</title>
+<meta name="claude:search" content="Vrolijke oefenapp voor groep 8 ter voorbereiding op de doorstroomtoets (26 januari 2027). Doel kiezen (mavo, havo, vwo), instaptoets in drie delen met uitleg na elk deel, dagelijks oefenen met gespreide herhaling, eindeloze kale sommen en werkwoordvragen, twee Cito-metingen als antwoordblad, en een oudersweergave met referentieniveaus.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE playful and warm for a 12-year-old, never childish; encouraging, no levels or jargon for her
+   IDEA a personal sticker-notebook: her own colour, a cat buddy who talks, answer bubbles like the real toets
+   PICTURE the cat buddy with a speech bubble on a coloured band, the goal staircase beneath
+   COLOUR she picks: lavendel, koraal, mint or oceaan; rekenen blue, lezen green, taal orange as in school
+   TYPE Fredoka (rounded) for headings, Atkinson Hyperlegible for reading
+   LAYOUT laptop: hero band with buddy + greeting, then goal stairs, part cards in a row; phone: stacked */
+:root{color-scheme:light dark;--acc:light-dark(#7048e8,#b197fc);--tint:light-dark(#f3efff,#1d1733);--deep:light-dark(#4b2bb5,#d0bfff);--bg:light-dark(#ffffff,#110f1a);--ink:light-dark(#1e1b2e,#ece9f6);--soft:light-dark(#625d76,#a8a2bd);--line:light-dark(#e4e0ef,#2d2840);--panel:light-dark(#faf9fd,#191626);--rek:light-dark(#1f6fd6,#5c9cff);--lez:light-dark(#178a48,#3fc47b);--taal:light-dark(#d97a00,#ffad3d);--ok:light-dark(#178a48,#3fc47b);--mid:light-dark(#d97a00,#ffad3d);--bad:light-dark(#d6336c,#ff6b9b);--star:#ffc12e}
+:root[data-kleur=koraal]{--acc:light-dark(#e8590c,#ff922b);--tint:light-dark(#fff0e8,#2a1a12);--deep:light-dark(#b8420a,#ffc078)}
+:root[data-kleur=mint]{--acc:light-dark(#0c8f6b,#38d9a9);--tint:light-dark(#e6f8f1,#10241e);--deep:light-dark(#087055,#96f2d7)}
+:root[data-kleur=oceaan]{--acc:light-dark(#1c7ed6,#4dabf7);--tint:light-dark(#e7f3ff,#0f1d2c);--deep:light-dark(#1864ab,#a5d8ff)}
+:root[data-kleur=roze]{--acc:light-dark(#d6336c,#f783ac);--tint:light-dark(#fff0f6,#2b1420);--deep:light-dark(#a61e4d,#fcc2d7)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance;font-weight:600}
+h1{font-size:clamp(32px,5vw,46px)}
+h2{font-size:clamp(23px,3vw,29px)}
+h3{font-size:20px}
+p{margin:.4em 0}
+a{color:var(--deep)}
+.hero{background:var(--tint);border-bottom:4px solid var(--acc)}
+.wrap{max-width:1140px;margin:0 auto;padding:clamp(18px,3.5vw,40px) max(4vw,16px)}
+.herogrid{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px 26px;align-items:center}
+.buddy{width:clamp(96px,14vw,150px);height:auto;display:block}
+.bubble{position:relative;background:var(--bg);border:3px solid var(--acc);border-radius:22px;padding:14px 18px;font-size:clamp(17px,2vw,20px);max-width:620px}
+.bubble::before{content:"";position:absolute;left:-14px;top:38%;border:12px solid transparent;border-right-color:var(--acc);border-left:0}
+.bubble b{color:var(--deep)}
+.hero .nav{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+button{font:inherit;font-weight:700;cursor:pointer;border-radius:999px;border:2.5px solid var(--acc);background:var(--bg);color:var(--deep);padding:10px 20px;min-height:46px}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+:root[data-theme=dark] button.pri{color:#140f22}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) button.pri{color:#140f22}}
+button.ghost{border-color:var(--line);color:var(--ink)}
+button.link{border:0;background:none;color:var(--soft);font-weight:400;text-decoration:underline;padding:8px;min-height:44px}
+button:focus-visible,input:focus-visible,.opt:focus-within,.bub-btn:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+input[type=text]{font:inherit;font-size:18px;padding:10px 14px;border:2.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);min-height:48px;width:min(320px,100%)}
+input[type=text]:focus{border-color:var(--acc)}
+section{margin-top:34px}
+.stairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;margin:16px 0 0;max-width:720px}
+.step{border:3px solid var(--line);border-radius:20px 20px 8px 8px;background:var(--panel);padding:14px;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;color:var(--ink);font-weight:400}
+.step b{font-family:Fredoka,sans-serif;font-size:clamp(20px,2.6vw,26px);font-weight:600}
+.step small{color:var(--soft);font-size:14px;line-height:1.3}
+.step.on{border-color:var(--acc);background:var(--acc);color:#fff}
+.step.on small{color:#fff;opacity:.9}
+:root[data-theme=dark] .step.on,:root[data-theme=dark] .step.on small{color:#140f22}
+.step:nth-child(1){height:110px}.step:nth-child(2){height:145px}.step:nth-child(3){height:180px}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.part{border:3px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.part .ic{width:46px;height:46px;border-radius:14px;background:var(--c);color:#fff;display:grid;place-items:center;font:700 22px Fredoka,sans-serif}
+.part .meta{color:var(--soft);font-size:15px}
+.part.done{border-color:var(--c)}
+.bar{height:12px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c,var(--acc));border-radius:8px}
+.part .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.sticker{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--c)}
+.cito{border:3px dashed var(--acc);border-radius:20px;padding:18px;margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--tint)}
+.cito .btns{display:flex;flex-wrap:wrap;gap:8px}
+.meters{display:grid;gap:14px;margin-top:14px}
+.meter{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:14px;align-items:center}
+.meter .nm{font-weight:700}
+.meter .bar{height:22px}
+.meter .v{font:600 19px Fredoka,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:14px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.sw{width:46px;height:46px;border-radius:50%;padding:0;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--line)}
+.sw.on{box-shadow:0 0 0 3px var(--ink)}
+.note{color:var(--soft);font-size:14px}
+.foot{margin-top:40px;padding-top:14px;border-top:2px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+/* test */
+.tq{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.tq.read{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.text{border:3px solid var(--line);border-radius:18px;padding:16px 20px;background:var(--panel);max-height:74vh;overflow:auto;position:sticky;top:12px}
+.text summary{cursor:pointer;margin-bottom:8px;min-height:32px}
+.text p{margin:0 0 .8em}
+.text .al{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--line);font-size:12px;font-weight:700;margin-right:6px}
+.text table{border-collapse:collapse;margin:.5em 0;font-size:16px}
+.text td{padding:3px 10px 3px 0;vertical-align:top}
+.qbox{display:flex;flex-direction:column;gap:16px}
+.qhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.qnum{font:600 16px Fredoka,sans-serif;color:#fff;background:var(--c);border-radius:20px;padding:5px 14px}
+.qhead .bar{flex:1 1 160px;max-width:340px}
+.mini{width:52px;height:auto;flex:none}
+.qtext{font-size:20px;line-height:1.5}
+.qtext table{border-collapse:collapse;font-size:17px;margin:.4em 0}
+.qtext td,.qtext th{border:1px solid var(--line);padding:4px 10px;text-align:right}
+.qtext th{background:var(--panel)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;border:3px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;font-size:18px;background:var(--bg)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .bub{flex:none;width:30px;height:30px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center;font:700 14px Fredoka,sans-serif}
+.opt.sel{border-color:var(--acc);background:var(--tint)}
+.opt.sel .bub{background:var(--acc);border-color:var(--acc);color:#fff}
+.ans{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:20px}
+.say{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.gap{font-size:20px;background:var(--panel);border-radius:14px;padding:12px 14px}
+.navrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.navrow .r{display:flex;gap:10px;flex-wrap:wrap}
+.hidden{display:none!important}
+/* cito answer sheet */
+.sheet{display:grid;gap:0;margin-top:14px;border:3px solid var(--line);border-radius:18px;overflow:hidden}
+.srow{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.srow:nth-child(even){background:var(--panel)}
+.srow .n{font:700 18px Fredoka,sans-serif;color:var(--c)}
+.bubs{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bub-btn{width:44px;height:44px;border-radius:50%;border:2.5px solid var(--ink);background:var(--bg);color:var(--ink);padding:0;font:700 16px Fredoka,sans-serif;min-height:0}
+.bub-btn.on{background:var(--ink);color:var(--bg)}
+.srow input[type=text]{width:min(240px,100%)}
+.srow .res{grid-column:2;font-size:15px}
+.srow .res.ok{color:var(--ok);font-weight:700}
+.srow .res.no{color:var(--bad);font-weight:700}
+.srow .ex{grid-column:2;font-size:15px;background:var(--tint);border-radius:10px;padding:6px 10px}
+/* results */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:16px}
+.focus{border:3px solid var(--acc);border-radius:20px;padding:16px 20px;background:var(--tint)}
+.focus ol{margin:.4em 0 0;padding-left:1.3em}
+.focus li{margin:.35em 0}
+.dom{margin-top:30px}
+.dom h2{display:flex;align-items:center;gap:10px}
+.dom h2::before{content:"";width:16px;height:16px;border-radius:5px;background:var(--c)}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.stars{white-space:nowrap;font-size:22px;letter-spacing:2px}
+.stars .on{color:var(--star)}
+.stars .off{color:var(--line)}
+.trow .sub{display:block;color:var(--soft);font-size:14px}
+/* parent view */
+.rulers{margin-top:20px;display:grid;gap:16px}
+.ruler{display:grid;grid-template-columns:150px minmax(0,1fr) 140px;gap:14px;align-items:center}
+.ruler .nm{font-weight:700}
+.ruler .est{font:600 17px Fredoka,sans-serif;text-align:right;white-space:nowrap}
+.track{position:relative;height:28px;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.track .fill{position:absolute;inset:0 auto 0 0;background:var(--c);border-radius:5px 0 0 5px}
+.track .mk{position:absolute;top:-19px;font-size:12px;color:var(--soft);transform:translateX(-50%)}
+.track .tick{position:absolute;top:0;bottom:0;width:2px;background:var(--line)}
+.track .flag{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--bad)}
+.ptable{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.ptable th,.ptable td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+.ptable td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.dot.g{background:var(--ok)}.dot.o{background:var(--mid)}.dot.r{background:var(--bad)}
+.scroll{overflow-x:auto}
+.rv{border-bottom:1px solid var(--line);padding:12px 0}
+.rv .res{font-weight:700}
+.rv .res.ok{color:var(--ok)}.rv .res.no{color:var(--bad)}
+.rv .ex{background:var(--tint);border-radius:12px;padding:8px 12px;margin-top:6px}
+.modal{position:fixed;inset:0;background:color-mix(in srgb,#000 45%,transparent);display:grid;place-items:center;padding:16px;z-index:9}
+.modal>div{background:var(--bg);border-radius:20px;padding:22px;max-width:460px;width:100%}
+.modal .r{display:flex;gap:10px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+textarea{width:100%;min-height:200px;font:14px/1.4 ui-monospace,monospace;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:8}
+.confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:3px;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){.confetti{display:none}}
+@media(max-width:900px){.tq.read{grid-template-columns:minmax(0,1fr)}.text{position:static;max-height:none}}
+@media(max-width:720px){.herogrid{grid-template-columns:auto minmax(0,1fr)}.hero .nav{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.bubble::before{display:none}.parts{grid-template-columns:minmax(0,1fr)}.cito{grid-template-columns:minmax(0,1fr)}.meter{grid-template-columns:minmax(0,1fr) auto}.meter .bar{grid-column:1/-1;grid-row:2}.ruler{grid-template-columns:minmax(0,1fr) auto}.ruler .track{grid-column:1/-1;grid-row:2}.step small{display:none}.step:nth-child(1){height:80px}.step:nth-child(2){height:100px}.step:nth-child(3){height:120px}}
+@media(prefers-reduced-motion:no-preference){.bar i,.track .fill{transition:width .5s ease}.buddy .tail{transform-origin:20px 150px;animation:wag 3s ease-in-out infinite}}
+@keyframes wag{0%,100%{transform:rotate(0)}50%{transform:rotate(8deg)}}
+/* oefenen */
+.todo{border:3px solid var(--acc);border-radius:22px;padding:20px 22px;background:var(--tint);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.todo .btns{display:flex;gap:10px;flex-wrap:wrap}
+button.big{font-size:20px;padding:14px 30px;min-height:56px}
+button.small{padding:4px 12px;min-height:36px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{display:inline-block;background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700;width:fit-content}
+.chip.ok{border-color:var(--ok);color:var(--ok)}
+.fb{border-radius:16px;padding:14px 16px;border:3px solid}
+.fb.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--bg))}
+.fb.no{border-color:var(--mid);background:color-mix(in srgb,var(--mid) 10%,var(--bg))}
+.fb .ex{margin-top:8px}
+.lvlup{margin-top:10px;font-weight:700;color:var(--deep)}
+.tr-r{display:flex;gap:10px;align-items:center}
+.text ol.lines{margin:0;padding-left:2.4em}
+.text ol.lines li{margin:0 0 .15em}
+.text ol.lines li::marker{color:var(--soft);font-size:13px}
+/* metingen */
+.metingen{display:grid;gap:12px;margin-top:14px}
+.meting{border:3px dashed var(--acc);border-radius:20px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--tint)}
+.meting .btns{display:flex;flex-wrap:wrap;gap:8px}
+.meting.locked{border-color:var(--line);background:var(--panel)}
+.lockico{font-size:26px}
+.ptable .sub{display:block;color:var(--soft);font-size:13px}
+@media(max-width:720px){.todo,.meting{grid-template-columns:minmax(0,1fr)}.trow{grid-template-columns:minmax(0,1fr)}}
+/* welkom */
+.welcome{min-height:100vh;background:var(--tint)}
+.wgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:start;max-width:900px;padding-top:clamp(24px,6vh,70px)}
+.welcome .buddy{width:clamp(110px,18vw,190px)}
+.wcard{background:var(--bg);border:3px solid var(--acc);border-radius:26px;padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;gap:14px}
+.wcard .bubble{border-width:0;padding:0;background:none;font-size:clamp(18px,2.2vw,22px)}
+.wcard .bubble::before{display:none}
+.wfield input[type=text]{font-size:22px;width:min(380px,100%);margin-top:6px}
+.wdots{display:flex;gap:6px}
+.wdots i{width:34px;height:8px;border-radius:4px;background:var(--line)}
+.wdots i.on{background:var(--acc)}
+.wlist{margin:.2em 0;padding-left:1.2em}
+.wlist li{margin:.35em 0}
+@media(max-width:620px){.wgrid{grid-template-columns:minmax(0,1fr)}.welcome .buddy{width:96px}}
+/* pincode */
+.pinrow{display:flex;gap:16px;flex-wrap:wrap}
+input.pin{font:700 26px Fredoka,sans-serif;letter-spacing:.4em;text-align:center;width:150px;padding:8px 10px;border:2.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);margin-top:6px}
+input.pin:focus{border-color:var(--acc);outline:3px solid var(--deep);outline-offset:2px}
+.pinmsg{color:var(--bad);font-weight:700;min-height:1.4em;margin:.5em 0 0}
+/* app op de telefoon */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+button{touch-action:manipulation}
+.mcat,.seg,.togo,.tabbar{display:none}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:2px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;gap:4px}
+.tabbar button{flex:1;max-width:160px;border:0;background:none;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 13px Fredoka,sans-serif;color:var(--soft);padding:4px;border-radius:16px}
+.tabbar svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.tabbar button.on{color:var(--deep)}
+.tabbar button.on svg{fill:var(--tint)}
+.seg{background:var(--panel);border-radius:999px;padding:4px;gap:4px;position:sticky;top:0;z-index:3}
+.seg button{flex:1;border:0;min-height:42px;background:none;color:var(--soft)}
+.seg button.on{background:var(--bg);color:var(--deep);box-shadow:0 0 0 2.5px var(--acc)}
+.speak{width:84px;height:84px;border-radius:50%;padding:0;min-height:0;background:var(--taal);border-color:var(--taal);color:#fff;display:grid;place-items:center;flex:none}
+.speak svg{width:44px;height:44px}
+.dcard{margin-top:14px;border:3px solid var(--line);border-radius:22px;padding:14px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.dic{width:50px;height:50px;border-radius:15px;background:var(--taal);color:#fff;display:grid;place-items:center}
+.dic svg{width:30px;height:30px}
+.intro{background:var(--tint);border-radius:14px;padding:12px 14px}
+@media(max-width:900px){
+  body.tabs{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .tabbar{display:flex}
+  .wrap{padding-top:14px}
+  section{margin-top:26px}
+  .hero h1,.hero .nav{display:none}
+  .hero .wrap{padding-top:12px;padding-bottom:12px}
+  .hero .herogrid{gap:12px}
+  .hero .buddy{width:62px}
+  .hero .bubble{margin-top:0!important;font-size:16px;padding:10px 14px;border-width:2.5px}
+  .hero.qv{display:none}
+  .mcat{display:block;width:36px}
+  .qhead{position:sticky;top:0;z-index:3;background:var(--bg);padding:8px 0;flex-wrap:nowrap}
+  .qhead .qnum{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .qhead .bar{flex:1 1 60px}
+  .qhead>b{display:none}
+  .qtext{font-size:18px}
+  .navrow.act{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));z-index:3;background:var(--bg);padding:10px 0;flex-wrap:nowrap}
+  .navrow.act .wide{display:none}
+  .navrow.act .r{flex:1;flex-wrap:nowrap}
+  .navrow.act .r button{flex:1;padding:10px 12px}
+  .navrow.act #back{padding:10px 16px}
+  .tq.read .seg{display:flex}
+  .tq.read[data-rt=tekst] .qbox,.tq.read[data-rt=vraag] .text{display:none}
+  .togo{display:block;width:100%;margin-top:16px}
+  .say{flex-direction:column;text-align:center}
+  .todo{padding:18px;grid-template-columns:minmax(0,1fr)}
+  .todo .btns button{width:100%}
+  .dcard{grid-template-columns:auto minmax(0,1fr)}
+  .dcard>button{grid-column:1/-1}
+  .modal{align-items:end;padding:0}
+  .modal>div{border-radius:22px 22px 0 0;padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+}
+@media(min-width:600px) and (max-width:900px){
+  .wrap{max-width:760px}
+  .hero .buddy{width:80px}
+  .hero .bubble{font-size:18px}
+  .qtext{font-size:20px}
+  .parts{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:380px){
+  body{font-size:16px}
+  .qtext{font-size:17px}
+  .opt{padding:10px 12px;font-size:16px;gap:10px}
+  .navrow.act .r button{padding:10px 8px;font-size:15px}
+  .tabbar button{font-size:12px}
+  .stairs{gap:8px}
+  .step{padding:10px}
+}
+#saymsg .tip{display:block;margin-top:6px}
+</style>
+</head>
+<body>
+<div id="app"><div class="wrap"><h1>Doorstroomtrainer</h1><p>De app wordt geladen…</p></div></div>
+<div id="modal"></div>
+<script>
+{
+/* ---------- ROUTES (minimaal mavo) ---------- */
+const ROUTES = {
+  gt:{name:'Mavo',sub:'vmbo-gt',lvl:{rek:'1F+',lez:'2F',taal:'2F'},green:.8,flag:{rek:70,lez:100,taal:100}},
+  havo:{name:'Havo',sub:'een stap hoger',lvl:{rek:'1S',lez:'2F',taal:'2F'},green:.85,flag:{rek:100,lez:100,taal:100}},
+  vwo:{name:'Vwo',sub:'de hoogste',lvl:{rek:'1S',lez:'2F',taal:'2F'},green:.95,flag:{rek:100,lez:100,taal:100}}
+};
+const DOMS = {
+  rek:{name:'Rekenen',c:'var(--rek)',hi:'1S',min:30,ic:'±',badge:'Rekenheld'},
+  lez:{name:'Lezen',c:'var(--lez)',hi:'2F',min:30,ic:'Aa',badge:'Leeskampioen'},
+  taal:{name:'Taalverzorging',c:'var(--taal)',hi:'2F',min:25,ic:'✎',badge:'Taaltopper'}
+};
+const TOPICS = {
+  rek:{getal:'Getallen en afronden',bew:'Vermenigvuldigen en delen',komma:'Kommagetallen',breuk:'Breuken',proc:'Procenten',verh:'Verhoudingen en schaal',maat:'Maten omrekenen',opp:'Omtrek, oppervlakte en inhoud',tijd:'Tijd en kalender',geld:'Geld en prijzen',graf:'Tabellen en grafieken',neg:'Negatieve getallen en volgorde van bewerkingen'},
+  lez:{hoofd:'Hoofdgedachte en titel',zoek:'Informatie opzoeken',verwijs:'Verwijswoorden',woord:'Woordbetekenis en beeldspraak',signaal:'Signaalwoorden en verbanden',doel:'Doel van de schrijver en tekstsoort',feit:'Feit of mening',opbouw:'Opbouw van de tekst',concl:'Conclusies trekken'},
+  taal:{komma:'Komma’s',aanhaal:'Aanhalingstekens (directe rede)',teken:'Hoofdletters en eindtekens',ttt:'Werkwoorden: tegenwoordige tijd',vtt:'Werkwoorden: verleden tijd',vd:'Voltooid deelwoord',spel:'Spelling (geen werkwoorden)',zin:'Zinsbouw'}
+};
+const THEMES = {lavendel:'#7048e8',roze:'#d6336c',koraal:'#e8590c',mint:'#0c8f6b',oceaan:'#1c7ed6'};
+
+/* ---------- TEKSTEN (eigen teksten) ---------- */
+const TEXTS = {
+A:{title:'Tekst 1 · Zaterdag in het asiel',body:[
+'Elke zaterdag fiets ik naar dierenasiel De Pootafdruk. Ik ben daar vrijwilliger, samen met mijn buurmeisje Yara. Om negen uur beginnen we met schoonmaken. Dat is niet het leukste werk, maar het moet wel gebeuren. De hokken van de katten moeten elke dag fris zijn, anders worden de dieren ziek.',
+'Daarna mogen we met de honden wandelen. Mijn favoriet is Bo, een oude labrador met een grijze snuit. Hij loopt langzaam, maar hij kwispelt altijd als hij ons ziet. Bo woont al acht maanden in het asiel. Volgens de verzorgers willen de meeste mensen liever een jonge hond. Dat vind ik jammer, want oude honden zijn vaak juist rustig en lief.',
+'Om twaalf uur drinken we thee met de verzorgers. Dan vertellen ze welke dieren een nieuw baasje hebben gevonden. Vorige week was dat poes Mila. Yara moest bijna huilen van blijdschap.',
+'Ik hoop dat Bo ook snel een thuis vindt. Daarom heb ik een poster over hem gemaakt. Die hangt nu bij de supermarkt.']},
+B:{title:'Tekst 2 · Zwembad De Golf',html:`<p><b>Openingstijden</b></p><table>
+<tr><td>maandag t/m vrijdag</td><td>07.00 – 21.00 uur<br><span class="note">banenzwemmen tot 09.00 uur</span></td></tr>
+<tr><td>zaterdag</td><td>09.00 – 17.00 uur</td></tr>
+<tr><td>zondag</td><td>10.00 – 16.00 uur</td></tr></table>
+<p><b>Golfslagbad-feest!</b> Elke woensdag van 14.00 tot 16.00 uur. Alleen voor kinderen tot en met 12 jaar, onder begeleiding van een volwassene.</p>
+<p><b>Prijzen</b></p><table>
+<tr><td>kind (4 t/m 12 jaar)</td><td>€ 4,50</td></tr>
+<tr><td>tiener (13 t/m 17 jaar)</td><td>€ 5,50</td></tr>
+<tr><td>volwassene</td><td>€ 6,75</td></tr>
+<tr><td>10-badenkaart volwassene</td><td>€ 60,00</td></tr></table>
+<p><b>Let op:</b> in de herfstvakantie is het zwembad op maandag gesloten voor onderhoud.</p>`},
+C:{title:'Tekst 3 · Waarom tieners ’s avonds niet moe zijn',body:[
+'Veel ouders klagen dat hun kinderen in de puberteit ’s avonds niet naar bed willen en ’s ochtends niet uit bed komen. Ze denken vaak dat hun kind lui is of te lang op de telefoon zit. Toch is dat niet de belangrijkste oorzaak.',
+'In ons lichaam zit een soort klok die bepaalt wanneer we slaperig worden. Die biologische klok werkt met een stofje: melatonine. Zodra het donker wordt, maakt je lichaam melatonine aan en word je moe. Bij tieners begint het lichaam dit stofje ongeveer twee uur later te maken dan bij kinderen en volwassenen. Daardoor worden ze pas laat in de avond slaperig.',
+'Scholen beginnen echter meestal al om half negen. Tieners slapen daardoor vaak te kort. Dat heeft gevolgen: wie te weinig slaapt, kan zich slechter concentreren en onthoudt minder goed wat hij heeft geleerd.',
+'Sommige scholen in het buitenland laten de lessen daarom later beginnen. De eerste resultaten zijn positief: de leerlingen komen minder vaak te laat en halen gemiddeld iets hogere cijfers.',
+'Toch kunnen tieners ook zelf iets doen. Het licht van een telefoonscherm remt de aanmaak van melatonine. Wie het laatste uur voor het slapen geen scherm gebruikt, valt dus sneller in slaap.']},
+D:{title:'Tekst 4 · Huiswerk in groep 8? Ja graag!',body:[
+'Moet groep 8 huiswerk krijgen? Ik vind van wel.',
+'Op de middelbare school krijg je bijna elke dag huiswerk. Wie in groep 8 al leert plannen, heeft het daarna een stuk makkelijker. Mijn neef zat vorig jaar in de brugklas en wist niet hoe hij zijn huiswerk moest verdelen. Hij haalde daardoor in het begin veel onvoldoendes.',
+'Daarnaast blijft wat je leert beter hangen als je het thuis nog een keer herhaalt. Onderzoekers noemen dat ‘gespreid leren’: een beetje oefenen op verschillende dagen werkt beter dan alles in één keer.',
+'Natuurlijk zeggen sommige kinderen dat ze na school moe zijn en ook tijd willen voor sport en vrienden. Dat begrijp ik. Daarom pleit ik niet voor uren huiswerk, maar voor een kwartier per dag. Dat past bijna altijd in je middag.',
+'Kortom: een beetje huiswerk in groep 8 is een goede voorbereiding op de middelbare school. Juffen en meesters, geef ons dat kwartier!']}
+};
+
+/* ---------- INSTAPTOETS ---------- */
+const Q = [
+{id:'r1',d:'rek',t:'getal',l:'1F',f:'kaal',p:'getal',q:'Rond <b>4 768</b> af op honderdtallen.',o:['4 700','4 800','4 770','5 000'],a:1,e:'Kijk naar het cijfer rechts van de honderdtallen: 6. Dat is 5 of meer, dus je rondt naar boven af: 4 800.'},
+{id:'r2',d:'rek',t:'getal',l:'1F',f:'context',p:'getal',q:'Bij een voetbalwedstrijd zijn <b>38 452</b> toeschouwers. In de krant staat het aantal afgerond op duizendtallen. Welk getal staat in de krant?',o:['38 000','38 500','39 000','40 000'],a:0,e:'Rechts van de duizendtallen staat een 4. Dat is minder dan 5, dus naar beneden: 38 000.'},
+{id:'r3',d:'rek',t:'getal',l:'1S',q:'Welk getal ligt precies in het midden tussen <b>2,4</b> en <b>3</b>?',o:['2,6','2,65','2,7','2,8'],a:2,e:'Het verschil is 0,6. De helft daarvan is 0,3. 2,4 + 0,3 = 2,7.'},
+{id:'r4',d:'rek',t:'bew',l:'1F',f:'kaal',p:'bew',q:'864 : 24 =',a:['36'],e:'Tip: 24 × 30 = 720. Dan blijft er 144 over, en 24 × 6 = 144. Samen 30 + 6 = 36.'},
+{id:'r5',d:'rek',t:'bew',l:'1F',f:'context',p:'bew',q:'Een bakker verdeelt 864 koekjes over zakjes. In elk zakje gaan 24 koekjes. Hoeveel zakjes kan hij vullen?',a:['36'],u:'zakjes',e:'Dit is een deelsom: 864 : 24 = 36 zakjes.'},
+{id:'r6',d:'rek',t:'bew',l:'1F',q:'Er gaan 230 mensen mee op schoolreis. In één bus passen 50 mensen. Hoeveel bussen zijn er minstens nodig?',a:['5'],u:'bussen',e:'230 : 50 = 4 rest 30. Die 30 mensen moeten ook mee, dus je hebt een vijfde bus nodig: 5 bussen.'},
+{id:'r7',d:'rek',t:'bew',l:'1S',q:'Een printer print 18 bladzijden per minuut. Hoeveel minuten heeft hij nodig voor 1 000 bladzijden? Rond af op hele minuten.',a:['56'],u:'minuten',e:'1 000 : 18 ≈ 55,6. Afgerond is dat 56 minuten.'},
+{id:'r8',d:'rek',t:'komma',l:'1F',f:'kaal',p:'komma',q:'3,75 + 2,6 =',a:['6,35'],e:'Zet de komma’s onder elkaar: 3,75 + 2,60 = 6,35. Let op: 2,6 is hetzelfde als 2,60.'},
+{id:'r9',d:'rek',t:'komma',l:'1F',f:'context',p:'komma',q:'Lisa koopt een schrift van € 2,45 en een pen van € 1,80. Ze betaalt met een briefje van € 10. Hoeveel krijgt ze terug?',pre:'€',a:['5,75'],e:'Samen kost het € 2,45 + € 1,80 = € 4,25. Terug: € 10 − € 4,25 = € 5,75.'},
+{id:'r10',d:'rek',t:'komma',l:'1S',q:'0,4 × 0,3 =',a:['0,12'],e:'4 × 3 = 12. Er staan samen twee cijfers achter de komma (0,<b>4</b> en 0,<b>3</b>), dus 0,12.'},
+{id:'r11',d:'rek',t:'breuk',l:'1F',f:'kaal',p:'breuk',q:'<sup>1</sup>/<sub>2</sub> + <sup>1</sup>/<sub>3</sub> = <span class="note">(schrijf als breuk, bijvoorbeeld 3/4)</span>',a:['5/6'],e:'Maak de noemers gelijk: 1/2 = 3/6 en 1/3 = 2/6. Dan 3/6 + 2/6 = 5/6.'},
+{id:'r12',d:'rek',t:'breuk',l:'1F',f:'context',p:'breuk',q:'Sem eet <sup>1</sup>/<sub>4</sub> van een pizza. Noor eet <sup>3</sup>/<sub>8</sub> van dezelfde pizza. Welk deel van de pizza hebben ze samen opgegeten?',o:['4/12','4/8','5/8','1/2'],a:2,e:'1/4 = 2/8. Dan 2/8 + 3/8 = 5/8. Je mag tellers en noemers niet zomaar optellen (4/12 is fout).'},
+{id:'r13',d:'rek',t:'breuk',l:'1F',q:'Een klas heeft 28 leerlingen. <sup>3</sup>/<sub>4</sub> van de klas komt met de fiets naar school. Hoeveel leerlingen komen met de fiets?',a:['21'],u:'leerlingen',e:'1/4 van 28 is 28 : 4 = 7. Dan is 3/4 gelijk aan 3 × 7 = 21.'},
+{id:'r14',d:'rek',t:'breuk',l:'1S',q:'Welke breuk is het grootst?',o:['3/5','5/8','2/3','7/12'],a:2,e:'Maak er kommagetallen van: 3/5 = 0,6; 5/8 = 0,625; 2/3 ≈ 0,667; 7/12 ≈ 0,583. 2/3 is het grootst.'},
+{id:'r15',d:'rek',t:'proc',l:'1F',f:'kaal',p:'proc',q:'25% van 80 =',a:['20'],e:'25% is hetzelfde als 1/4. 80 : 4 = 20.'},
+{id:'r16',d:'rek',t:'proc',l:'1F',f:'context',p:'proc',q:'Een spijkerbroek kost € 60. Je krijgt 20% korting. Hoeveel moet je betalen?',o:['€ 12','€ 40','€ 48','€ 50'],a:2,e:'10% van € 60 is € 6, dus 20% is € 12. Je betaalt € 60 − € 12 = € 48. Let op: € 12 is de korting, niet de prijs!'},
+{id:'r17',d:'rek',t:'proc',l:'1S',q:'Een fiets kostte € 400. Nu kost hij € 340. Hoeveel procent korting is dat?',a:['15'],u:'%',e:'De korting is € 60. 60 van de 400 = 60/400 = 15/100 = 15%.'},
+{id:'r18',d:'rek',t:'verh',l:'1F',f:'kaal',p:'verh',q:'Vul in: 4 staat tot 6 als 10 staat tot …',a:['15'],e:'Van 4 naar 6 is × 1,5. Dus 10 × 1,5 = 15. Of: 4 → 2 → 10 en 6 → 3 → 15.'},
+{id:'r19',d:'rek',t:'verh',l:'1F',f:'context',p:'verh',q:'Voor 4 personen heb je 300 gram pasta nodig. Hoeveel gram heb je nodig voor 6 personen?',a:['450'],u:'gram',e:'Maak een verhoudingstabel: 4 personen → 300 g, 2 personen → 150 g, 6 personen → 450 g.'},
+{id:'r20',d:'rek',t:'verh',l:'1S',q:'Op een kaart met schaal 1 : 50 000 is een fietspad 6 cm lang. Hoe lang is het fietspad in het echt?',o:['300 meter','3 kilometer','30 kilometer','300 kilometer'],a:1,e:'6 × 50 000 = 300 000 cm. 300 000 cm = 3 000 m = 3 km.'},
+{id:'r21',d:'rek',t:'maat',l:'1F',f:'kaal',p:'maat',q:'2,5 liter = … ml',a:['2500'],u:'ml',e:'1 liter = 1 000 ml. Dus 2,5 liter = 2 500 ml.'},
+{id:'r22',d:'rek',t:'maat',l:'1F',f:'context',p:'maat',q:'Een fles limonade bevat 1,5 liter. Hoeveel glazen van 250 ml kun je ermee vullen?',o:['4','5','6','8'],a:2,e:'1,5 liter = 1 500 ml. 1 500 : 250 = 6 glazen.'},
+{id:'r23',d:'rek',t:'maat',l:'1S',q:'Een auto rijdt 90 kilometer per uur. Hoeveel meter rijdt de auto in één minuut?',a:['1500'],u:'meter',e:'90 km per uur = 90 km per 60 minuten = 1,5 km per minuut = 1 500 meter.'},
+{id:'r24',d:'rek',t:'opp',l:'1F',f:'kaal',p:'opp',q:'Een rechthoek is 9 cm lang en 4 cm breed. Wat is de oppervlakte?',a:['36'],u:'cm²',e:'Oppervlakte = lengte × breedte = 9 × 4 = 36 cm².'},
+{id:'r25',d:'rek',t:'opp',l:'1F',f:'context',p:'opp',q:'Een kamer is 5 meter lang en 4 meter breed. Er komt nieuw laminaat op de vloer. Eén pak laminaat is genoeg voor 2 m². Hoeveel pakken zijn er nodig?',a:['10'],u:'pakken',e:'De vloer is 5 × 4 = 20 m². 20 : 2 = 10 pakken.'},
+{id:'r26',d:'rek',t:'opp',l:'1S',q:'Een aquarium is 60 cm lang, 30 cm breed en 40 cm hoog. Hoeveel liter water past erin?',a:['72'],u:'liter',e:'Inhoud = 60 × 30 × 40 = 72 000 cm³. 1 liter = 1 000 cm³, dus 72 liter.'},
+{id:'r27',d:'rek',t:'tijd',l:'1F',f:'kaal',p:'tijd',q:'Hoeveel minuten is 2,5 uur?',a:['150'],u:'minuten',e:'1 uur = 60 minuten. 2 uur = 120 minuten, een half uur = 30 minuten. Samen 150.'},
+{id:'r28',d:'rek',t:'tijd',l:'1F',f:'context',p:'tijd',q:'Een film begint om 19.45 uur en duurt 1 uur en 50 minuten. Hoe laat is de film afgelopen?',o:['20.35 uur','21.25 uur','21.35 uur','21.95 uur'],a:2,e:'19.45 + 1 uur = 20.45. Plus 15 minuten = 21.00. Dan nog 35 minuten = 21.35 uur. (Een uur heeft 60 minuten, dus 21.95 bestaat niet.)'},
+{id:'r29',d:'rek',t:'geld',l:'1F',q:'Bij welke aanbieding kost één pak sap het minst?',o:['2 pakken voor € 3,00','3 pakken voor € 4,20','5 pakken voor € 7,50','1 pak voor € 1,55'],a:1,e:'Reken de prijs per pak uit: € 1,50 / € 1,40 / € 1,50 / € 1,55. De goedkoopste is 3 pakken voor € 4,20.'},
+{id:'r30',d:'rek',t:'geld',l:'1F',q:'Je koopt 3 ijsjes van € 1,75. Je betaalt met € 10. Hoeveel wisselgeld krijg je?',pre:'€',a:['4,75'],e:'3 × € 1,75 = € 5,25. € 10 − € 5,25 = € 4,75.'},
+{id:'r31',d:'rek',t:'graf',l:'1F',q:'De tabel laat de temperatuur op vijf dagen zien.<table><tr><th>ma</th><th>di</th><th>wo</th><th>do</th><th>vr</th></tr><tr><td>12 °C</td><td>15 °C</td><td>9 °C</td><td>18 °C</td><td>14 °C</td></tr></table>Hoeveel graden verschil is er tussen de warmste en de koudste dag?',a:['9'],u:'°C',e:'Warmste dag: donderdag 18 °C. Koudste dag: woensdag 9 °C. 18 − 9 = 9 graden.'},
+{id:'r32',d:'rek',t:'graf',l:'1S',q:'Kijk weer naar de tabel.<table><tr><th>ma</th><th>di</th><th>wo</th><th>do</th><th>vr</th></tr><tr><td>12 °C</td><td>15 °C</td><td>9 °C</td><td>18 °C</td><td>14 °C</td></tr></table>Wat is de gemiddelde temperatuur van deze vijf dagen?',a:['13,6'],u:'°C',e:'Tel alles op: 12 + 15 + 9 + 18 + 14 = 68. Deel door het aantal dagen: 68 : 5 = 13,6 °C.'},
+{id:'r33',d:'rek',t:'neg',l:'1S',q:'’s Nachts is het −6 °C. Overdag is het 5 °C. Hoeveel graden is het overdag warmer dan ’s nachts?',a:['11'],u:'°C',e:'Van −6 naar 0 is 6 graden, van 0 naar 5 is nog 5 graden. Samen 11 graden.'},
+{id:'r34',d:'rek',t:'neg',l:'1S',q:'3 + 4 × 5 =',a:['23'],e:'Eerst keer, dan plus: 4 × 5 = 20, en 3 + 20 = 23. (Niet 7 × 5 = 35!)'},
+{id:'l1',d:'lez',t:'hoofd',l:'1F',x:'A',q:'Waar gaat tekst 1 vooral over?',o:['over het vrijwilligerswerk van de schrijver in het asiel','over hoe je een poster maakt','over katten die ziek worden','over de vriendschap met Yara'],a:0,e:'De hele tekst beschrijft een zaterdag als vrijwilliger in het asiel. De andere antwoorden zijn kleine details.'},
+{id:'l2',d:'lez',t:'zoek',l:'1F',x:'A',q:'Waarom moeten de kattenhokken elke dag schoon?',o:['omdat Yara dat wil','omdat de dieren anders ziek worden','omdat er bezoekers komen','omdat de katten anders niet eten'],a:1,e:'In alinea 1 staat: “anders worden de dieren ziek”.'},
+{id:'l3',d:'lez',t:'verwijs',l:'1F',x:'A',q:'“<i>Hij</i> loopt langzaam, maar hij kwispelt altijd.” (alinea 2) Wie is ‘hij’?',o:['de verzorger','de schrijver','Bo','poes Mila'],a:2,e:'Kijk naar de zin ervoor: daar wordt Bo genoemd, de oude labrador. ‘Hij’ verwijst naar Bo.'},
+{id:'l4',d:'lez',t:'woord',l:'1F',x:'A',q:'“Yara moest bijna huilen van <i>blijdschap</i>.” Wat betekent ‘blijdschap’?',o:['verdriet','een blij gevoel','schrik','moeheid'],a:1,e:'Mila heeft een nieuw baasje gevonden: dat is goed nieuws. Blijdschap = blij zijn. Je kunt ook huilen van geluk.'},
+{id:'l5',d:'lez',t:'feit',l:'1F',x:'A',q:'Welke zin uit tekst 1 is een <b>mening</b>?',o:['Bo woont al acht maanden in het asiel.','Dat vind ik jammer.','Vorige week vond poes Mila een nieuw baasje.','De poster hangt nu bij de supermarkt.'],a:1,e:'Een mening is wat iemand vindt; daar kun je het mee oneens zijn. “Ik vind” is een duidelijk signaal. De andere zinnen kun je controleren: dat zijn feiten.'},
+{id:'l6',d:'lez',t:'concl',l:'1F',x:'A',q:'Waarom heeft de schrijver een poster over Bo gemaakt?',o:['omdat Bo ziek is','zodat iemand Bo als huisdier wil nemen','omdat de supermarkt daarom vroeg','om geld in te zamelen voor het asiel'],a:1,e:'De schrijver hoopt “dat Bo ook snel een thuis vindt” en maakt “daarom” een poster. ‘Daarom’ verbindt de reden met de poster.'},
+{id:'l7',d:'lez',t:'zoek',l:'1F',x:'B',q:'Jamal is 13 jaar. Hij gaat zwemmen met zijn vader. Hoeveel betalen ze samen?',o:['€ 10,25','€ 11,25','€ 12,25','€ 13,50'],a:2,e:'Jamal is 13, dus tiener: € 5,50. Zijn vader is volwassene: € 6,75. Samen € 12,25.'},
+{id:'l8',d:'lez',t:'zoek',l:'1F',x:'B',q:'Daan is 10 jaar. Mag hij in zijn eentje naar het Golfslagbad-feest?',o:['Ja, het feest is voor kinderen tot en met 12 jaar.','Nee, hij moet met een volwassene komen.','Nee, hij is te jong.','Ja, maar alleen op zaterdag.'],a:1,e:'Er staat: “onder begeleiding van een volwassene”. Daan is oud genoeg, maar moet wel met een volwassene komen.'},
+{id:'l9',d:'lez',t:'zoek',l:'2F',x:'B',q:'Een volwassene gaat 10 keer zwemmen. Hoeveel bespaart ze met een 10-badenkaart in plaats van 10 losse kaartjes?',o:['€ 6,75','€ 7,50','€ 60,00','€ 67,50'],a:1,e:'10 losse kaartjes: 10 × € 6,75 = € 67,50. De kaart kost € 60. Besparing: € 7,50. Je moet hier twee stukjes informatie combineren.'},
+{id:'l10',d:'lez',t:'hoofd',l:'2F',x:'C',q:'Wat is de hoofdgedachte van tekst 3?',o:['Tieners zitten ’s avonds te lang op hun telefoon.','Door hun biologische klok worden tieners later moe, waardoor ze vaak te kort slapen.','Scholen in het buitenland beginnen later met de lessen.','Melatonine is een stofje dat je moe maakt.'],a:1,e:'De hoofdgedachte geldt voor de hele tekst. A wordt juist tegengesproken; C en D zijn details uit één alinea.'},
+{id:'l11',d:'lez',t:'verwijs',l:'2F',x:'C',q:'“<i>Daardoor</i> worden ze pas laat in de avond slaperig.” (alinea 2) Waar verwijst ‘daardoor’ naar?',o:['doordat het donker wordt','doordat tieners lang op hun telefoon zitten','doordat het lichaam van tieners later melatonine maakt','doordat scholen vroeg beginnen'],a:2,e:'‘Daardoor’ wijst terug naar de zin ervoor: bij tieners maakt het lichaam het stofje twee uur later aan.'},
+{id:'l12',d:'lez',t:'signaal',l:'2F',x:'C',q:'“Scholen beginnen <i>echter</i> meestal al om half negen.” (alinea 3) Welk verband geeft ‘echter’ aan?',o:['een oorzaak','een tegenstelling','een voorbeeld','een opsomming'],a:1,e:'‘Echter’ betekent ‘maar’: tieners worden laat moe, maar school begint vroeg. Dat is een tegenstelling.'},
+{id:'l13',d:'lez',t:'woord',l:'2F',x:'C',q:'“Het licht van een telefoonscherm <i>remt</i> de aanmaak van melatonine.” Wat betekent ‘remt’ hier?',o:['versnelt','stopt helemaal','zorgt dat er minder of langzamer wordt gemaakt','verandert de kleur van'],a:2,e:'Denk aan de rem van een fiets: je gaat langzamer, maar staat niet meteen stil.'},
+{id:'l14',d:'lez',t:'doel',l:'2F',x:'C',q:'Wat is vooral het doel van tekst 3?',o:['de lezer informeren','de lezer overtuigen om later naar school te gaan','de lezer vermaken','de lezer instructies geven'],a:0,e:'De schrijver legt uit hoe iets werkt en geeft geen eigen mening. Uitleggen = informeren.'},
+{id:'l15',d:'lez',t:'opbouw',l:'2F',x:'C',keep:1,q:'In welke alinea staat iets wat tieners <b>zelf</b> kunnen doen?',o:['alinea 2','alinea 3','alinea 4','alinea 5'],a:3,e:'Alinea 5 begint met “Toch kunnen tieners ook zelf iets doen”. Let op de eerste zin van een alinea: die vertelt vaak waar de alinea over gaat.'},
+{id:'l16',d:'lez',t:'concl',l:'2F',x:'C',q:'Welke conclusie past bij tekst 3?',o:['Tieners zijn lui.','Als scholen later beginnen, halen tieners waarschijnlijk iets betere cijfers.','Volwassenen maken geen melatonine.','Telefoons maken tieners slimmer.'],a:1,e:'Alinea 4 noemt positieve resultaten: hogere cijfers. A spreekt de tekst tegen, C en D staan er niet in.'},
+{id:'l17',d:'lez',t:'doel',l:'2F',x:'D',q:'Wat wil de schrijver van tekst 4 vooral bereiken?',o:['informeren over de middelbare school','de lezer overtuigen dat groep 8 een beetje huiswerk moet krijgen','vertellen over zijn neef','uitleggen wat gespreid leren is'],a:1,e:'De schrijver geeft een mening (“Ik vind van wel”), argumenten en een oproep aan het eind. Dat is overtuigen.'},
+{id:'l18',d:'lez',t:'feit',l:'2F',x:'D',q:'Welke zin uit tekst 4 is een <b>feit</b>?',o:['Ik vind van wel.','Dat past bijna altijd in je middag.','Mijn neef zat vorig jaar in de brugklas.','Een beetje huiswerk is een goede voorbereiding.'],a:2,e:'Dat de neef in de brugklas zat, kun je navragen: een feit. De andere zinnen zijn wat de schrijver vindt of verwacht.'},
+{id:'l19',d:'lez',t:'opbouw',l:'2F',x:'D',q:'In alinea 4 noemt de schrijver een <b>tegenargument</b>. Welk?',o:['Kinderen zijn na school moe en willen tijd voor sport en vrienden.','Een kwartier per dag past in je middag.','Gespreid leren werkt beter.','Op de middelbare school krijg je veel huiswerk.'],a:0,e:'Een tegenargument is een reden van mensen die het er níet mee eens zijn. ‘Natuurlijk zeggen sommige kinderen…’ kondigt dat aan.'},
+{id:'l20',d:'lez',t:'signaal',l:'2F',x:'D',q:'Met welk woord begint de schrijver zijn <b>tweede argument</b>?',o:['Natuurlijk','Daarnaast','Kortom','Daarom'],a:1,e:'‘Daarnaast’ betekent ‘ook nog’: een signaalwoord voor een opsomming van argumenten.'},
+{id:'l21',d:'lez',t:'signaal',l:'2F',x:'D',q:'Alinea 5 begint met ‘Kortom’. Wat laat dat woord zien?',o:['Er komt een voorbeeld.','Er komt een tegenstelling.','Er komt een samenvatting of conclusie.','Er komt een oorzaak.'],a:2,e:'‘Kortom’ = ‘in het kort’. Daarna volgt de conclusie van de tekst.'},
+{id:'t1',d:'taal',t:'komma',l:'1F',q:'In welke zin staan de komma’s goed?',o:['Ik neem appels, peren, bananen en druiven mee.','Ik neem appels peren, bananen, en druiven mee.','Ik neem, appels, peren, bananen en druiven mee.','Ik neem appels, peren, bananen, en, druiven mee.'],a:0,e:'Bij een opsomming zet je komma’s tussen de dingen. Voor ‘en’ komt geen komma.'},
+{id:'t2',d:'taal',t:'komma',l:'2F',q:'In welke zin staat de komma goed?',o:['Toen de bel ging, rende iedereen naar buiten.','Toen de bel, ging rende iedereen naar buiten.','Toen, de bel ging rende iedereen naar buiten.','Toen de bel ging rende, iedereen naar buiten.'],a:0,e:'Tussen twee werkwoorden die naast elkaar staan (ging – rende) komt een komma. Zo scheid je de twee zinsdelen.'},
+{id:'t3',d:'taal',t:'komma',l:'2F',q:'In welke zin staan de komma’s goed?',o:['Mijn zus die, in Utrecht woont komt morgen langs.','Mijn zus, die in Utrecht woont, komt morgen langs.','Mijn zus die in Utrecht woont, komt, morgen langs.','Mijn, zus die in Utrecht woont komt morgen langs.'],a:1,e:'Het stukje “die in Utrecht woont” is extra informatie. Dat zet je tussen twee komma’s.'},
+{id:'t4',d:'taal',t:'aanhaal',l:'1F',q:'Welke zin is goed geschreven?',o:['Juf zegt: “Pak je schrift maar.”','Juf zegt “pak je schrift maar”.','Juf zegt: pak je schrift maar.”','Juf zegt: “pak je schrift maar.'],a:0,e:'Na ‘zegt’ komt een dubbele punt. Wat iemand zegt staat tussen aanhalingstekens en begint met een hoofdletter. De punt staat binnen de aanhalingstekens.'},
+{id:'t5',d:'taal',t:'aanhaal',l:'2F',q:'Welke zin is goed geschreven?',o:['“Heb jij mijn sleutels gezien?” vroeg mama.','“Heb jij mijn sleutels gezien,” vroeg mama?','“Heb jij mijn sleutels gezien?” Vroeg mama.','“Heb jij mijn sleutels gezien”? vroeg mama.'],a:0,e:'Het vraagteken hoort bij wat mama zegt, dus binnen de aanhalingstekens. ‘vroeg’ gaat gewoon verder met een kleine letter.'},
+{id:'t6',d:'taal',t:'teken',l:'1F',q:'In welke zin zijn de hoofdletters goed?',o:['In de zomer gaan we met oma naar frankrijk.','In de zomer gaan we met oma naar Frankrijk.','in de Zomer gaan we met oma naar Frankrijk.','In de zomer gaan we met Oma naar Frankrijk.'],a:1,e:'Hoofdletters: aan het begin van de zin en bij namen van landen, steden en personen. ‘zomer’ en ‘oma’ krijgen geen hoofdletter.'},
+{id:'t7',d:'taal',t:'teken',l:'2F',q:'Welke zin is goed geschreven?',o:['Op maandag 3 maart vieren we de Verjaardag van Sanne.','Op Maandag 3 Maart vieren we de verjaardag van Sanne.','Op maandag 3 maart vieren we de verjaardag van Sanne.','op maandag 3 maart vieren we de verjaardag van sanne.'],a:2,e:'Dagen en maanden krijgen in het Nederlands géén hoofdletter. Namen (Sanne) en het begin van de zin wel.'},
+{id:'t8',d:'taal',t:'teken',l:'1F',q:'Welk leesteken hoort aan het eind van deze zin?<br>“Wat een prachtig doelpunt”',o:['een punt ( . )','een vraagteken ( ? )','een uitroepteken ( ! )','een komma ( , )'],a:2,e:'Het is geen vraag, maar een uitroep van verbazing of blijdschap: daar hoort een uitroepteken bij.'},
+{id:'t9',d:'taal',t:'ttt',l:'1F',q:'Vul de goede vorm in van <b>vinden</b>:<br>Mijn broer ______ het spel saai.',a:['vindt'],e:'Onderwerp ‘mijn broer’ = hij. Stam ‘vind’ + t = vindt. Test met ‘lopen’: hij loopt → ook een t.'},
+{id:'t10',d:'taal',t:'ttt',l:'2F',q:'Vul de goede vorm in van <b>worden</b>:<br>______ jij morgen twaalf jaar?',a:['Word'],e:'Staat ‘jij’ of ‘je’ áchter het werkwoord, dan komt er geen t: word jij. (Maar: jij wordt.)'},
+{id:'t11',d:'taal',t:'ttt',l:'2F',q:'Vul de goede vorm in van <b>antwoorden</b>:<br>Hij ______ altijd heel snel.',a:['antwoordt'],e:'Stam ‘antwoord’ + t bij ‘hij’ = antwoordt. Je hoort de dt niet, maar je schrijft hem wel.'},
+{id:'t12',d:'taal',t:'ttt',l:'2F',q:'Vul de goede vorm in van <b>rijden</b>:<br>Wanneer ______ je vader naar huis?',a:['rijdt'],e:'Instinker! Het onderwerp is niet ‘je’ maar ‘je vader’ (= hij). Dus stam + t: rijdt.'},
+{id:'t13',d:'taal',t:'vtt',l:'1F',q:'Vul de goede vorm in van <b>fietsen</b> (verleden tijd):<br>Gisteren ______ wij naar het strand.',a:['fietsten'],e:'De stam ‘fiets’ eindigt op een s. Die zit in ’t kofschip, dus -te(n): fietsten.'},
+{id:'t14',d:'taal',t:'vtt',l:'2F',q:'Vul de goede vorm in van <b>verhuizen</b> (verleden tijd):<br>Vorige week ______ de buren naar Amsterdam.',a:['verhuisden'],e:'Kijk naar ‘verhuizen’: de z (niet in ’t kofschip), dus -de(n). In de stam wordt de z een s: verhuisden.'},
+{id:'t15',d:'taal',t:'vd',l:'1F',q:'Vul de goede vorm in van <b>maken</b>:<br>Ik heb mijn huiswerk al ______.',a:['gemaakt'],e:'Voltooid deelwoord: ge + stam + t/d. Stam ‘maak’, de k zit in ’t kofschip → gemaakt.'},
+{id:'t16',d:'taal',t:'vd',l:'2F',q:'Vul de goede vorm in van <b>bezorgen</b>:<br>Het pakket is gisteren ______.',a:['bezorgd'],e:'Stam ‘bezorg’, de g zit niet in ’t kofschip → d: bezorgd. (Geen ‘ge’ ervoor, want ‘be-’ is al een voorvoegsel.)'},
+{id:'t17',d:'taal',t:'vd',l:'2F',q:'Vul de goede vorm in van <b>verbranden</b>:<br>De ______ taart lag op tafel.',a:['verbrande'],e:'Het voltooid deelwoord is ‘verbrand’. Voor een zelfstandig naamwoord komt er een e achter: de verbrande taart.'},
+{id:'t18',d:'taal',t:'spel',l:'1F',s:'Het konijntje knabbelt aan een wortel.',g:'Het ______ knabbelt aan een wortel.',a:['konijntje'],e:'Verkleinwoord: konijn + tje = konijntje.'},
+{id:'t19',d:'taal',t:'spel',l:'1F',s:'Zij wachtte geduldig op de bus.',g:'Zij wachtte ______ op de bus.',a:['geduldig'],e:'Je hoort ‘uch’, maar je schrijft -ig: geduldig (net als: gezellig, prettig).'},
+{id:'t20',d:'taal',t:'spel',l:'1F',s:'Na het feest lagen er overal slingers en ballonnen.',g:'Na het feest lagen er overal slingers en ______.',a:['ballonnen'],e:'Ballon heeft een korte o. In het meervoud verdubbel je de n: ballonnen.'},
+{id:'t21',d:'taal',t:'spel',l:'2F',s:'In de vakantie logeren we in een chalet in de bergen.',g:'In de vakantie logeren we in een ______ in de bergen.',a:['chalet'],e:'Leenwoord uit het Frans: je hoort ‘sjalee’, maar je schrijft chalet.'},
+{id:'t22',d:'taal',t:'spel',l:'2F',s:'Mijn opa is erg nieuwsgierig naar mijn nieuwe school.',g:'Mijn opa is erg ______ naar mijn nieuwe school.',a:['nieuwsgierig'],e:'Nieuws + gierig = nieuwsgierig. Let op de s in het midden.'},
+{id:'t23',d:'taal',t:'spel',l:'1F',q:'Welk woord is goed geschreven?',o:['eigelijk','eigenlijk','eijgenlijk','ijgenlijk'],a:1,e:'Eigenlijk komt van ‘eigen’ + ‘lijk’. Je hoort de n bijna niet, maar hij staat er wel.'},
+{id:'t24',d:'taal',t:'spel',l:'2F',q:'Welk woord is <b>fout</b> geschreven?',o:['politie','chauffeur','cadeau','restorant'],a:3,e:'Het is ‘restaurant’, met au. Het woord komt uit het Frans.'},
+{id:'t25',d:'taal',t:'zin',l:'1F',q:'Welke zin is goed?',o:['Hun hebben gewonnen.','Zij hebben gewonnen.','Hullie hebben gewonnen.','Hen hebben gewonnen.'],a:1,e:'Als onderwerp gebruik je ‘zij’ (of ‘ze’). ‘Hun’ en ‘hen’ zijn nooit het onderwerp.'},
+{id:'t26',d:'taal',t:'zin',l:'2F',q:'Welke zin is goed?',o:['Ik ben groter dan mijn broer.','Ik ben groter als mijn broer.','Ik ben groter dan als mijn broer.','Ik ben groter wie mijn broer.'],a:0,e:'Na een vergrotende trap (groter, sneller) gebruik je ‘dan’. ‘Als’ gebruik je bij gelijkheid: even groot als.'}
+];
+
+const EXTRA = {"rek": [{"id": "x-rek-01", "subonderdeel": "getallen", "vraag": "Welk getal ligt het dichtst bij 50 000?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "49 899"}, {"letter": "B", "tekst": "50 120"}, {"letter": "C", "tekst": "51 000"}, {"letter": "D", "tekst": "48 999"}], "antwoord": "A", "uitleg": "49 899 ligt 101 af van 50 000, 50 120 ligt 120 af."}, {"id": "x-rek-02", "subonderdeel": "getallen", "vraag": "In welk getal heeft de 5 een waarde van 5000?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "352 108"}, {"letter": "B", "tekst": "4 521"}, {"letter": "C", "tekst": "125 430"}, {"letter": "D", "tekst": "503 999"}], "antwoord": "C", "uitleg": "In 125 430 staat de 5 op de plek van de duizendtallen."}, {"id": "x-rek-03", "subonderdeel": "getallen", "vraag": "504 : 8 = ?", "type": "open", "antwoord": "63", "geaccepteerd": ["63"]}, {"id": "x-rek-04", "subonderdeel": "getallen", "vraag": "23 × 46 = ?", "type": "open", "antwoord": "1058", "geaccepteerd": ["1058", "1 058", "1.058"], "uitleg": "20 × 46 = 920 en 3 × 46 = 138. Samen 1058."}, {"id": "x-rek-05", "subonderdeel": "getallen", "vraag": "Rond 7,451 af op één cijfer achter de komma.", "type": "open", "antwoord": "7,5", "geaccepteerd": ["7,5", "7.5"]}, {"id": "x-rek-06", "subonderdeel": "getallen", "vraag": "Rond 3846 af op honderdtallen.", "type": "open", "antwoord": "3800", "geaccepteerd": ["3800", "3 800", "3.800"]}, {"id": "x-rek-07", "subonderdeel": "getallen", "vraag": "4,5 + 3,75 = ?", "type": "open", "antwoord": "8,25", "geaccepteerd": ["8,25", "8.25"]}, {"id": "x-rek-08", "subonderdeel": "getallen", "vraag": "0,4 × 0,5 = ?", "type": "open", "antwoord": "0,2", "geaccepteerd": ["0,2", "0.2", "0,20"], "uitleg": "4 × 5 = 20. Er staan samen 2 cijfers achter de komma: 0,20 = 0,2."}, {"id": "x-rek-09", "subonderdeel": "getallen", "vraag": "Hoeveel keer past 0,25 in 50?", "type": "open", "antwoord": "200", "geaccepteerd": ["200"], "uitleg": "0,25 past 4 keer in 1, dus 4 × 50 = 200 keer in 50."}, {"id": "x-rek-10", "subonderdeel": "getallen", "vraag": "Een school koopt 39 dozen schriften van € 19,95 per doos. Hoeveel moet de school ongeveer betalen?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "€ 600"}, {"letter": "B", "tekst": "€ 700"}, {"letter": "C", "tekst": "€ 800"}, {"letter": "D", "tekst": "€ 900"}], "antwoord": "C", "uitleg": "Ongeveer 40 × € 20 = € 800."}, {"id": "x-rek-11", "subonderdeel": "getallen", "vraag": "Het is 's nachts −4 °C. Overdag wordt het 9 graden warmer. Hoe warm is het dan?", "type": "open", "antwoord": "5", "geaccepteerd": ["5"], "invoer": {"voor": "", "na": "°C"}, "uitleg": "Van −4 naar 0 is 4 graden, nog 5 graden erbij: 5 °C."}, {"id": "x-rek-12", "subonderdeel": "getallen", "vraag": "Welk getal komt hierna? 3 – 7 – 11 – 15 – ...", "type": "open", "antwoord": "19", "geaccepteerd": ["19"], "uitleg": "Er komt steeds 4 bij."}, {"id": "x-rek-13", "subonderdeel": "getallen", "vraag": "Welk getal komt hierna? 2 – 6 – 18 – 54 – ...", "type": "open", "antwoord": "162", "geaccepteerd": ["162"], "uitleg": "Het getal wordt steeds 3 keer zo groot."}, {"id": "x-rek-14", "subonderdeel": "breuken", "vraag": "3/4 − 1/2 = ?", "type": "breuk", "antwoord": "1/4", "geaccepteerd": ["1/4"], "uitleg": "3/4 − 2/4 = 1/4."}, {"id": "x-rek-15", "subonderdeel": "breuken", "vraag": "2/3 + 1/6 = ?", "type": "breuk", "antwoord": "5/6", "geaccepteerd": ["5/6"], "uitleg": "4/6 + 1/6 = 5/6."}, {"id": "x-rek-16", "subonderdeel": "breuken", "vraag": "Vereenvoudig de breuk zo ver mogelijk. 36 van de 48 = ?", "type": "breuk", "antwoord": "3/4", "geaccepteerd": ["3/4"], "uitleg": "Deel boven en onder door 12: 36/48 = 3/4."}, {"id": "x-rek-17", "subonderdeel": "breuken", "vraag": "1 1/2 + 2 3/4 = ? Vereenvoudig de breuk zo ver mogelijk.", "type": "breuk", "antwoord": "4 1/4", "geaccepteerd": ["4 1/4", "4,25", "17/4"], "uitleg": "1 2/4 + 2 3/4 = 3 5/4 = 4 1/4."}, {"id": "x-rek-18", "subonderdeel": "breuken", "vraag": "Welke breuk is het grootst?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "3/5"}, {"letter": "B", "tekst": "5/8"}, {"letter": "C", "tekst": "2/3"}, {"letter": "D", "tekst": "7/12"}], "antwoord": "C", "uitleg": "3/5 = 0,6 | 5/8 = 0,625 | 2/3 ≈ 0,667 | 7/12 ≈ 0,583."}, {"id": "x-rek-19", "subonderdeel": "breuken", "vraag": "2/5 van 60 = ?", "type": "open", "antwoord": "24", "geaccepteerd": ["24"], "uitleg": "1/5 van 60 = 12, dus 2/5 = 24."}, {"id": "x-rek-20", "subonderdeel": "procenten", "vraag": "30% van 250 = ?", "type": "open", "antwoord": "75", "geaccepteerd": ["75"], "uitleg": "10% = 25, dus 30% = 75."}, {"id": "x-rek-21", "subonderdeel": "procenten", "vraag": "18 van de 24 = ... %", "type": "open", "antwoord": "75", "geaccepteerd": ["75"], "invoer": {"voor": "", "na": "%"}, "uitleg": "18/24 = 3/4 = 75%."}, {"id": "x-rek-22", "subonderdeel": "procenten", "vraag": "Een fiets kost € 480. In de uitverkoop krijg je 25% korting. Hoeveel moet je betalen?", "type": "open", "antwoord": "360", "geaccepteerd": ["360", "360,00"], "invoer": {"voor": "€", "na": ""}, "uitleg": "25% van 480 = 120. 480 − 120 = 360."}, {"id": "x-rek-23", "subonderdeel": "procenten", "vraag": "Een kaartje voor de bioscoop kostte € 40 voor een gezin. Nu kost het € 50. Met hoeveel procent is de prijs gestegen?", "type": "open", "antwoord": "25", "geaccepteerd": ["25"], "invoer": {"voor": "", "na": "%"}, "uitleg": "De prijs stijgt € 10. 10 van de 40 = 1/4 = 25%."}, {"id": "x-rek-24", "subonderdeel": "meten", "vraag": "3,5 km = ... meter", "type": "open", "antwoord": "3500", "geaccepteerd": ["3500", "3 500", "3.500"], "invoer": {"voor": "", "na": "meter"}}, {"id": "x-rek-25", "subonderdeel": "meten", "vraag": "750 ml = ... liter", "type": "open", "antwoord": "0,75", "geaccepteerd": ["0,75", "0.75"], "invoer": {"voor": "", "na": "liter"}}, {"id": "x-rek-26", "subonderdeel": "meten", "vraag": "1,25 uur = ... minuten", "type": "open", "antwoord": "75", "geaccepteerd": ["75"], "invoer": {"voor": "", "na": "minuten"}, "uitleg": "0,25 uur = een kwartier = 15 minuten. 60 + 15 = 75."}, {"id": "x-rek-27", "subonderdeel": "meten", "vraag": "De trein vertrekt om 13.48 uur en komt aan om 15.12 uur. Hoelang duurt de reis?", "type": "tijdsduur", "antwoord": "1:24", "geaccepteerd": ["1:24", "1 uur en 24 minuten"], "uitleg": "Van 13.48 tot 14.48 is 1 uur. Van 14.48 tot 15.12 is 24 minuten.", "invoer": {"velden": ["uur", "minuten"]}, "antwoordDelen": {"uur": "1", "minuten": "24"}}, {"id": "x-rek-28", "subonderdeel": "meten", "vraag": "Het is 28 februari 2025 (geen schrikkeljaar). Over 6 dagen gaat Sem op vakantie. Welke datum is het dan?", "type": "open", "antwoord": "6", "geaccepteerd": ["6"], "invoer": {"voor": "", "na": "maart"}, "uitleg": "Februari 2025 heeft 28 dagen. 1 maart is 1 dag later, dus 6 dagen later is 6 maart."}, {"id": "x-rek-29", "subonderdeel": "meten", "vraag": "Een vierkant heeft zijden van 12,5 cm. Hoeveel centimeter is de omtrek?", "type": "open", "antwoord": "50", "geaccepteerd": ["50"], "invoer": {"voor": "", "na": "cm"}, "uitleg": "4 × 12,5 = 50 cm."}, {"id": "x-rek-30", "subonderdeel": "meten", "vraag": "Een moestuin is 8 meter lang en 6,5 meter breed. Hoeveel vierkante meter is de oppervlakte?", "type": "open", "antwoord": "52", "geaccepteerd": ["52"], "invoer": {"voor": "", "na": "m²"}, "uitleg": "8 × 6,5 = 52 m²."}, {"id": "x-rek-31", "subonderdeel": "meten", "vraag": "Een kubus heeft ribben van 4 cm. Hoeveel kubieke centimeter is de inhoud?", "type": "open", "antwoord": "64", "geaccepteerd": ["64"], "invoer": {"voor": "", "na": "cm³"}, "uitleg": "4 × 4 × 4 = 64 cm³."}, {"id": "x-rek-32", "subonderdeel": "verhoudingen", "vraag": "Op een wandelkaart is de schaal 1 : 25 000. Op de kaart is een pad 4 cm lang. Hoeveel kilometer is het pad in het echt?", "type": "open", "antwoord": "1", "geaccepteerd": ["1"], "invoer": {"voor": "", "na": "km"}, "uitleg": "4 × 25 000 = 100 000 cm = 1000 m = 1 km."}, {"id": "x-rek-33", "subonderdeel": "verhoudingen", "vraag": "Voor 4 personen heb je 300 gram pasta nodig. Hoeveel gram pasta heb je nodig voor 10 personen?", "type": "open", "antwoord": "750", "geaccepteerd": ["750"], "invoer": {"voor": "", "na": "gram"}, "uitleg": "Per persoon 75 gram. 10 × 75 = 750 gram."}, {"id": "x-rek-34", "subonderdeel": "verhoudingen", "vraag": "Een auto rijdt gemiddeld 80 kilometer per uur. Hoeveel kilometer rijdt hij in 2 uur en 15 minuten?", "type": "open", "antwoord": "180", "geaccepteerd": ["180"], "invoer": {"voor": "", "na": "km"}, "uitleg": "2 uur = 160 km. 15 minuten = een kwart uur = 20 km. Samen 180 km."}, {"id": "x-rek-35", "subonderdeel": "verhoudingen", "vraag": "Welke fles appelsap is het goedkoopst per liter?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "1,5 liter voor € 2,10"}, {"letter": "B", "tekst": "2 liter voor € 2,60"}, {"letter": "C", "tekst": "0,5 liter voor € 0,75"}], "antwoord": "B", "uitleg": "Per liter: € 1,40 | € 1,30 | € 1,50."}, {"id": "x-rek-36", "subonderdeel": "verbanden", "vraag": "Groep 8 meet elke dag om 12.00 uur de temperatuur. Wat is de gemiddelde temperatuur van deze 5 dagen?", "type": "open", "antwoord": "12", "geaccepteerd": ["12"], "invoer": {"voor": "", "na": "°C"}, "uitleg": "12 + 15 + 9 + 14 + 10 = 60. 60 : 5 = 12.", "tabel": {"titel": "Temperatuur om 12.00 uur", "kolommen": ["dag", "temperatuur (°C)"], "rijen": [["maandag", "12"], ["dinsdag", "15"], ["woensdag", "9"], ["donderdag", "14"], ["vrijdag", "10"]]}}, {"id": "x-rek-37", "subonderdeel": "verbanden", "vraag": "Hoeveel graden verschil is er tussen de warmste en de koudste dag?", "type": "open", "antwoord": "6", "geaccepteerd": ["6"], "invoer": {"voor": "", "na": "graden"}, "uitleg": "15 − 9 = 6.", "tabel": {"titel": "Temperatuur om 12.00 uur", "kolommen": ["dag", "temperatuur (°C)"], "rijen": [["maandag", "12"], ["dinsdag", "15"], ["woensdag", "9"], ["donderdag", "14"], ["vrijdag", "10"]]}}], "taal": [{"id": "x-tv-01", "subonderdeel": "spelling niet-werkwoorden", "vraag": "Luister naar de zin en schrijf het woord op.", "type": "dictee", "antwoord": "sinaasappelsap", "geaccepteerd": ["sinaasappelsap"], "dicteezin": "De ober brengt een glas sinaasappelsap."}, {"id": "x-tv-02", "subonderdeel": "spelling niet-werkwoorden", "vraag": "Luister naar de zin en schrijf het woord op.", "type": "dictee", "antwoord": "bibliotheek", "geaccepteerd": ["bibliotheek"], "dicteezin": "In de bibliotheek leen ik elke week drie boeken."}, {"id": "x-tv-03", "subonderdeel": "spelling niet-werkwoorden", "vraag": "Luister naar de zin en schrijf het woord op.", "type": "dictee", "antwoord": "collectie", "geaccepteerd": ["collectie"], "dicteezin": "Mijn opa heeft een collectie oude postzegels."}, {"id": "x-tv-04", "subonderdeel": "spelling niet-werkwoorden", "vraag": "Luister naar de zin en schrijf het woord op.", "type": "dictee", "antwoord": "piloot", "geaccepteerd": ["piloot"], "dicteezin": "De piloot zet het vliegtuig voorzichtig aan de grond."}, {"id": "x-tv-05", "subonderdeel": "spelling niet-werkwoorden", "vraag": "Luister naar de zin en schrijf het woord op.", "type": "dictee", "antwoord": "spaghetti", "geaccepteerd": ["spaghetti"], "dicteezin": "We eten vanavond spaghetti met tomatensaus."}, {"id": "x-tv-06", "subonderdeel": "spelling niet-werkwoorden", "vraag": "Luister naar de zin en schrijf het woord op.", "type": "dictee", "antwoord": "chalet", "geaccepteerd": ["chalet"], "dicteezin": "In de vakantie logeren we in een chalet in de bergen."}, {"id": "x-tv-07", "subonderdeel": "spelling niet-werkwoorden", "vraag": "In welke zin is het dikgedrukte woord goed gespeld?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "De hele klas was erg **entousiast** over het schoolreisje."}, {"letter": "B", "tekst": "De hele klas was erg **enthoesiast** over het schoolreisje."}, {"letter": "C", "tekst": "De hele klas was erg **enthousiast** over het schoolreisje."}, {"letter": "D", "tekst": "De hele klas was erg **enthousiasd** over het schoolreisje."}], "antwoord": "C"}, {"id": "x-tv-08", "subonderdeel": "spelling niet-werkwoorden", "vraag": "In welke zin zijn de dikgedrukte woorden allebei goed gespeld?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "Mila heeft veel **ideeën** voor een **cadeau** voor juf."}, {"letter": "B", "tekst": "Mila heeft veel **ideeen** voor een **cadeau** voor juf."}, {"letter": "C", "tekst": "Mila heeft veel **ideeën** voor een **kadou** voor juf."}, {"letter": "D", "tekst": "Mila heeft veel **ideeen** voor een **kadou** voor juf."}], "antwoord": "A"}, {"id": "x-tv-09", "subonderdeel": "spelling niet-werkwoorden", "vraag": "In welke zin zijn de dikgedrukte woorden allebei goed gespeld?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "De **chaufeur** parkeert de bus naast het **trotoir**."}, {"letter": "B", "tekst": "De **chauffeur** parkeert de bus naast het **trotoir**."}, {"letter": "C", "tekst": "De **chaufeur** parkeert de bus naast het **trottoir**."}, {"letter": "D", "tekst": "De **chauffeur** parkeert de bus naast het **trottoir**."}], "antwoord": "D"}, {"id": "x-tv-10", "subonderdeel": "spelling niet-werkwoorden", "vraag": "In welke zin zijn de dikgedrukte woorden allebei goed gespeld?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "De **akteurs** oefenen in het **theater**."}, {"letter": "B", "tekst": "De **acteurs** oefenen in het **theater**."}, {"letter": "C", "tekst": "De **acteurs** oefenen in het **teater**."}, {"letter": "D", "tekst": "De **akteurs** oefenen in het **teater**."}], "antwoord": "B"}, {"id": "x-tv-11", "subonderdeel": "spelling niet-werkwoorden", "vraag": "In welke zin is het dikgedrukte woord goed afgebroken?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "Mama zet de tassen met **boo-dschappen** op het aanrecht."}, {"letter": "B", "tekst": "Mama zet de tassen met **bood-schappen** op het aanrecht."}, {"letter": "C", "tekst": "Mama zet de tassen met **boods-chappen** op het aanrecht."}], "antwoord": "B", "uitleg": "boodschappen = bood-schap-pen."}, {"id": "x-tv-12", "subonderdeel": "spelling werkwoorden", "vraag": "Vul de juiste vorm van het werkwoord in.", "type": "open", "antwoord": "wordt", "geaccepteerd": ["wordt"], "uitleg": "Stam word + t (hij).", "aanwijzing": "tt (nu) – worden", "zin": "Mijn broer ___ volgende week twaalf."}, {"id": "x-tv-13", "subonderdeel": "spelling werkwoorden", "vraag": "Vul de juiste vorm van het werkwoord in.", "type": "open", "antwoord": "Vind", "geaccepteerd": ["Vind"], "uitleg": "Jij staat achter het werkwoord, dus geen t.", "aanwijzing": "tt (nu) – vinden", "zin": "___ jij deze film ook spannend?"}, {"id": "x-tv-14", "subonderdeel": "spelling werkwoorden", "vraag": "Vul de juiste vorm van het werkwoord in.", "type": "open", "antwoord": "antwoordt", "geaccepteerd": ["antwoordt"], "uitleg": "Stam antwoord + t (hij).", "aanwijzing": "tt (nu) – antwoorden", "zin": "Hij ___ altijd heel snel."}, {"id": "x-tv-15", "subonderdeel": "spelling werkwoorden", "vraag": "Vul de juiste vorm van het werkwoord in.", "type": "open", "antwoord": "fietsten", "geaccepteerd": ["fietsten"], "uitleg": "fietsen: s staat in 't kofschip, dus -te(n). Meervoud: fietsten.", "aanwijzing": "vt (toen) – fietsen", "zin": "Gisteren ___ wij samen naar het strand."}, {"id": "x-tv-16", "subonderdeel": "spelling werkwoorden", "vraag": "Vul de juiste vorm van het werkwoord in.", "type": "open", "antwoord": "zette", "geaccepteerd": ["zette"], "uitleg": "Stam zet + te = zette.", "aanwijzing": "vt (toen) – zetten", "zin": "Ik ___ de vaas met bloemen op tafel."}, {"id": "x-tv-17", "subonderdeel": "spelling werkwoorden", "vraag": "Vul de juiste vorm van het werkwoord in.", "type": "open", "antwoord": "verhuisd", "geaccepteerd": ["verhuisd"], "uitleg": "Het hele werkwoord is verhuizen (z), dus het voltooid deelwoord eindigt op d: verhuisd.", "aanwijzing": "verhuizen", "zin": "Onze buren zijn vorige maand ___."}, {"id": "x-tv-18", "subonderdeel": "spelling werkwoorden", "vraag": "Vul de juiste vorm van het werkwoord in.", "type": "open", "antwoord": "beantwoord", "geaccepteerd": ["beantwoord"], "uitleg": "Stam beantwoord, die eindigt al op een d. Er komt geen d bij.", "aanwijzing": "beantwoorden", "zin": "Heb jij alle vragen al ___?"}, {"id": "x-tv-19", "subonderdeel": "spelling werkwoorden", "vraag": "In welke zin is het dikgedrukte woord goed gespeld?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "Wanneer **wordt** jij jarig?"}, {"letter": "B", "tekst": "Wanneer **word** jij jarig?"}, {"letter": "C", "tekst": "Wanneer **wort** jij jarig?"}], "antwoord": "B", "uitleg": "Jij staat achter het werkwoord, dus geen t."}, {"id": "x-tv-20", "subonderdeel": "spelling werkwoorden", "vraag": "In welke zin is het dikgedrukte woord goed gespeld?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "Papa **verbrande** zich gisteren aan de hete pan."}, {"letter": "B", "tekst": "Papa **verbrandde** zich gisteren aan de hete pan."}, {"letter": "C", "tekst": "Papa **verbrandte** zich gisteren aan de hete pan."}], "antwoord": "B", "uitleg": "Stam verbrand + de (d zit niet in 't kofschip) = verbrandde."}, {"id": "x-tv-21", "subonderdeel": "spelling werkwoorden", "vraag": "In welke zin zijn de dikgedrukte woorden allebei goed gespeld?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "De kinderen **hebt** de bal over het hek **getrapt**."}, {"letter": "B", "tekst": "De kinderen **hebben** de bal over het hek **getrapd**."}, {"letter": "C", "tekst": "De kinderen **hebben** de bal over het hek **getrapt**."}, {"letter": "D", "tekst": "De kinderen **hebt** de bal over het hek **getrapd**."}], "antwoord": "C"}, {"id": "x-tv-22", "subonderdeel": "leestekens", "vraag": "Achter welke zin moet een vraagteken?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "Ze wil weten hoe laat de film begint"}, {"letter": "B", "tekst": "Weet jij hoe laat de film begint"}, {"letter": "C", "tekst": "Ik vraag me af of het morgen gaat regenen"}, {"letter": "D", "tekst": "Vraag het maar aan de juf"}], "antwoord": "B"}, {"id": "x-tv-23", "subonderdeel": "leestekens", "vraag": "In welke zin horen komma's?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "Na school ga ik meteen naar voetbaltraining."}, {"letter": "B", "tekst": "Mijn zus leest een dik boek over dinosaurussen."}, {"letter": "C", "tekst": "In de tas zaten een appel een banaan en een boterham."}, {"letter": "D", "tekst": "Morgen gaan we met de hele klas naar het museum."}], "antwoord": "C", "uitleg": "In de tas zaten een appel, een banaan en een boterham."}, {"id": "x-tv-24", "subonderdeel": "leestekens", "vraag": "Waar staan de hoofdletters goed?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "Op Woensdag gaan we naar Amsterdam."}, {"letter": "B", "tekst": "Op woensdag gaan we naar amsterdam."}, {"letter": "C", "tekst": "Op woensdag gaan we naar Amsterdam."}, {"letter": "D", "tekst": "op woensdag gaan we naar Amsterdam."}], "antwoord": "C", "uitleg": "Dagen van de week krijgen geen hoofdletter, namen van plaatsen wel."}, {"id": "x-tv-25", "subonderdeel": "leestekens", "vraag": "In welke zin staan de leestekens op de juiste plek?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "Mila roept: 'Kom snel kijken!'"}, {"letter": "B", "tekst": "Mila roept 'Kom snel kijken!':"}, {"letter": "C", "tekst": "Mila: roept 'Kom snel kijken!'"}, {"letter": "D", "tekst": "'Mila roept: kom snel kijken!'"}], "antwoord": "A"}, {"id": "x-tv-26", "subonderdeel": "leestekens", "vraag": "Waar staan de hoofdletters en punten goed?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "Lisa speelt hockey elke zaterdag. Heeft ze een wedstrijd haar vader. Is de coach."}, {"letter": "B", "tekst": "Lisa speelt hockey. Elke zaterdag heeft ze een wedstrijd. Haar vader is de coach."}, {"letter": "C", "tekst": "Lisa speelt. Hockey elke zaterdag heeft ze een wedstrijd. Haar vader is de coach."}, {"letter": "D", "tekst": "Lisa speelt hockey elke. Zaterdag heeft ze een wedstrijd haar vader is de coach."}], "antwoord": "B"}], "lez": {"teksten": [{"id": "x-bever", "titel": "De bever is terug", "bron": "Zelfgemaakt in de stijl van de LiB-doorstroomtoets (niet van Cito)", "nummering": "alinea's", "zelfgemaakt": true, "delen": [{"nr": 1, "tekst": "Wist je dat er vroeger in heel Nederland bevers leefden? Mensen vingen ze om hun warme vacht en hun vlees. In 1826 werd de laatste wilde bever in Nederland gedood. Daarna was het dier ongeveer 160 jaar uit ons land verdwenen."}, {"nr": 2, "tekst": "In 1988 zijn er in de Biesbosch weer bevers uitgezet. Ze kwamen uit Duitsland, waar nog wel bevers leefden. De dieren voelden zich al snel thuis. Inmiddels leven er weer duizenden bevers in Nederland, vooral langs rivieren en in natte natuurgebieden."}, {"nr": 3, "tekst": "Een bever is het grootste knaagdier van Europa. Zonder zijn staart is hij bijna een meter lang. Die platte staart gebruikt hij als roer bij het zwemmen. Als er gevaar dreigt, slaat de bever met zijn staart hard op het water. Zo waarschuwt hij de andere bevers."}, {"nr": 4, "tekst": "Bevers hebben opvallend oranje tanden. Dat komt door ijzer in het tandglazuur. Daardoor zijn hun tanden extra sterk. Dat is handig, want een bever knaagt in één nacht een dun boompje om. Hun tanden blijven hun hele leven groeien, dus ze slijten nooit helemaal op."}, {"nr": 5, "tekst": "Van takken en modder bouwen bevers een burcht: een hoop met een woonkamer erin. De ingang ligt onder water, zodat vijanden niet zomaar naar binnen kunnen. Soms bouwen bevers ook een dam in een beek. Het water achter de dam stijgt dan, waardoor de ingang van hun burcht onder water blijft."}, {"nr": 6, "tekst": "Niet iedereen is blij met de bever. Door een dam kunnen weilanden onder water lopen. Ook graven bevers soms gangen in dijken, en dat kan gevaarlijk zijn. Toch vind ik dat we trots mogen zijn op de terugkeer van dit bijzondere dier. Natuurbeschermers en waterschappen zoeken samen naar oplossingen, zodat mens en bever naast elkaar kunnen leven."}]}, {"id": "x-bus", "titel": "De laatste bus", "bron": "Zelfgemaakt in de stijl van de LiB-doorstroomtoets (niet van Cito)", "nummering": "regels", "zelfgemaakt": true, "delen": [{"nr": 1, "tekst": "De laatste bus"}, {"nr": 2, "tekst": "Noor kijkt voor de derde keer op haar telefoon. Nog vier minuten, dan"}, {"nr": 3, "tekst": "vertrekt de laatste bus naar huis. Ze rent de trap van de bibliotheek af,"}, {"nr": 4, "tekst": "haar tas vol boeken bonkt tegen haar rug."}, {"nr": 5, "tekst": "Bij de bushalte staat een oude man. Hij tuurt naar het bord met de"}, {"nr": 6, "tekst": "vertrektijden en schudt zijn hoofd. \"Die letters zijn veel te klein\", moppert"}, {"nr": 7, "tekst": "hij. \"Welke bus gaat er naar het ziekenhuis?\""}, {"nr": 8, "tekst": "Noor kijkt naar het bord. Lijn 4 gaat naar het ziekenhuis, maar die vertrekt"}, {"nr": 9, "tekst": "van de overkant van de straat. Over twee minuten."}, {"nr": 10, "tekst": "In de verte ziet ze haar eigen bus al aankomen. Als ze nu oversteekt om de"}, {"nr": 11, "tekst": "man te helpen, mist ze hem. Dan moet ze haar vader bellen om haar op te"}, {"nr": 12, "tekst": "halen. En die heeft vanavond juist zijn belangrijke vergadering."}, {"nr": 13, "tekst": "Noor zucht. Dan pakt ze de man voorzichtig bij zijn arm. \"Komt u maar mee."}, {"nr": 14, "tekst": "Ik breng u naar de goede halte.\""}, {"nr": 15, "tekst": "Samen steken ze over. Net op tijd stopt lijn 4. De man stapt in en draait"}, {"nr": 16, "tekst": "zich nog één keer om. \"Mijn vrouw ligt in het ziekenhuis\", zegt hij zacht."}, {"nr": 17, "tekst": "\"Zonder jou had ik haar vanavond niet meer gezien.\""}, {"nr": 18, "tekst": "Achter Noor rijdt haar eigen bus weg. Ze kijkt hem na en haalt haar"}, {"nr": 19, "tekst": "telefoon tevoorschijn."}, {"nr": 20, "tekst": "Een halfuur later stopt de auto van haar vader voor de bibliotheek. \"Je had"}, {"nr": 21, "tekst": "toch de bus kunnen nemen?\", vraagt hij een beetje kortaf."}, {"nr": 22, "tekst": "Noor vertelt over de oude man. Haar vader zegt eerst niets. Dan legt hij"}, {"nr": 23, "tekst": "zijn hand op haar schouder. \"Die vergadering kan best een keertje"}, {"nr": 24, "tekst": "wachten\", zegt hij. \"Wat jij deed, was belangrijker.\""}]}], "vragen": [{"id": "x-lez-01", "subonderdeel": "tekststructuur", "tekstId": "x-bever", "vraag": "Wat doet de schrijver in alinea 1?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "Hij geeft zijn mening over bevers."}, {"letter": "B", "tekst": "Hij vertelt hoe het komt dat de bever uit Nederland verdween."}, {"letter": "C", "tekst": "Hij legt uit hoe een bever eruitziet."}, {"letter": "D", "tekst": "Hij noemt oplossingen voor problemen met bevers."}], "antwoord": "B"}, {"id": "x-lez-02", "subonderdeel": "tekstbegrip", "tekstId": "x-bever", "vraag": "Waarom slaat een bever met zijn staart op het water?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "om sneller te kunnen zwemmen"}, {"letter": "B", "tekst": "om vissen te vangen"}, {"letter": "C", "tekst": "om andere bevers te waarschuwen"}, {"letter": "D", "tekst": "om zijn burcht te bouwen"}], "antwoord": "C"}, {"id": "x-lez-03", "subonderdeel": "tekstbegrip", "tekstId": "x-bever", "vraag": "Waarom bouwen bevers soms een dam?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "zodat de ingang van hun burcht onder water blijft"}, {"letter": "B", "tekst": "zodat weilanden onder water lopen"}, {"letter": "C", "tekst": "zodat ze hun tanden kunnen slijpen"}, {"letter": "D", "tekst": "zodat ze makkelijker bij bomen kunnen"}], "antwoord": "A"}, {"id": "x-lez-04", "subonderdeel": "tekststructuur", "tekstId": "x-bever", "vraag": "Welk kopje past het best boven alinea 4?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "Gevaar voor dijken"}, {"letter": "B", "tekst": "Sterke tanden"}, {"letter": "C", "tekst": "Terug in de Biesbosch"}, {"letter": "D", "tekst": "Een huis van takken"}], "antwoord": "B"}, {"id": "x-lez-05", "subonderdeel": "feit en mening", "tekstId": "x-bever", "vraag": "In welke zin staat een mening?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "In 1988 zijn er in de Biesbosch weer bevers uitgezet. (alinea 2)"}, {"letter": "B", "tekst": "Een bever is het grootste knaagdier van Europa. (alinea 3)"}, {"letter": "C", "tekst": "Dat komt door ijzer in het tandglazuur. (alinea 4)"}, {"letter": "D", "tekst": "Toch vind ik dat we trots mogen zijn op de terugkeer van dit bijzondere dier. (alinea 6)"}], "antwoord": "D"}, {"id": "x-lez-06", "subonderdeel": "tekstsoort", "tekstId": "x-bever", "vraag": "Wat voor soort tekst is dit?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "een verhaal"}, {"letter": "B", "tekst": "een informatieve tekst"}, {"letter": "C", "tekst": "een reclametekst"}, {"letter": "D", "tekst": "een interview"}], "antwoord": "B"}, {"id": "x-lez-07", "subonderdeel": "informatie zoeken", "tekstId": "x-bever", "vraag": "Sem wil zelf een keer een bever in het wild zien. Hij zoekt op internet. Op welk zoekresultaat kan hij het best klikken?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "Bever knuffel – Speelgoedwinkel Snuffel — Deze zachte bever van 30 cm is een echte knuffelvriend. Nu met 20% korting ..."}, {"letter": "B", "tekst": "Beverexcursie in de Biesbosch — Ga mee met een boswachter en ontdek waar bevers wonen. Met een beetje geluk zie je er zelf een ..."}, {"letter": "C", "tekst": "Castor fiber – Encyclopedie — De Europese bever (Castor fiber) is een knaagdier uit de familie Castoridae. Het dier weegt ..."}], "antwoord": "B"}, {"id": "x-lez-08", "subonderdeel": "tekstbegrip", "tekstId": "x-bus", "vraag": "Waarom rent Noor aan het begin van het verhaal?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "omdat ze een oude man wil helpen"}, {"letter": "B", "tekst": "omdat de laatste bus naar huis bijna vertrekt"}, {"letter": "C", "tekst": "omdat de bibliotheek bijna dichtgaat"}, {"letter": "D", "tekst": "omdat haar vader op haar wacht"}], "antwoord": "B"}, {"id": "x-lez-09", "subonderdeel": "tekstbegrip", "tekstId": "x-bus", "vraag": "Lees regel 10 tot en met 12. Waarom twijfelt Noor?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "Ze weet niet welke bus naar het ziekenhuis gaat."}, {"letter": "B", "tekst": "Ze vindt de oude man een beetje eng."}, {"letter": "C", "tekst": "Als ze de man helpt, mist ze haar bus en moet haar vader haar komen halen."}, {"letter": "D", "tekst": "Ze is bang dat lijn 4 al vertrokken is."}], "antwoord": "C"}, {"id": "x-lez-10", "subonderdeel": "tekstbegrip", "tekstId": "x-bus", "vraag": "Lees: Noor zucht. (r. 13). Wat laat dit zien?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "dat Noor moe is van het rennen"}, {"letter": "B", "tekst": "dat Noor het jammer vindt, maar toch besluit te helpen"}, {"letter": "C", "tekst": "dat Noor boos is op de oude man"}, {"letter": "D", "tekst": "dat Noor blij is dat ze iemand kan helpen"}], "antwoord": "B"}, {"id": "x-lez-11", "subonderdeel": "verwijzing", "tekstId": "x-bus", "vraag": "Lees: \"Zonder jou had ik haar vanavond niet meer gezien.\" (r. 17). Wie wordt met 'haar' bedoeld?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "Noor"}, {"letter": "B", "tekst": "de vrouw van de man"}, {"letter": "C", "tekst": "de buschauffeur"}, {"letter": "D", "tekst": "de moeder van Noor"}], "antwoord": "B"}, {"id": "x-lez-12", "subonderdeel": "tekstbegrip", "tekstId": "x-bus", "vraag": "Waarom haalt Noor in regel 18 en 19 haar telefoon tevoorschijn?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "om te kijken hoe laat de volgende bus gaat"}, {"letter": "B", "tekst": "om haar vader te bellen"}, {"letter": "C", "tekst": "om de oude man een bericht te sturen"}, {"letter": "D", "tekst": "om het ziekenhuis te bellen"}], "antwoord": "B"}, {"id": "x-lez-13", "subonderdeel": "tekstbegrip", "tekstId": "x-bus", "vraag": "Wat vindt de vader aan het eind van het verhaal?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "dat Noor de volgende keer de bus moet nemen"}, {"letter": "B", "tekst": "dat zijn vergadering belangrijker was"}, {"letter": "C", "tekst": "dat Noor de goede keuze heeft gemaakt"}, {"letter": "D", "tekst": "dat Noor de man niet had moeten helpen"}], "antwoord": "C"}, {"id": "x-lez-14", "subonderdeel": "hoofdgedachte", "tekstId": "x-bus", "vraag": "Kies een nieuwe titel voor dit verhaal. Welke titel past het best?", "type": "meerkeuze", "opties": [{"letter": "A", "tekst": "Een belangrijke vergadering"}, {"letter": "B", "tekst": "Boeken uit de bibliotheek"}, {"letter": "C", "tekst": "Bus gemist, goede keuze"}, {"letter": "D", "tekst": "Lijn 4"}], "antwoord": "C"}]}};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ---------- CITO-METINGEN: antwoordbladen (alleen nummers, sleutel en eigen uitleg) ---------- */
+/* rij: [nummer, soort (mc | open | uurmin | multi), opties/geaccepteerd, sleutel, onderwerp, niveau, uitleg] */
+const GAAP = {
+  a14:'Alinea 1 is de inleiding: die vertelt waar de rest van de tekst over gaat.',
+  a15:'Zoek op wanneer je wél gaapt. Het antwoord is de situatie die er níet bij staat.',
+  a16:'Zoek de alinea over je hersenen: gapen helpt ze op de goede temperatuur te houden.',
+  a17:'Zoek de naam Anna in de tekst en lees precies wat zij zegt.',
+  a19:'Er worden vragen gesteld en een deskundige geeft antwoord: een interview.'
+};
+const CITO_SETS = {
+vo:{name:'Meting 1', sub:'Cito-voorbeeldopgaven 2026', open:[2027,0,5], short:true,
+  pdf:{opg:'https://cito.nl/media/ljun0o5m/lib_dst_vbopg_26_ce.pdf', tekst:'https://cito.nl/media/enqgra0c/lib_dst_vbtekst_26_ce.pdf'},
+  taak:{lez:1, rek:2, taal:3},
+  items:{
+  lez:[
+  [1,'mc',3,'B','concl','2F','Lees regel 25 en de zinnen ervoor en erna. Wat gebeurt er op dat moment met Bo?'],
+  [2,'mc',3,'A','concl','2F','De burgemeester ziet hoe enthousiast Bo en Merijn de bezoekers maken.'],
+  [3,'mc',3,'A','concl','2F','Zoek bij alle drie op wat ze aan het begin van de tekst van het feestje vinden.'],
+  [4,'mc',4,'D','feit','2F','Een mening is wat iemand vindt. ‘Weer zo’n … praatje’ laat zien wat iemand ervan vindt.'],
+  [5,'mc',4,'C','hoofd','2F','Een goede titel past bij de hele tekst: een middag die saai leek, werd toch leuk.'],
+  [6,'mc',4,'B','zoek','1F','Merijn wil weten wáár de schreeuwarend voorkomt. Daarover gaat het kopje Verspreiding.'],
+  [7,'mc',4,'D','opbouw','2F',GAAP.a14],
+  [8,'mc',4,'D','zoek','1F',GAAP.a15],
+  [9,'mc',4,'B','zoek','2F',GAAP.a16],
+  [10,'mc',4,'A','zoek','2F',GAAP.a17],
+  [11,'mc',4,'A','doel','2F',GAAP.a19],
+  [12,'mc',3,'B','zoek','2F','Ida wil weten of gapen bij dieren aanstekelijk is. Kies het resultaat over onderzoek daarnaar, niet een fotoserie of een grappige site.']],
+  rek:[
+  [1,'mc',4,'C','graf','1F','Lees af hoeveel regen er op maandag viel en doe dat × 3. Zoek dan de dag met precies die hoeveelheid.'],
+  [2,'mc',4,'D','getal','1F','Zet het getal in groepjes van drie: 91 172 998. De 7 staat op de plek van de tienduizendtallen: 70 000.'],
+  [3,'mc',4,'C','breuk','1S','Maak er breuken van en vereenvoudig: 80/400 = 1/5, 30/120 = 1/4, 60/180 = 1/3, 50/200 = 1/4. 1/3 is het grootste deel.'],
+  [4,'open',['2300'],'','maat','1F','1 kg = 1000 g, dus 2,3 kg = 2300 g.'],
+  [5,'open',['30'],'','proc','1F','Alle delen samen zijn 100%. 100 − 15 − 20 − 35 = 30%.'],
+  [6,'open',['2 2/3'],'','breuk','1F','2 1/3 + 1/3 = 2 2/3. Je telt alleen de tellers op; de noemer blijft 3.'],
+  [7,'open',['1428'],'','bew','1F','119 × 12 = 119 × 10 + 119 × 2 = 1190 + 238 = 1428.'],
+  [8,'open',['45'],'','proc','1F','25% = 1/4. 180 : 4 = 45.'],
+  [9,'open',['210'],'','opp','1F','Omtrek = alle zijden bij elkaar: 70 + 35 + 70 + 35 = 210 cm.'],
+  [10,'open',['51'],'','proc','1F','10% van € 60 = € 6, 5% = € 3, dus 15% = € 9. € 60 − € 9 = € 51.']],
+  taal:[
+  [1,'mc',3,'B','spel','2F','Afbreken doe je tussen de klankgroepen. Zeg het langzaam: kort – ste.'],
+  [2,'mc',4,'C','spel','2F','aluminium: één l en één m.'],
+  [3,'mc',4,'C','spel','1F','paprika met een k, en rauw met au.'],
+  [4,'open',['brandt'],'','ttt','1F','De kok = hij. Stam brand + t = brandt.'],
+  [5,'open',['kochten'],'','vtt','1F','Kim en Tom = zij (meer personen). Kopen is sterk: kocht, meervoud kochten.'],
+  [6,'open',['gevierd'],'','vd','1F','Voltooid deelwoord: ge + vier + d. De r zit niet in ’t kofschip.'],
+  [7,'mc',3,'C','ttt','2F','Hij verwent: stam verwen + t. ‘Verwend’ is het voltooid deelwoord (hij is verwend).'],
+  [8,'mc',4,'C','vtt','2F','We fietsten: meervoud verleden tijd, s zit in ’t kofschip → -ten. Deed is de verleden tijd van doen: zonder t.'],
+  [9,'mc',4,'C','teken','1F','Lees elke zin hardop: elke zin moet een afgeronde gedachte zijn.'],
+  [10,'mc',4,'D','teken','1F','Alleen een echte vraag krijgt een vraagteken. ‘Ik vroeg of …’ en ‘Het is de vraag of …’ zijn mededelingen.'],
+  [11,'mc',4,'D','komma','2F','In zin D staan twee zinsdelen met elk een eigen werkwoord (voelde – werkte). Daartussen komt een komma.'],
+  [12,'mc',4,'C','teken','2F','‘Rijden de bussen dan wel’ is een echte vraag. De andere zinnen zijn mededelingen of een opdracht.'],
+  [13,'mc',4,'D','komma','1F','Opsomming: appels, stukjes chocolade en rozijnen. Tussen appels en stukjes komt een komma.']]
+  }},
+vt:{name:'Eindmeting', sub:'Cito-voorbeeldtoets', open:[2027,0,16],
+  pdf:{opg:'https://cito.nl/media/pqklx0tn/lib_dst_opg_26_vbtoets_ce.pdf', tekst:'https://cito.nl/media/cbade5nm/lib_dst__tekst_26_vbtoets_ce.pdf', voorlees:'https://cito.nl/media/sdhom5sx/dicteezinnen_goedeantwoorden_voorbeeldtoets_dst.pdf'},
+  taak:{rek:1, lez:2, taal:3},
+  seen:{rek:[4,19,30], lez:[14,15,16,17,19], taal:[6,9,10,11,14,15,17,18,20]},
+  items:{
+  rek:[
+  [1,'mc',3,'B','geld','1F','Reken uit wat 12 broodjes kosten: 3 × € 0,96 = € 2,88; 2 × € 1,26 = € 2,52; per broodje € 0,23 → € 2,76. B is het goedkoopst.'],
+  [2,'mc',4,'C','getal','1F','Zoek wat er in het patroon steeds terugkomt en tel verder vanaf de laatste stempel.'],
+  [3,'mc',4,'B','getal','1F','Reken het verschil met 100 000 uit. 98 999 scheelt maar 1 001; dat is het kleinste verschil.'],
+  [4,'mc',4,'C','graf','1F','Lees af hoeveel regen er op maandag viel en doe dat × 3. Zoek dan de dag met precies die hoeveelheid.'],
+  [5,'mc',4,'C','verh','1S','150 m = 15 000 cm. 15 000 : 50 = 300, dus schaal 1 : 300.'],
+  [6,'mc',4,'A','breuk','1F','Een kwart is 1/4. Bij een beker van 5 dl is een kwart 1,25 dl: kijk welke beker tot een kwart gevuld is.'],
+  [7,'mc',4,'B','graf','1F','Vergelijk elk jaar met het jaar ervoor: de onderbouw moet stijgen én de bovenbouw dalen. Dat is 2020-2021 (840 → 845 en 510 → 455).'],
+  [8,'mc',4,'D','bew','1F','Schatten: € 14,90 is bijna € 15 en 48 is bijna 50. 15 × 50 = 750.'],
+  [9,'mc',4,'B','verh','1S','In 1,5 uur fietst hij 1,5 × 22 = 33 km. Zoek de route van ongeveer 33 km in de grafiek.'],
+  [10,'open',['225'],'','graf','1F','Tel alle punten op: 210 + 255 + 190 + 245 = 900. Gemiddelde = 900 : 4 = 225.'],
+  [11,'open',['1/6'],'','breuk','1S','Breuk keer breuk: teller × teller en noemer × noemer. 1/2 × 1/3 = 1/6.'],
+  [12,'uurmin',[2,30],'','tijd','1F','Van 14.45 tot 16.45 uur is 2 uur. Tot 17.15 uur is nog 30 minuten. Samen 2 uur en 30 minuten.'],
+  [13,'open',['14'],'','getal','1F','Achter de komma staat een 4, dus je rondt naar beneden af: 14. (De 9’en verderop doen niet mee!)'],
+  [14,'open',['60'],'','graf','1F','Sportschoenen zijn een derde van de cirkel. 180 : 3 = 60.'],
+  [15,'open',['42'],'','bew','1F','378 : 9: 9 × 40 = 360, en 9 × 2 = 18. Samen 42.'],
+  [16,'open',['5'],'','verh','1S','19 van de 100 is ongeveer 20 van de 100. 20 van de 100 = 1 van de 5.'],
+  [17,'open',['4'],'','tijd','1F','3 weken = 21 dagen. 14 mei + 17 dagen = 31 mei. Nog 4 dagen: 4 juni.'],
+  [18,'open',['1/8'],'','breuk','1S','125 van de 1000 = 125/1000. Deel boven en onder door 125: 1/8.'],
+  [19,'open',['210'],'','opp','1F','Omtrek = alle zijden bij elkaar: 70 + 35 + 70 + 35 = 210 cm.'],
+  [20,'open',['240'],'','verh','1F','18 → 6 pannenkoekjes is : 3, dus 360 : 3 = 120 ml. 12 pannenkoekjes is × 2: 240 ml.'],
+  [21,'open',['40'],'','proc','1F','14/35: deel boven en onder door 7 = 2/5. 2/5 = 40/100 = 40%.'],
+  [22,'open',['100'],'','graf','1F','Lees in het 3e kwartaal de twee staven af en trek ze van elkaar af.'],
+  [23,'open',['10000'],'','komma','1S','0,3 past 10 keer in 3. In 3000 past het dus 1000 × 10 = 10 000 keer.'],
+  [24,'open',['22,5'],'','opp','1S','Inhoud balk = lengte × breedte × hoogte = 7,5 × 2 × 1,5 = 22,5 cm³.'],
+  [25,'open',['13,25'],'','geld','1F','€ 33,50 + € 67,50 = € 101,00. € 101,00 − € 87,75 = € 13,25.'],
+  [26,'open',['90'],'','tijd','1F','Tom slaapt van 20.00 tot 7.00 uur = 11 uur. Gemiddeld bij 11 jaar: 9 uur en 30 minuten. Verschil: 1 uur 30 = 90 minuten.'],
+  [27,'open',['10'],'','proc','1F','2500 van de 25 000 = 1/10 = 10%.'],
+  [28,'open',['2075'],'','bew','1F','1098 + 977 = 2075.'],
+  [29,'open',['2 1/2'],'','breuk','1S','3/4 + 1 3/4 = 1 6/4 = 2 2/4 = 2 1/2.'],
+  [30,'open',['2300'],'','maat','1F','1 kg = 1000 g, dus 2,3 kg = 2300 g.']],
+  lez:[
+  [1,'mc',3,'B','concl','1F','Let op wat er gebeurt bij de wedstrijdjes: ze heeft de bal minder goed onder controle dan ze dacht.'],
+  [2,'mc',4,'D','concl','2F','De trainer wil dat de spelers hun best doen om niet te degraderen: harder werken om te winnen.'],
+  [3,'mc',4,'D','doel','2F','De schrijfster vertelt in de ik-vorm wat ze zelf meemaakte bij één training: dat is een verslag.'],
+  [4,'mc',5,'B','zoek','1F','Trainingstijden zijn informatie voor leden van de club: Ledeninformatie.'],
+  [5,'mc',4,'D','zoek','1F','Zoek de stap over kneden: met de hand duurt het veel langer (tot 30 minuten).'],
+  [6,'mc',4,'D','opbouw','2F','Stap 4 vertelt hoe je kunt controleren of het deeg klaar is. Dat is een handige tip.'],
+  [7,'mc',3,'A','opbouw','1F','Volg de stappen in volgorde: kneden, rijzen, vormen, en dan nog eens rijzen.'],
+  [8,'mc',4,'B','doel','1F','Een recept vertelt stap voor stap wat je moet doen: instructie.'],
+  [9,'mc',3,'C','concl','2F','Lees terug wat Esma eerder vertelt over wat zij later wil worden.'],
+  [10,'mc',3,'C','woord','2F','‘Inwendig grinniken’ is binnenin lachen. Lees de regels ervoor: wat vindt Esma grappig?'],
+  [11,'mc',3,'A','concl','2F','Lees wat er vlak daarvoor gebeurt: Esma had zelf al een naam voor de hond bedacht.'],
+  [12,'mc',3,'A','woord','2F','‘Gloeien van binnen’ = je heel trots of blij voelen. Wat zegt de agent vlak daarvoor?'],
+  [13,'mc',4,'C','hoofd','2F','Een goede titel past bij het hele verhaal, niet bij één stukje ervan.'],
+  [14,'mc',4,'D','opbouw','2F',GAAP.a14],
+  [15,'mc',4,'D','zoek','1F',GAAP.a15],
+  [16,'mc',4,'B','zoek','2F',GAAP.a16],
+  [17,'mc',4,'A','zoek','2F',GAAP.a17],
+  [18,'multi',['alinea 2','alinea 3','alinea 4','alinea 5','alinea 6','alinea 7'],'BC','opbouw','2F','Zoek de alinea’s met een oorzaak: signaalwoorden als ‘doordat’, ‘omdat’, ‘komt door’. Dat zijn alinea 3 en 4.'],
+  [19,'mc',4,'A','doel','2F',GAAP.a19],
+  [20,'mc',3,'A','hoofd','2F','Lees de regels: wat dacht Kaj toen hij het boek voor het eerst zag? Dat is zijn eerste indruk.'],
+  [21,'mc',4,'D','woord','2F','Een woordgrap speelt met twee betekenissen van één woord.'],
+  [22,'mc',3,'C','doel','2F','Kaj schrijft wat hij zelf van het boek vindt: hij geeft zijn mening.'],
+  [23,'mc',3,'B','zoek','2F','Tom wil weten wát een pungel is. Kies het resultaat dat uitlegt wat het is, niet een activiteit of een product.']],
+  taal:[
+  [1,'open',['karweitje'],'','spel','1F','karweitje: met ei, en verkleinwoord -tje.'],
+  [2,'open',['etui'],'','spel','2F','etui: leenwoord uit het Frans, met ui aan het eind.'],
+  [3,'open',['havermout'],'','spel','1F','havermout: met ou.'],
+  [4,'open',['koelbox'],'','spel','1F','koelbox: box met een x.'],
+  [5,'open',['zonnestraal'],'','spel','1F','zonnestraal: zon + n + e + straal. Zonne- met dubbele n.'],
+  [6,'mc',4,'C','spel','2F','aluminium: één l en één m.'],
+  [7,'mc',4,'A','spel','2F','abstract (met b) en atelier (met één t).'],
+  [8,'mc',4,'A','spel','2F','sesamcracker (cracker met c) en calorieën (trema op de laatste e’s).'],
+  [9,'open',['brandt'],'','ttt','1F','De kok = hij. Stam brand + t = brandt.'],
+  [10,'open',['kochten'],'','vtt','1F','Kim en Tom = zij (meer personen). Kopen is sterk: kocht, meervoud kochten.'],
+  [11,'open',['gevierd'],'','vd','1F','Voltooid deelwoord: ge + vier + d. De r zit niet in ’t kofschip.'],
+  [12,'open',['gleed'],'','vtt','2F','Glijden is een sterk werkwoord: verleden tijd gleed.'],
+  [13,'open',['ontdekt'],'','vd','2F','ont + dek + t (k zit in ’t kofschip). Geen ‘ge’, want ‘ont-’ is al een voorvoegsel.'],
+  [14,'mc',3,'C','ttt','2F','Hij verwent: stam verwen + t. ‘Verwend’ is het voltooid deelwoord (hij is verwend).'],
+  [15,'mc',4,'C','vtt','2F','We fietsten: meervoud verleden tijd, s zit in ’t kofschip → -ten. Deed is de verleden tijd van doen: zonder t.'],
+  [16,'mc',4,'B','teken','1F','Lees elke zin hardop: elke zin moet een afgeronde gedachte zijn.'],
+  [17,'mc',4,'D','teken','1F','Alleen een echte vraag krijgt een vraagteken. ‘Ik vroeg of …’ en ‘Het is de vraag of …’ zijn mededelingen.'],
+  [18,'mc',4,'D','komma','2F','In zin D staan twee zinsdelen met elk een eigen werkwoord (voelde – werkte). Daartussen komt een komma.'],
+  [19,'mc',4,'B','aanhaal','2F','Eerst wie iets zegt, dan een dubbele punt, dan letterlijk wat opa zegt tussen aanhalingstekens.'],
+  [20,'mc',4,'D','komma','1F','Opsomming: appel, stukjes chocolade en rozijnen. Tussen appel en stukjes komt een komma.']]
+  }}
+};
+const CQ = [];
+for(const [set, S0] of Object.entries(CITO_SETS)) for(const [d, rows] of Object.entries(S0.items)) for(const r of rows){
+  const [n, k, o, a, t, l, e] = r;
+  CQ.push({id:`c-${set}-${d}-${n}`, set, d, n, k, o, a, t, l, e, cito:true, seen: !!S0.seen?.[d]?.includes(n)});
+}
+
+/* ---------- EXTRA OEFENVRAGEN (zelfgemaakt, uit data/extra-*.json) ---------- */
+const XE = {
+'x-rek-03':'504 : 8: 8 × 60 = 480, er blijft 24 over, en 8 × 3 = 24. Samen 63.',
+'x-rek-05':'Kijk naar het tweede cijfer achter de komma: 5. Dat is 5 of meer, dus naar boven: 7,5.',
+'x-rek-06':'Rechts van de honderdtallen staat een 4: minder dan 5, dus naar beneden: 3800.',
+'x-rek-07':'Zet de komma’s onder elkaar: 4,50 + 3,75 = 8,25.',
+'x-rek-24':'1 km = 1000 m, dus 3,5 km = 3500 m.',
+'x-rek-25':'1 liter = 1000 ml. 750 ml = 750/1000 liter = 0,75 liter.',
+'x-tv-01':'sinaasappel + sap: met aa en dubbele p.',
+'x-tv-02':'bi-bli-o-theek: met th en ee.',
+'x-tv-03':'collectie: dubbele l, en aan het eind -tie (je hoort ‘sie’).',
+'x-tv-04':'pi-loot: één l, en oo.',
+'x-tv-05':'spaghetti: Italiaans leenwoord met gh en dubbele t.',
+'x-tv-06':'chalet: Frans leenwoord. Je hoort ‘sjalee’, je schrijft ch en et.',
+'x-tv-07':'enthousiast: met th en ou, en een t aan het eind.',
+'x-tv-08':'ideeën (met trema) en cadeau (eau, uit het Frans).',
+'x-tv-09':'chauffeur (dubbele f) en trottoir (dubbele t).',
+'x-tv-10':'acteurs met c, theater met th.',
+'x-tv-21':'De kinderen = zij: hebben. Getrapt: stam trap, de p zit in ’t kofschip → t.',
+'x-tv-22':'Alleen een echte vraag krijgt een vraagteken. ‘Weet jij …?’ is een vraag; ‘Ze wil weten …’ niet.',
+'x-tv-25':'Eerst wie iets zegt, dan een dubbele punt, dan letterlijk wat Mila roept tussen aanhalingstekens.',
+'x-tv-26':'Lees elke zin hardop: elke zin moet een afgeronde gedachte zijn.',
+'x-lez-01':'Alinea 1 vertelt waarom de bever verdween: mensen vingen hem om zijn vacht en vlees.',
+'x-lez-02':'Alinea 3: “Zo waarschuwt hij de andere bevers.”',
+'x-lez-03':'Alinea 5: het water stijgt, waardoor de ingang van de burcht onder water blijft.',
+'x-lez-04':'Alinea 4 gaat helemaal over de oranje, sterke tanden.',
+'x-lez-05':'“Ik vind” laat zien dat het een mening is. De andere zinnen zijn feiten die je kunt controleren.',
+'x-lez-06':'De tekst geeft uitleg en feiten over bevers: een informatieve tekst.',
+'x-lez-07':'Sem wil een bever in het wild zien. Een excursie met een boswachter helpt daarbij, een knuffel of encyclopedie niet.',
+'x-lez-08':'Regel 2 en 3: nog vier minuten, dan vertrekt de laatste bus naar huis.',
+'x-lez-09':'Als ze de man helpt, mist ze haar bus. Dan moet haar vader komen, en die heeft een belangrijke vergadering.',
+'x-lez-10':'Zuchten doe je als iets jammer is. Toch pakt Noor daarna de arm van de man: ze kiest ervoor om te helpen.',
+'x-lez-11':'Kijk naar de zin ervoor: “Mijn vrouw ligt in het ziekenhuis.” ‘Haar’ is zijn vrouw.',
+'x-lez-12':'Haar bus is weg, dus ze moet haar vader bellen om haar op te halen (regel 11).',
+'x-lez-13':'De vader zegt: “Wat jij deed, was belangrijker.”',
+'x-lez-14':'Een goede titel past bij het hele verhaal: Noor mist haar bus, maar maakt een goede keuze.'
+};
+const XT = {
+'x-rek-01':'getal','x-rek-02':'getal','x-rek-03':'bew','x-rek-04':'bew','x-rek-05':'getal','x-rek-06':'getal','x-rek-07':'komma','x-rek-08':'komma','x-rek-09':'komma','x-rek-10':'bew','x-rek-11':'neg','x-rek-12':'getal','x-rek-13':'getal',
+'x-rek-14':'breuk','x-rek-15':'breuk','x-rek-16':'breuk','x-rek-17':'breuk','x-rek-18':'breuk','x-rek-19':'breuk','x-rek-20':'proc','x-rek-21':'proc','x-rek-22':'proc','x-rek-23':'proc',
+'x-rek-24':'maat','x-rek-25':'maat','x-rek-26':'tijd','x-rek-27':'tijd','x-rek-28':'tijd','x-rek-29':'opp','x-rek-30':'opp','x-rek-31':'opp','x-rek-32':'verh','x-rek-33':'verh','x-rek-34':'verh','x-rek-35':'geld','x-rek-36':'graf','x-rek-37':'graf',
+'x-tv-12':'ttt','x-tv-13':'ttt','x-tv-14':'ttt','x-tv-15':'vtt','x-tv-16':'vtt','x-tv-17':'vd','x-tv-18':'vd','x-tv-19':'ttt','x-tv-20':'vtt','x-tv-21':'vd','x-tv-22':'teken','x-tv-23':'komma','x-tv-24':'teken','x-tv-25':'aanhaal','x-tv-26':'teken'
+};
+const XHI = ['x-rek-09','x-rek-11','x-rek-13','x-rek-17','x-rek-18','x-rek-23','x-rek-32','x-rek-34','x-tv-07','x-tv-09','x-tv-10','x-tv-11','x-tv-13','x-tv-14','x-tv-18','x-tv-19','x-tv-20','x-tv-25','x-lez-01','x-lez-04','x-lez-09','x-lez-10','x-lez-13','x-lez-14'];
+const LEZT = {'tekststructuur':'opbouw','tekstbegrip':'concl','feit en mening':'feit','tekstsoort':'doel','informatie zoeken':'zoek','verwijzing':'verwijs','hoofdgedachte':'hoofd'};
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const PX = [];
+const XTEXTS = {};
+if(EXTRA){
+  const conv = (x, d) => {
+    const it = {id:x.id, d, l: XHI.includes(x.id) ? (d === 'rek' ? '1S' : '2F') : '1F', e: XE[x.id] || md(x.uitleg || ''), extra:true};
+    if(d === 'rek') it.t = XT[x.id] || 'getal';
+    else if(d === 'taal') it.t = XT[x.id] || (x.subonderdeel === 'leestekens' ? 'teken' : 'spel');
+    else it.t = LEZT[x.subonderdeel] || 'concl';
+    let q = md(x.vraag);
+    if(x.tabel) q += `<table><tr>${x.tabel.kolommen.map(k => `<th>${esc(k)}</th>`).join('')}</tr>${x.tabel.rijen.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+    if(x.type === 'meerkeuze'){
+      it.o = x.opties.map(o => o.tekst); it.a = x.opties.findIndex(o => o.letter === x.antwoord); it.q = q; it.mdo = true;
+    } else if(x.type === 'dictee'){
+      it.s = x.dicteezin; it.a = x.geaccepteerd || [x.antwoord];
+      it.g = x.dicteezin.replace(new RegExp(x.antwoord.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), '______');
+    } else if(x.type === 'tijdsduur'){
+      it.q = q; it.um = [Number(x.antwoordDelen.uur), Number(x.antwoordDelen.minuten)];
+    } else if(d === 'taal'){
+      it.q = `<span class="note">${esc(x.aanwijzing || '')}</span><br>${esc(x.zin || '').replace('___', '______')}`; it.a = x.geaccepteerd || [x.antwoord];
+    } else {
+      it.q = q; it.a = x.geaccepteerd || [x.antwoord];
+      if(x.invoer){it.pre = x.invoer.voor || ''; it.u = x.invoer.na || '';}
+      if(x.type === 'breuk') it.frac = true;
+    }
+    if(x.tekstId) it.x = x.tekstId;
+    return it;
+  };
+  (EXTRA.rek || []).forEach(x => PX.push(conv(x, 'rek')));
+  (EXTRA.taal || []).forEach(x => PX.push(conv(x, 'taal')));
+  for(const t of (EXTRA.lez?.teksten || [])){
+    XTEXTS[t.id] = t.nummering === 'regels'
+      ? {title:t.titel, html:`<ol class="lines">${t.delen.slice(1).map(p => `<li value="${p.nr}">${esc(p.tekst)}</li>`).join('')}</ol>`}
+      : {title:t.titel, body:t.delen.map(p => esc(p.tekst))};
+  }
+  (EXTRA.lez?.vragen || []).forEach(x => PX.push(conv(x, 'lez')));
+}
+Object.assign(TEXTS, XTEXTS);
+const ALLQ = Q.concat(CQ);
+const POOL = Q.concat(PX);
+/* ---------- DICTEE (eigen woordenlijst en eigen zinnen) ----------
+   [woord, zin, tip, niveau]; het woord staat midden in de zin, dus zonder hoofdletter. */
+const DICT = [
+['chauffeur','De chauffeur reed ons naar het hotel.','Frans leenwoord: au klinkt als oo, dubbele f, en eur aan het eind.','2F'],
+['cadeau','Voor mijn verjaardag kreeg ik een mooi cadeau.','Frans leenwoord: eau klinkt als oo.','2F'],
+['bureau','Mijn schrift ligt op mijn bureau.','eau klinkt als oo, net als in cadeau.','2F'],
+['restaurant','We gingen eten in een Italiaans restaurant.','au klinkt als oo, en aan het eind -ant.','2F'],
+['garage','De auto staat in de garage.','De tweede g klinkt als zj: ga-ra-ge.','2F'],
+['horloge','Opa kijkt op zijn horloge.','Frans: de g klinkt als zj, en oo schrijf je als o.','2F'],
+['trottoir','Fiets niet op het trottoir.','Dubbele t, en oi klinkt als wa.','2F'],
+['paraplu','Neem je paraplu mee, want het gaat regenen.','Je schrijft plu met een u aan het eind.','1F'],
+['bagage','Onze bagage paste niet in de kofferbak.','De laatste g klinkt als zj.','2F'],
+['ambulance','De ambulance reed met zwaailichten voorbij.','De c klinkt als s, en aan het eind -ance.','2F'],
+['jury','De jury gaf haar dans een tien.','Leenwoord met een y aan het eind.','2F'],
+['yoghurt','Ik eet yoghurt met fruit.','Begint met een y, en in het midden gh.','2F'],
+['hobby','Tekenen is mijn favoriete hobby.','Dubbele b en een y aan het eind.','1F'],
+['baby','De baby slaapt in de wieg.','Engels leenwoord met een y.','1F'],
+['weekend','Dit weekend gaan we naar oma.','Engels leenwoord: je hoort ie, je schrijft ee.','1F'],
+['bijzonder','Het was een heel bijzonder concert.','Lange ij, en daarna een z.','1F'],
+['vriendelijk','De buurman is altijd erg vriendelijk.','Je hoort luk aan het eind, je schrijft -lijk.','1F'],
+['waarschijnlijk','Morgen gaat het waarschijnlijk regenen.','schijn + lijk: twee keer ij.','1F'],
+['eigenlijk','Ik wilde eigenlijk liever thuisblijven.','ei vooraan en -lijk aan het eind.','1F'],
+['gelukkig','We vonden gelukkig de sleutel terug.','Je hoort ug aan het eind, je schrijft -ig.','1F'],
+['prettig','Ik vind dat een prettig idee.','Dubbele t en -ig aan het eind.','1F'],
+['hartelijk','We werden hartelijk ontvangen.','Je hoort luk aan het eind, je schrijft -lijk.','1F'],
+['gezellig','Het was een gezellig feestje.','Dubbele l en -ig aan het eind.','1F'],
+['verdrietig','Ze was verdrietig omdat haar kat weg was.','verdriet + ig.','1F'],
+['nauwkeurig','Lees de vraag heel nauwkeurig.','nauw met auw, keurig met eu en -ig.','2F'],
+['natuurlijk','Je mag natuurlijk ook komen.','natuur + lijk.','1F'],
+['duidelijk','De uitleg was heel duidelijk.','ui en -lijk.','1F'],
+['gevaarlijk','Schaatsen op dun ijs is gevaarlijk.','gevaar + lijk.','1F'],
+['eerlijk','Je moet altijd eerlijk zijn.','ee en -lijk.','1F'],
+['verschrikkelijk','Het onweer was verschrikkelijk.','sch, dubbele k en -lijk.','2F'],
+['afschuwelijk','Wat een afschuwelijk weer vandaag.','af + schuw + elijk: uw.','2F'],
+['politie','De politie zette de straat af.','Je hoort sie, je schrijft -tie.','1F'],
+['vakantie','In de vakantie gaan we kamperen.','Je hoort sie, je schrijft -tie.','1F'],
+['informatie','Op de website staat meer informatie.','Je hoort sie, je schrijft -tie.','1F'],
+['station','We wachten op het station op de trein.','Je hoort sjon, je schrijft -tion.','1F'],
+['ideeën','Zij heeft altijd goede ideeën.','Trema op de derde e: idee-en.','2F'],
+['knieën','Na het voetballen deden mijn knieën pijn.','Trema: knie-en.','1F'],
+['ruïne','Op de heuvel staat een oude ruïne.','Trema op de i: ru-i-ne.','2F'],
+['tweeëntwintig','Mijn neef wordt tweeëntwintig jaar.','Trema: twee-en-twintig.','2F'],
+['museum','Met de klas gingen we naar het museum.','mu-se-um.','1F'],
+['thermometer','De thermometer wijst twintig graden aan.','Begint met th.','1F'],
+['apotheek','Mama haalt medicijnen bij de apotheek.','th in het midden en ee.','1F'],
+['medicijnen','Vergeet je medicijnen niet in te nemen.','De c klinkt als s, en ij.','2F'],
+['elektriciteit','Zonder elektriciteit doet de lamp het niet.','e-lek-tri-ci-teit: eerst een k, later een c.','2F'],
+['computer','Ik maak mijn werkstuk op de computer.','Leenwoord met c en u.','1F'],
+['recept','Volg het recept stap voor stap.','De c klinkt als s.','1F'],
+['centimeter','De lijn is tien centimeter lang.','De c klinkt als s.','1F'],
+['citroen','Er zit een schijfje citroen in mijn thee.','De c klinkt als s.','1F'],
+['cijfer','Ik kreeg een mooi cijfer voor de toets.','Begint met c, en dan ij.','1F'],
+['kwartier','De les duurt nog een kwartier.','kw en ie.','1F'],
+['eekhoorn','Een eekhoorn sprong van tak naar tak.','eek + hoorn.','1F'],
+['avontuur','Het was een spannend avontuur.','uu aan het eind.','1F'],
+['struik','De kat verstopte zich achter een struik.','ui.','1F'],
+['duizend','Er waren wel duizend mensen.','ui en z.','1F'],
+['hoofdpijn','Door het lawaai kreeg ik hoofdpijn.','hoofd met d (hoofden), pijn met ij.','1F'],
+['handschoen','Ik ben een handschoen kwijt.','hand met d (handen).','1F'],
+['schoolbord','De juf schrijft op het schoolbord.','bord met d (borden).','1F'],
+['woordenboek','Zoek het woord op in het woordenboek.','woorden + boek.','1F'],
+['tandarts','Morgen moet ik naar de tandarts.','tand met d (tanden).','1F'],
+['wedstrijd','We hebben de wedstrijd gewonnen.','wed en strijd, allebei met d.','1F'],
+['aardbei','Ik eet een aardbei uit de tuin.','aard met d, bei met ei.','1F'],
+['verband','De dokter deed een verband om mijn arm.','Met d: verbanden.','1F'],
+['verschillende','Er zijn verschillende smaken ijs.','sch en dubbele l.','1F'],
+['ingewikkeld','De som was best ingewikkeld.','Dubbele k, en eld met d.','2F'],
+['zeldzaam','Deze vogel is heel zeldzaam.','zeld met d, dan zaam.','2F'],
+['misschien','Ik kom misschien morgen.','ss, sch en ie.','1F'],
+['meteen','Kom meteen naar huis.','me + teen.','1F'],
+['vanavond','We eten vanavond pannenkoeken.','van + avond, met d.','1F'],
+['helemaal','Ik ben het helemaal vergeten.','he-le-maal.','1F'],
+['trein','De trein heeft vertraging.','ei.','1F'],
+['reis','We maken een lange reis.','ei.','1F'],
+['paleis','De koning woont in een paleis.','ei.','1F'],
+['geit','De geit eet gras.','ei.','1F'],
+['vijver','In de vijver zwemmen vissen.','ij.','1F'],
+['blauw','De lucht is helemaal blauw.','auw.','1F'],
+['vrouw','De vrouw liep met haar hond.','ouw.','1F'],
+['goud','De ring is van goud.','ou en een d (gouden).','1F'],
+['saus','Wil je saus bij je patat?','au.','1F'],
+['fout','Ik heb geen enkele fout gemaakt.','ou.','1F'],
+['kampioen','Ons team werd kampioen.','ie en oe.','1F'],
+['sjaal','Doe je sjaal om, het is koud.','sj en aa.','1F'],
+['bloemkool','We eten bloemkool met kaas.','bloem + kool.','1F'],
+['manier','Op deze manier gaat het sneller.','ie.','1F']
+];
+const gapOf = (zin, w) => zin.replace(new RegExp('(^|[^a-zà-ÿ])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=$|[^a-zà-ÿ])', 'i'), '$1______');
+const DQ = DICT.map(([w, zin, tip, l]) => ({id:'d-' + w, d:'taal', t:'spel', l, s:zin, g:gapOf(zin, w), a:[w], e:tip, dict:true}));
+const byId = Object.fromEntries(POOL.concat(DQ).map(q => [q.id, q]));
+/* deel 3 begint met het dictee, net als bij de echte toets */
+const byDom = d => {const l = Q.filter(q => q.d === d); return d === 'taal' ? l.filter(q => q.s).concat(l.filter(q => !q.s)) : l;};
+
+/* ---------- HULP: getallen ---------- */
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+const fmt = x => {
+  const neg = x < 0; x = Math.abs(x);
+  let [i, f] = (Math.round(x * 1e6) / 1e6).toString().split('.');
+  i = i.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  return (neg ? '−' : '') + i + (f ? ',' + f : '');
+};
+const fm = x => (Math.round(x * 100) / 100).toFixed(2).replace('.', ',');
+const fr = (n, d) => {const g = gcd(n, d); n /= g; d /= g; if(d === 1) return String(n); const w = Math.floor(n / d); return w ? `${w} ${n - w * d}/${d}` : `${n}/${d}`;};
+const frH = (n, d) => `<sup>${n}</sup>/<sub>${d}</sub>`;
+function fracVal(s){
+  s = String(s).trim().replace(/\s+/g, ' ').replace(',', '.');
+  let m = s.match(/^(-?\d+) (\d+)\/(\d+)$/); if(m) return Number(m[1]) + Number(m[2]) / Number(m[3]);
+  m = s.match(/^(-?\d+)\/(\d+)$/); if(m) return Number(m[1]) / Number(m[2]);
+  m = s.match(/^-?\d+(\.\d+)?$/); if(m) return Number(s);
+  return null;
+}
+
+/* ---------- KALE SOMMEN: eindeloos, 3 niveaus per onderwerp ---------- */
+const PLACE = ['eenheden','tientallen','honderdtallen','duizendtallen','tienduizendtallen','honderdduizendtallen','miljoenen'];
+const GEN = {
+getal(l){
+  if(l === 1){const n = R(120, 9899), b = pick([10, 100]), ans = Math.round(n / b) * b, dg = Math.floor(n / (b / 10)) % 10;
+    return {q:`Rond <b>${fmt(n)}</b> af op ${b === 10 ? 'tientallen' : 'honderdtallen'}.`, a:[String(ans)], e:`Kijk naar het cijfer rechts van de ${b === 10 ? 'tientallen' : 'honderdtallen'}: ${dg}. ${dg >= 5 ? '5 of meer, dus naar boven' : 'Minder dan 5, dus naar beneden'}: ${fmt(ans)}.`};}
+  if(l === 2){
+    if(Math.random() < .5){const n = R(10100, 98999), ans = Math.round(n / 1000) * 1000, dg = Math.floor(n / 100) % 10;
+      return {q:`Rond <b>${fmt(n)}</b> af op duizendtallen.`, a:[String(ans)], e:`Rechts van de duizendtallen staat een ${dg}. ${dg >= 5 ? 'Naar boven' : 'Naar beneden'}: ${fmt(ans)}.`};}
+    const xi = R(101, 999), dg = xi % 10, ans = Math.round(xi / 10) / 10;
+    return {q:`Rond <b>${fmt(xi / 100)}</b> af op één cijfer achter de komma.`, a:[fmt(ans)], e:`Kijk naar het tweede cijfer achter de komma: ${dg}. ${dg >= 5 ? 'Naar boven' : 'Naar beneden'}: ${fmt(ans)}.`};
+  }
+  const p = R(3, 6), dg = R(1, 9);
+  const digits = Array.from({length:7}, () => {let x; do{x = R(0, 9);}while(x === dg); return x;});
+  if(digits[0] === 0) digits[0] = dg === 1 ? 2 : 1;
+  digits[6 - p] = dg;
+  const n = Number(digits.join('')), val = dg * 10 ** p;
+  return {q:`Welke waarde heeft de <b>${dg}</b> in het getal ${fmt(n)}?`, a:[String(val)], e:`Zet het getal in groepjes van drie: ${fmt(n)}. De ${dg} staat op de plek van de ${PLACE[p]}: ${fmt(val)}.`};
+},
+bew(l){
+  if(l === 1){const a = R(13, 49), b = R(3, 9), t = Math.floor(a / 10) * 10;
+    return {q:`${a} × ${b} =`, a:[String(a * b)], e:`Splits ${a} in ${t} en ${a - t}: ${t} × ${b} = ${t * b} en ${a - t} × ${b} = ${(a - t) * b}. Samen ${fmt(a * b)}.`};}
+  if(l === 2){const a = R(12, 59), b = R(12, 39), t = Math.floor(b / 10) * 10;
+    return {q:`${a} × ${b} =`, a:[String(a * b)], e:`${a} × ${t} = ${fmt(a * t)} en ${a} × ${b - t} = ${fmt(a * (b - t))}. Samen ${fmt(a * b)}.`};}
+  const b = R(12, 35), q = R(12, 45), n = b * q, t = Math.floor(q / 10) * 10;
+  return {q:`${fmt(n)} : ${b} =`, a:[String(q)], e:`${b} × ${t} = ${fmt(b * t)}. Er blijft ${fmt(n - b * t)} over, en ${b} × ${q - t} = ${fmt(b * (q - t))}. Samen ${q}.`};
+},
+komma(l){
+  if(l === 1){const a = R(110, 999), b = R(11, 99) * 10;
+    return {q:`${fmt(a / 100)} + ${fmt(b / 100)} =`, a:[fmt((a + b) / 100)], e:`Zet de komma’s onder elkaar: ${fmt(a / 100)} + ${(b / 100).toFixed(2).replace('.', ',')} = ${fmt((a + b) / 100)}.`};}
+  if(l === 2){
+    if(Math.random() < .5){const a = R(400, 999), b = R(110, a - 50);
+      return {q:`${fmt(a / 100)} − ${fmt(b / 100)} =`, a:[fmt((a - b) / 100)], e:`Zet de komma’s onder elkaar en trek af: ${fmt((a - b) / 100)}.`};}
+    const a = R(11, 99), b = R(3, 9);
+    return {q:`${fmt(a / 10)} × ${b} =`, a:[fmt(a * b / 10)], e:`Reken eerst zonder komma: ${a} × ${b} = ${a * b}. Er stond één cijfer achter de komma, dus ${fmt(a * b / 10)}.`};
+  }
+  if(Math.random() < .5){const a = R(2, 9), b = R(2, 9);
+    return {q:`${fmt(a / 10)} × ${fmt(b / 10)} =`, a:[fmt(a * b / 100)], e:`${a} × ${b} = ${a * b}. Samen staan er twee cijfers achter de komma, dus ${fmt(a * b / 100)}.`};}
+  const [dv, k] = pick([[.5, 2], [.25, 4], [.2, 5], [.1, 10]]), n = pick([3, 6, 12, 15, 30, 45, 60, 150]);
+  return {q:`Hoeveel keer past ${fmt(dv)} in ${n}?`, a:[String(n * k)], e:`${fmt(dv)} past ${k} keer in 1. In ${n} past het dus ${n} × ${k} = ${fmt(n * k)} keer.`};
+},
+breuk(l){
+  if(l === 1){
+    if(Math.random() < .5){const n = pick([4, 5, 6, 8, 10]), a = R(1, n - 2), b = R(1, n - 1 - a);
+      return {q:`${frH(a, n)} + ${frH(b, n)} =`, a:[fr(a + b, n)], frac:true, e:`De noemers zijn gelijk, dus tel alleen de tellers op: ${a} + ${b} = ${a + b}. Antwoord: ${fr(a + b, n)}.`};}
+    const n = pick([3, 4, 5, 8]), a = R(1, n - 1), k = R(2, 9), tot = n * k;
+    return {q:`${frH(a, n)} van ${tot} =`, a:[String(a * k)], e:`1/${n} van ${tot} is ${tot} : ${n} = ${k}. Dan is ${a}/${n} gelijk aan ${a} × ${k} = ${a * k}.`};
+  }
+  if(l === 2){const n1 = pick([2, 3, 4, 5]), m = pick([2, 3]), n2 = n1 * m, a = R(1, n1 - 1), b = R(1, n2 - 1), sub = Math.random() < .4 && a * m > b;
+    const top = sub ? a * m - b : a * m + b;
+    return {q:`${frH(a, n1)} ${sub ? '−' : '+'} ${frH(b, n2)} =`, a:[fr(top, n2)], frac:true, e:`Maak de noemers gelijk: ${a}/${n1} = ${a * m}/${n2}. Dan ${a * m}/${n2} ${sub ? '−' : '+'} ${b}/${n2} = ${top}/${n2}${fr(top, n2) !== `${top}/${n2}` ? ' = ' + fr(top, n2) : ''}.`};}
+  const [n1, n2] = pick([[2, 3], [3, 4], [4, 6], [2, 5], [3, 5], [4, 5]]), L = n1 * n2 / gcd(n1, n2), a = R(1, n1 - 1), b = R(1, n2 - 1), w1 = R(0, 2), w2 = R(0, 1);
+  const top = (w1 * n1 + a) * (L / n1) + (w2 * n2 + b) * (L / n2);
+  const s1 = w1 ? `${w1} ${frH(a, n1)}` : frH(a, n1), s2 = w2 ? `${w2} ${frH(b, n2)}` : frH(b, n2);
+  return {q:`${s1} + ${s2} = <span class="note">(vereenvoudig zo ver mogelijk)</span>`, a:[fr(top, L)], frac:true, e:`Gelijke noemers maken (${L}): ${a}/${n1} = ${a * L / n1}/${L} en ${b}/${n2} = ${b * L / n2}/${L}. ${w1 + w2 ? `Hele getallen apart optellen: ${w1 + w2}. ` : ''}Samen ${fr(top, L)}.`};
+},
+proc(l){
+  if(l === 1){const p = pick([10, 50, 25]), k = R(2, 30), n = p === 25 ? k * 4 : p === 50 ? k * 2 : k * 10;
+    return {q:`${p}% van ${n} =`, a:[String(n * p / 100)], e:`${p}% = ${p === 10 ? '1/10' : p === 50 ? '1/2' : '1/4'}. ${n} : ${100 / p} = ${n * p / 100}.`};}
+  if(l === 2){const p = pick([20, 30, 75, 5, 15]), n = R(2, 20) * 20, ans = n * p / 100;
+    return {q:`${p}% van ${n} =`, a:[fmt(ans)], e:`Reken eerst 10% (of 1%) uit: 10% van ${n} = ${n / 10}. ${p}% is dan ${fmt(ans)}.`};}
+  if(Math.random() < .5){const y = pick([20, 25, 40, 50, 200]), p = pick([10, 20, 30, 40, 60, 75, 80].filter(p => y * p % 100 === 0)), x = y * p / 100;
+    return {q:`${x} van de ${y} = … %`, a:[String(p)], u:'%', e:`${x}/${y} = ${x * (100 / y)}/100 = ${p}%.`};}
+  const pr = R(4, 30) * 10, p = pick([10, 20, 25, 30, 15]), kort = pr * p / 100;
+  return {q:`Een jas kost € ${pr}. Je krijgt ${p}% korting. Wat betaal je?`, pre:'€', a:[fmt(pr - kort)], e:`${p}% van € ${pr} = € ${fm(kort)}. € ${pr} − € ${fm(kort)} = € ${fm(pr - kort)}.`};
+},
+verh(l){
+  let a = R(2, 9), b = R(2, 12);
+  if(l === 1){while(b === a) b = R(2, 12); const k = R(2, 9);
+    return {q:`${a} : ${b} = ${a * k} : …`, a:[String(b * k)], e:`Van ${a} naar ${a * k} is × ${k}. Dus ${b} × ${k} = ${b * k}.`};}
+  if(l === 2){const a2 = pick([2, 4, 6, 8]), b2 = R(2, 12) * 2, k = pick([1.5, 2.5, 3.5]);
+    return {q:`${a2} : ${b2} = ${fmt(a2 * k)} : …`, a:[fmt(b2 * k)], e:`Ga eerst naar de helft: ${a2 / 2} : ${b2 / 2}. Dan × ${2 * k}: ${fmt(a2 * k)} : ${fmt(b2 * k)}.`};}
+  const n = pick([3, 4, 6, 8]), u = pick([1.25, 1.5, 0.75, 2.5]), m = R(2, 12);
+  return {q:`${n} pakken kosten samen € ${fm(n * u)}. Hoeveel kosten ${m} pakken?`, pre:'€', a:[fmt(m * u)], e:`Eén pak kost € ${fm(n * u)} : ${n} = € ${fm(u)}. ${m} pakken: ${m} × € ${fm(u)} = € ${fm(m * u)}.`};
+},
+maat(l){
+  const G = [[['ml', 1], ['cl', 10], ['dl', 100], ['liter', 1000]], [['mm', 1], ['cm', 10], ['dm', 100], ['m', 1000], ['km', 1e6]], [['g', 1], ['kg', 1000]]];
+  const easy = [[0, 'liter', 'ml'], [2, 'kg', 'g'], [1, 'km', 'm'], [1, 'm', 'cm']];
+  let g, from, to;
+  if(l === 1){const e = pick(easy); g = G[e[0]]; from = g.find(x => x[0] === e[1]); to = g.find(x => x[0] === e[2]); if(Math.random() < .4) [from, to] = [to, from];}
+  else {do{g = pick(G); from = pick(g); to = pick(g);}while(from === to || from[1] / to[1] > 1000 || to[1] / from[1] > 1000);}
+  const ratio = from[1] / to[1];
+  let amt = ratio >= 1 ? pick(l === 1 ? [1, 2, 3, 4, 5, 1.5, 2.5] : [0.25, 0.75, 1.2, 2.5, 3.4, 0.6]) : R(1, 9) * pick(l === 1 ? [100, 500, 250] : [10, 25, 150, 1250]) / (l === 1 ? 1 : 1);
+  if(ratio < 1 && amt * ratio < .001) amt = 1 / ratio * R(1, 9) / 10;
+  const ans = Math.round(amt * ratio * 1e6) / 1e6;
+  return {q:`${fmt(amt)} ${from[0]} = … ${to[0]}`, a:[fmt(ans)], u:to[0], e:`1 ${ratio >= 1 ? from[0] : to[0]} = ${fmt(ratio >= 1 ? ratio : 1 / ratio)} ${ratio >= 1 ? to[0] : from[0]}. Dus ${fmt(amt)} ${from[0]} = ${fmt(ans)} ${to[0]}.`};
+},
+opp(l){
+  if(l === 1){const a = R(3, 15), b = R(2, 12);
+    return Math.random() < .5 ? {q:`Een rechthoek is ${a} cm lang en ${b} cm breed. Wat is de oppervlakte?`, a:[String(a * b)], u:'cm²', e:`Oppervlakte = lengte × breedte = ${a} × ${b} = ${a * b} cm².`}
+      : {q:`Een rechthoek is ${a} cm lang en ${b} cm breed. Wat is de omtrek?`, a:[String(2 * (a + b))], u:'cm', e:`Omtrek = alle zijden bij elkaar: ${a} + ${b} + ${a} + ${b} = ${2 * (a + b)} cm.`};}
+  if(l === 2){const a = R(4, 12), b = R(3, 9) + .5;
+    return {q:`Een tuin is ${a} m lang en ${fmt(b)} m breed. Hoeveel m² is de oppervlakte?`, a:[fmt(a * b)], u:'m²', e:`${a} × ${fmt(b)} = ${a} × ${Math.floor(b)} + ${a} × 0,5 = ${a * Math.floor(b)} + ${a / 2} = ${fmt(a * b)} m².`};}
+  const a = R(2, 6) * 10, b = R(2, 5) * 10, c = R(2, 5) * 10, v = a * b * c;
+  return {q:`Een bak is ${a} cm lang, ${b} cm breed en ${c} cm hoog. Hoeveel liter water past erin?`, a:[fmt(v / 1000)], u:'liter', e:`Inhoud = ${a} × ${b} × ${c} = ${fmt(v)} cm³. 1 liter = 1000 cm³, dus ${fmt(v / 1000)} liter.`};
+},
+tijd(l){
+  if(l === 1){const h = R(1, 4), m = pick([15, 30, 45]);
+    return {q:`${h} uur en ${m} minuten = … minuten`, a:[String(h * 60 + m)], u:'minuten', e:`${h} uur = ${h * 60} minuten. Plus ${m} = ${h * 60 + m} minuten.`};}
+  const sh = R(8, 18), sm = pick([5, 10, 15, 20, 35, 40, 45, 50, 55]), dur = R(40, 200), end = sh * 60 + sm + dur;
+  const t = (x) => `${Math.floor(x / 60)}.${String(x % 60).padStart(2, '0')}`;
+  if(l === 2) return {q:`De les begint om ${t(sh * 60 + sm)} uur en eindigt om ${t(end)} uur. Hoelang duurt de les?`, um:[Math.floor(dur / 60), dur % 60], e:`Tel eerst hele uren door en dan de minuten: samen ${Math.floor(dur / 60)} uur en ${dur % 60} minuten.`};
+  return {q:`Een film begint om ${t(sh * 60 + sm)} uur en duurt ${Math.floor(dur / 60)} uur en ${dur % 60} minuten. Hoe laat is hij afgelopen?`, a:[t(end), t(end).replace('.', ':')], u:'uur', e:`${t(sh * 60 + sm)} + ${Math.floor(dur / 60)} uur = ${t(sh * 60 + sm + Math.floor(dur / 60) * 60)}. Plus ${dur % 60} minuten = ${t(end)} uur. (Een uur heeft 60 minuten!)`};
+},
+geld(l){
+  if(l === 1){const p = R(105, 895) / 100, b = pick([5, 10, 20].filter(x => x > p));
+    return {q:`Je koopt iets van € ${fm(p)}. Je betaalt met € ${b}. Hoeveel wisselgeld krijg je?`, pre:'€', a:[fmt(Math.round((b - p) * 100) / 100)], e:`€ ${b} − € ${fm(p)} = € ${fm(Math.round((b - p) * 100) / 100)}. Tip: tel aan vanaf € ${fm(p)}.`};}
+  if(l === 2){const n = R(3, 8), p = R(55, 395) / 100;
+    return {q:`${n} ijsjes kosten € ${fm(p)} per stuk. Wat kosten ze samen?`, pre:'€', a:[fmt(Math.round(n * p * 100) / 100)], e:`${n} × € ${fm(p)} = € ${fm(Math.round(n * p * 100) / 100)}.`};}
+  const n = pick([4, 5, 6, 8]), u = R(15, 95) / 100 + R(0, 2);
+  return {q:`${n} pakken sap kosten € ${fm(Math.round(n * u * 100) / 100)}. Wat kost één pak?`, pre:'€', a:[fmt(Math.round(u * 100) / 100)], e:`Deel de totale prijs door ${n}: € ${fm(Math.round(n * u * 100) / 100)} : ${n} = € ${fm(Math.round(u * 100) / 100)}.`};
+},
+graf(l){
+  const n = l === 1 ? 4 : 5, avg = R(8, 30);
+  let vals = Array.from({length:n}, () => avg + R(-6, 6));
+  const diff = avg * n - vals.reduce((s, v) => s + v, 0);
+  vals[0] += diff;
+  if(l === 3) vals[1] += pick([1, 2, 3, 4]);
+  const sum = vals.reduce((s, v) => s + v, 0), mean = sum / n;
+  return {q:`Wat is het gemiddelde van deze getallen?<br><b>${vals.join(' &nbsp; ')}</b>`, a:[fmt(mean)], e:`Tel alles op: ${vals.join(' + ')} = ${sum}. Deel door ${n}: ${sum} : ${n} = ${fmt(mean)}.`};
+},
+neg(l){
+  if(l === 1){const a = -R(2, 9), b = R(3, 15);
+    return {q:`Het is ${fmt(a)} °C. Het wordt ${b} graden warmer. Hoe warm is het dan?`, a:[String(a + b), fmt(a + b)], u:'°C', e:`Van ${fmt(a)} naar 0 is ${-a} graden. ${b > -a ? `Dan nog ${b + a} graden erbij: ${a + b} °C.` : `Je komt uit op ${fmt(a + b)} °C.`}`};}
+  if(l === 2){const a = R(2, 9), b = R(a + 2, a + 12);
+    return {q:`${a} − ${b} =`, a:[String(a - b), fmt(a - b)], e:`Je trekt meer af dan je hebt: je komt onder de 0. ${b} − ${a} = ${b - a}, dus het antwoord is ${fmt(a - b)}.`};}
+  const a = R(2, 9), b = R(2, 9), c = R(2, 9), k = R(0, 2);
+  if(k === 0) return {q:`${a} + ${b} × ${c} =`, a:[String(a + b * c)], e:`Eerst keer, dan plus: ${b} × ${c} = ${b * c}, en ${a} + ${b * c} = ${a + b * c}.`};
+  if(k === 1) return {q:`(${a} + ${b}) × ${c} =`, a:[String((a + b) * c)], e:`Eerst wat tussen haakjes staat: ${a} + ${b} = ${a + b}. Dan × ${c} = ${(a + b) * c}.`};
+  return {q:`${a * c + b} − ${b * c} : ${c} =`, a:[String(a * c + b - b)], e:`Eerst delen: ${b * c} : ${c} = ${b}. Dan ${a * c + b} − ${b} = ${a * c}.`};
+}
+};
+const VERBS = [
+['fietsen','fiets','t','naar school','is'],['werken','werk','t','in de tuin'],['maken','maak','t','een tekening'],['stoppen','stop','t','bij het rode licht'],['zetten','zet','t','de vaas op tafel'],
+['praten','praat','t','met de buurvrouw'],['wachten','wacht','t','op de bus'],['antwoorden','antwoord','d','op de vraag'],['spelen','speel','d','met de hond'],['leren','leer','d','voor de toets'],
+['bouwen','bouw','d','een hut'],['verhuizen','verhuis','d','naar Utrecht','is',1],['leven','leef','d','in een groot huis'],['dansen','dans','t','op het feest'],['luisteren','luister','d','naar muziek'],
+['wonen','woon','d','in Amsterdam'],['verbranden','verbrand','d','de pannenkoek',null,1],['beantwoorden','beantwoord','d','alle vragen',null,1],['ontdekken','ontdek','t','een geheime gang',null,1],
+['vertellen','vertel','d','een spannend verhaal',null,1],['herhalen','herhaal','d','de woordjes',null,1],['gebruiken','gebruik','t','een woordenboek',null,1],['betalen','betaal','d','bij de kassa',null,1],['poetsen','poets','t','de ramen'],['kloppen','klop','t','op de deur']
+];
+const SUBJ = [['Hij','hij'],['Zij','zij'],['Mijn moeder','mijn moeder'],['De juf','de juf'],['Mijn broer','mijn broer']];
+const cap = s => s[0].toUpperCase() + s.slice(1);
+function genWW(t){
+  const [inf, stam, kof, tail, aux, noge] = pick(VERBS);
+  const hij = /[td]$/.test(stam) && !/d$/.test(stam) ? stam : stam + 't';
+  const vtS = stam + (kof === 't' ? 'te' : 'de'), vtP = vtS + 'n';
+  const vd = (noge ? '' : 'ge') + stam + (/[td]$/.test(stam) ? '' : kof);
+  const [S1, s1] = pick(SUBJ);
+  if(t === 'ttt'){
+    const k = R(0, 2);
+    if(k === 0) return {q:`<span class="note">tt (nu) – ${inf}</span><br>${S1} ______ ${tail}.`, a:[hij], e:`Onderwerp ‘${s1}’ = hij of zij. Stam ‘${stam}’ ${hij === stam ? 'eindigt al op een t, dus geen extra t' : '+ t'}: ${hij}.`};
+    if(k === 1) return {q:`<span class="note">tt (nu) – ${inf}</span><br>______ jij ${tail}?`, a:[cap(stam)], e:`‘Jij’ staat áchter het werkwoord, dus geen t: ${cap(stam)} jij … ? Let op de hoofdletter: het woord staat vooraan de zin.`};
+    return {q:`<span class="note">tt (nu) – ${inf}</span><br>Wanneer ______ je vader ${tail}?`, a:[hij], e:`Instinker! Het onderwerp is niet ‘je’ maar ‘je vader’ (= hij). Dus stam + t: ${hij}.`};
+  }
+  if(t === 'vtt'){
+    if(Math.random() < .5) return {q:`<span class="note">vt (toen) – ${inf}</span><br>Gisteren ______ ${s1} ${tail}.`, a:[vtS], e:`Kijk naar de stam ‘${stam}’. ${kof === 't' ? `Die eindigt op een letter uit ’t kofschip, dus -te` : `Die eindigt níet op een letter uit ’t kofschip, dus -de`}: ${vtS}.`};
+    return {q:`<span class="note">vt (toen) – ${inf}</span><br>Vorige week ______ wij ${tail}.`, a:[vtP], e:`Meervoud verleden tijd: stam ‘${stam}’ + ${kof === 't' ? '-ten (’t kofschip)' : '-den (niet in ’t kofschip)'} = ${vtP}.`};
+  }
+  return {q:`<span class="note">${inf}</span><br>Gisteren ${aux === 'is' ? 'is' : 'heeft'} ${s1} ${tail} ______.`, a:[vd], e:`Voltooid deelwoord: ${noge ? 'geen ‘ge’ (het werkwoord begint al met een voorvoegsel)' : 'ge'} + stam ‘${stam}’ + ${/[td]$/.test(stam) ? 'niets extra (de stam eindigt al op t/d)' : kof + (kof === 't' ? ' (’t kofschip)' : ' (niet in ’t kofschip)')} = ${vd}.`};
+}
+const GEN_TOPICS = {rek:Object.keys(GEN), taal:['ttt','vtt','vd']};
+let genSeq = 0;
+function makeGen(d, t, lvl){
+  const base = d === 'rek' ? GEN[t](lvl) : genWW(t);
+  if(base.pre === '€') base.a = [fm(numOf(base.a[0]))];
+  return Object.assign({id:`g-${t}-${Date.now()}-${genSeq++}`, d, t, l: lvl === 3 ? '1S' : '1F', gen:true, lvl, kaal: d === 'rek', e:''}, base);
+}
+
+/* ---------- DATUMS ---------- */
+const dayNum = d => Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5);
+const TODAY = () => dayNum(new Date());
+const TOETS = dayNum(new Date(2027, 0, 26));
+const INT = [0, 1, 2, 4, 8, 14];
+const dateNL = arr => new Date(arr[0], arr[1], arr[2]).toLocaleDateString('nl-NL', {day:'numeric', month:'long'});
+
+/* ---------- STATE ---------- */
+const KEY = 'doorstroomtrainer-v1';
+const fresh = () => ({v:3, seed:Math.floor(Math.random() * 1e9), name:'', route:'gt', kleur:'lavendel', ans:{}, pos:{rek:0,lez:0,taal:0}, done:{},
+  welcomed:false, pin:null, cito:{vo:{rek:{},lez:{},taal:{}}, vt:{rek:{},lez:{},taal:{}}}, citoChecked:{}, unlock:{}, box:{}, th:{}, top:{}, days:{}, sess:null, updated:0});
+function fix(s){
+  s = Object.assign(fresh(), s);
+  if(!ROUTES[s.route]) s.route = 'gt';
+  if(!THEMES[s.kleur]) s.kleur = 'lavendel';
+  if(!s.welcomed && (s.name || Object.keys(s.ans || {}).length)) s.welcomed = true;
+  if(!s.seed) s.seed = Math.floor(Math.random() * 1e9);
+  if(s.cito && s.cito.rek && !s.cito.vt){ /* oude vorm (v2): alleen de voorbeeldtoets */
+    s.cito = {vo:{rek:{},lez:{},taal:{}}, vt:s.cito};
+    for(const d of ['rek','lez','taal']) if(s.citoChecked[d]){s.citoChecked['vt-' + d] = s.citoChecked[d]; delete s.citoChecked[d];}
+    for(const k of Object.keys(s.ans)) {const m = k.match(/^c-(rek|lez|taal)-(\d+)$/); if(m){s.ans[`c-vt-${m[1]}-${m[2]}`] = s.ans[k]; delete s.ans[k];}}
+  }
+  for(const set of Object.keys(CITO_SETS)) s.cito[set] = Object.assign({rek:{},lez:{},taal:{}}, s.cito[set] || {});
+  s.v = 3;
+  return s;
+}
+let S = fresh();
+try{const raw = localStorage.getItem(KEY); if(raw) S = fix(JSON.parse(raw));}catch(e){}
+if(window.claude?.hot?.data?.state) S = fix(window.claude.hot.data.state);
+let view = {v:'home'};
+window.claude?.hot?.snapshot?.(() => ({state:S}));
+let dbDoc = null, dbBusy = false, dbAgain = false, dbTimer = 0;
+function save(){
+  S.updated = Date.now();
+  try{localStorage.setItem(KEY, JSON.stringify(S));}catch(e){}
+  if(dbDoc){clearTimeout(dbTimer); dbTimer = setTimeout(pushDb, 1200);}
+}
+async function pushDb(){
+  if(!dbDoc) return;
+  if(dbBusy){dbAgain = true; return;}
+  dbBusy = true;
+  try{await dbDoc.set({state:JSON.parse(JSON.stringify(S))});}catch(e){}
+  dbBusy = false;
+  if(dbAgain){dbAgain = false; pushDb();}
+}
+(async () => {
+  try{
+    const db = await window.claude?.use?.('db');
+    const user = await window.claude?.use?.('user');
+    if(!db || !user) return;
+    const id = await user.id();
+    if(!id) return;
+    const ref = db.collection('data/users/' + id).doc('trainer');
+    const snap = await ref.get();
+    const remote = snap.exists ? snap.data()?.state : null;
+    if(remote && (remote.updated || 0) > (S.updated || 0)){
+      S = fix(JSON.parse(JSON.stringify(remote)));
+      try{localStorage.setItem(KEY, JSON.stringify(S));}catch(e){}
+      if(view.v !== 'test' && view.v !== 'practice') render();
+    }
+    dbDoc = ref;
+    if(S.updated && (!remote || (remote.updated || 0) < S.updated)) pushDb();
+  }catch(e){}
+})();
+
+/* ---------- SPEECH ----------
+   Stem van het apparaat. Op Android komt de lijst met stemmen pas na een tijdje binnen,
+   dus we laden hem vooraf en spreken desnoods zonder gekozen stem met taal nl-NL. */
+const SY = 'speechSynthesis' in window ? window.speechSynthesis : null;
+let nlVoice = null;
+function pickVoice(){
+  try{const vs = SY.getVoices(); nlVoice = vs.find(v => /^nl[-_]nl/i.test(v.lang)) || vs.find(v => /^nl/i.test(v.lang)) || null;}catch(e){}
+}
+if(SY){pickVoice(); try{SY.addEventListener('voiceschanged', pickVoice);}catch(e){SY.onvoiceschanged = pickVoice;}}
+function speak(text){
+  const fail = () => document.getElementById('saymsg')?.classList.remove('hidden');
+  if(!SY) return fail();
+  try{
+    if(!nlVoice) pickVoice();
+    if(SY.speaking || SY.pending) SY.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = nlVoice ? nlVoice.lang.replace('_', '-') : 'nl-NL';
+    if(nlVoice) u.voice = nlVoice;
+    u.rate = .85;
+    let started = false;
+    u.onstart = () => {started = true;};
+    u.onerror = e => {if(e.error !== 'interrupted' && e.error !== 'canceled') fail();};
+    SY.speak(u);
+    if(SY.paused) SY.resume();
+    setTimeout(() => {if(!started && !SY.speaking) fail();}, 3000);
+  }catch(e){fail();}
+}
+
+/* ---------- NAKIJKEN ---------- */
+const norm = s => String(s ?? '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[.!]$/, '');
+const numOf = s => {
+  let t = String(s).replace(/[€\s]/g, '').replace(/−/g, '-');
+  if(/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+  t = t.replace(',', '.');
+  return /^-?\d+(\.\d+)?$/.test(t) ? parseFloat(t) : null;
+};
+/* cs: hoofdlettergevoelig (taal), want 'Vind' vooraan de zin is anders dan 'vind' */
+function openRight(accepted, given, cs){
+  if(given == null || String(given).trim() === '') return false;
+  return accepted.some(acc => {
+    if(cs) return String(given).trim().replace(/\s+/g, ' ').replace(/[.!]$/, '') === acc;
+    if(acc.includes('/')) {const a = fracVal(acc), g = fracVal(given); return a !== null && g !== null && Math.abs(a - g) < 1e-9;}
+    const na = numOf(acc), ng = numOf(given);
+    if(na !== null && ng !== null) return Math.abs(na - ng) < 1e-9;
+    return norm(given) === norm(acc);
+  });
+}
+function check(q, given){
+  if(given == null || given === '') return false;
+  if(q.um) return Array.isArray(given) && Number(given[0]) === q.um[0] && Number(given[1]) === q.um[1];
+  if(q.o) return Number(given) === q.a;
+  if(q.frac){const g = fracVal(given); return g !== null && q.a.some(a => Math.abs((fracVal(a) ?? NaN) - g) < 1e-9);}
+  return openRight(q.a, given, q.d === 'taal');
+}
+function citoRight(c, v){
+  if(v == null || v === '') return false;
+  if(c.k === 'mc') return v === c.a;
+  if(c.k === 'multi') return [...v].sort().join('') === c.a;
+  if(c.k === 'uurmin') return Array.isArray(v) && Number(v[0]) === c.o[0] && Number(v[1]) === c.o[1];
+  return openRight(c.o, v, c.d === 'taal');
+}
+const rightText = q => q.um ? `${q.um[0]} uur en ${q.um[1]} minuten` : q.o ? (q.mdo ? md(q.o[q.a]) : esc(q.o[q.a])) : esc(q.a[0]);
+
+/* ---------- OPTIES SCHUDDEN ----------
+   Vaste volgorde per leerling en vraag (seed), zodat terugbladeren hetzelfde blijft.
+   Niet bij vragen met keep (volgorde hoort bij de inhoud) of met een plaatje (img). */
+function order(q){
+  const idx = q.o.map((_, i) => i);
+  if(q.keep || q.img) return idx;
+  let h = S.seed;
+  for(const ch of q.id) h = (h * 31 + ch.charCodeAt(0)) % 2147483647;
+  for(let i = idx.length - 1; i > 0; i--){
+    h = (h * 16807) % 2147483647;
+    const j = h % (i + 1);
+    [idx[i], idx[j]] = [idx[j], idx[i]];
+  }
+  return idx;
+}
+
+/* ---------- SCORES ---------- */
+const hiLvl = l => l === '2F' || l === '1S';
+const weight = (q, route) => !hiLvl(q.l) ? 1 : ROUTES[route].lvl[q.d] === '1F+' ? .5 : 1;
+const status = (pct, route = S.route) => pct === null ? '' : pct >= ROUTES[route].green ? 'g' : pct >= .5 ? 'o' : 'r';
+const allDone = () => Object.keys(DOMS).every(d => S.done[d]);
+const anyDone = () => Object.keys(DOMS).some(d => S.done[d]);
+function testScore(d, t, route){
+  let w = 0, s = 0, made = 0;
+  for(const q of ALLQ){
+    if(q.d !== d || q.t !== t) continue;
+    if(!q.cito && !S.done[q.d]) continue; /* instaptoets telt pas als het deel af is */
+    const a = S.ans[q.id]; if(!a) continue;
+    made++; const wt = weight(q, route); w += wt; if(a.ok) s += wt;
+  }
+  return {made, pct: w ? s / w : null};
+}
+function topicPct(d, t, route = S.route){
+  const th = S.th[d + '.' + t] || [];
+  if(th.length >= 4){const last = th.slice(-10); return {pct: last.reduce((a, b) => a + b, 0) / last.length, made: th.length, src:'oefenen'};}
+  const ts = testScore(d, t, route);
+  return {pct: ts.pct, made: ts.made, src:'toets'};
+}
+function topicRows(route = S.route){
+  const rows = [];
+  for(const d of Object.keys(DOMS)) for(const [t, name] of Object.entries(TOPICS[d])){
+    const sc = topicPct(d, t, route);
+    if(sc.made) rows.push({d, t, name, ...sc, st: status(sc.pct, route)});
+  }
+  return rows;
+}
+function domMeter(d){
+  const rs = topicRows().filter(x => x.d === d && x.pct !== null);
+  if(!rs.length) return null;
+  return rs.reduce((s, x) => s + Math.min(x.pct / ROUTES[S.route].green, 1), 0) / rs.length;
+}
+function domEstimate(d){
+  if(!S.done[d]) return null;
+  const qs = byDom(d).filter(q => S.ans[q.id]);
+  const lo = qs.filter(q => !hiLvl(q.l)), hi = qs.filter(q => hiLvl(q.l));
+  const f1 = lo.length ? lo.filter(q => S.ans[q.id].ok).length / lo.length : 0;
+  const f2 = hi.length ? hi.filter(q => S.ans[q.id].ok).length / hi.length : 0;
+  const H = DOMS[d].hi;
+  const label = f1 < .55 ? 'onder 1F' : f1 >= .75 && f2 >= .7 ? H : f2 >= .45 ? 'richting ' + H : '1F';
+  const pos = Math.min(f1 / .75, 1) * 50 + (f1 >= .75 ? Math.min(f2 / .7, 1) * 50 : f1 >= .55 ? Math.min(f2 / .7, 1) * 25 : 0);
+  return {label, pos: Math.round(pos)};
+}
+function focusList(rows){
+  const weak = rows.filter(x => x.st === 'r' || x.st === 'o').sort((a, b) => a.pct - b.pct);
+  const queues = Object.keys(DOMS).map(d => weak.filter(x => x.d === d));
+  const out = [];
+  while(out.length < 6 && queues.some(q => q.length)) for(const q of queues) if(q.length && out.length < 6) out.push(q.shift());
+  return out;
+}
+
+/* ---------- OEFENEN: bakjes en kale-sommenladder ---------- */
+function stage(t){
+  if(!S.top[t]){
+    const k = Q.find(q => q.d === 'rek' && q.t === t && q.f === 'kaal');
+    const wrong = k && S.ans[k.id] && !S.ans[k.id].ok;
+    S.top[t] = wrong ? {stage:'kaal', lvl:1, hist:[], need:10, cf:0} : {stage:'context', lvl:3, hist:[], need:10, cf:0};
+  }
+  return S.top[t];
+}
+function weightedTopic(d, skip){
+  const W = {r:4, o:2.5, g:1, '':1.5};
+  const ts = Object.keys(TOPICS[d]).filter(t => !skip?.(t));
+  if(!ts.length) return null;
+  const ws = ts.map(t => W[status(topicPct(d, t).pct)]);
+  let r = Math.random() * ws.reduce((a, b) => a + b, 0);
+  for(let i = 0; i < ts.length; i++){r -= ws[i]; if(r <= 0) return ts[i];}
+  return ts[ts.length - 1];
+}
+function buildSession(mode){
+  const today = TODAY();
+  if(mode && mode.dictee){
+    const dd = DQ.filter(q => S.box[q.id] && S.box[q.id].due <= today).sort((a, b) => S.box[a.id].due - S.box[b.id].due).slice(0, 5);
+    const nw = DQ.filter(q => !S.box[q.id]).sort(() => Math.random() - .5);
+    const rest = DQ.filter(q => S.box[q.id] && S.box[q.id].due > today).sort(() => Math.random() - .5);
+    const items = dd.concat(nw, rest).slice(0, 5).map(q => ({ref:q.id}));
+    return {mode:'dictee', items, i:0, ok:0, n:0, fb:null, msgs:[]};
+  }
+  if(mode && mode.kaal){
+    const st = stage(mode.kaal);
+    const lvl = st.stage === 'kaal' ? st.lvl : 3;
+    return {mode:'kaal', topic:mode.kaal, items:Array.from({length:10}, () => ({g:makeGen('rek', mode.kaal, lvl)})), i:0, ok:0, n:0, fb:null, msgs:[]};
+  }
+  const used = new Set();
+  const due = POOL.filter(q => S.box[q.id] && S.box[q.id].due <= today).sort((a, b) => S.box[a.id].due - S.box[b.id].due || S.box[a.id].b - S.box[b.id].b).slice(0, 10);
+  due.forEach(q => used.add(q.id));
+  const fresh = q => !S.box[q.id] && !used.has(q.id);
+  const out = due.filter(q => q.d !== 'lez').map(q => ({ref:q.id}));
+  const lezDue = due.filter(q => q.d === 'lez').map(q => ({ref:q.id}));
+  /* lezen: één tekst per sessie, met de nog niet geoefende vragen erbij */
+  let lezNew = [];
+  const unseenLez = POOL.filter(q => q.d === 'lez' && fresh(q));
+  if(unseenLez.length && lezDue.length < 3){
+    const W = {r:4, o:2.5, g:1, '':1.5};
+    const texts = [...new Set(unseenLez.map(q => q.x))];
+    texts.sort((a, b) => unseenLez.filter(q => q.x === b).reduce((s, q) => s + W[status(topicPct('lez', q.t).pct)], 0) - unseenLez.filter(q => q.x === a).reduce((s, q) => s + W[status(topicPct('lez', q.t).pct)], 0));
+    lezNew = unseenLez.filter(q => q.x === texts[0]).slice(0, 6);
+    lezNew.forEach(q => used.add(q.id));
+  }
+  let slots = Math.max(8, 18 - due.length - lezNew.length);
+  const cycle = ['rek', 'taal', 'rek', 'taal', 'rek'];
+  let c = 0, guard = 0;
+  while(slots > 0 && guard++ < 80){
+    const d = cycle[c++ % cycle.length];
+    if(d === 'rek'){
+      const t = weightedTopic('rek');
+      const st = stage(t);
+      if(st.stage === 'kaal'){out.push({g:makeGen('rek', t, st.lvl)}); slots--; continue;}
+      const q = POOL.find(q => q.d === 'rek' && q.t === t && fresh(q) && !(q.f === 'kaal'));
+      if(q){used.add(q.id); out.push({ref:q.id}); slots--; continue;}
+      const any = POOL.find(q => q.d === 'rek' && fresh(q));
+      if(any){used.add(any.id); out.push({ref:any.id}); slots--; continue;}
+      out.push({g:makeGen('rek', t, 3)}); slots--;
+    } else {
+      const t = weightedTopic('taal');
+      const q = POOL.find(q => q.d === 'taal' && q.t === t && fresh(q));
+      if(q){used.add(q.id); out.push({ref:q.id}); slots--; continue;}
+      if(GEN_TOPICS.taal.includes(t)){out.push({g:makeGen('taal', t, 2)}); slots--; continue;}
+      const any = POOL.find(q => q.d === 'taal' && fresh(q));
+      if(any){used.add(any.id); out.push({ref:any.id}); slots--; continue;}
+      out.push({g:makeGen('taal', pick(GEN_TOPICS.taal), 2)}); slots--;
+    }
+  }
+  for(let i = out.length - 1; i > 0; i--){const j = Math.floor(Math.random() * (i + 1)); [out[i], out[j]] = [out[j], out[i]];}
+  const mid = Math.floor(out.length / 2);
+  const lez = lezDue.concat(lezNew.map(q => ({ref:q.id})));
+  lez.sort((a, b) => (byId[a.ref].x > byId[b.ref].x ? 1 : -1));
+  out.splice(mid, 0, ...lez);
+  return {mode:'dag', items:out, i:0, ok:0, n:0, fb:null, msgs:[]};
+}
+const itemOf = e => e.g || byId[e.ref];
+/* kale sommen en dictee zijn losse rondjes: ze onderbreken de dagelijkse oefening niet */
+let side = null;
+const curSess = () => view.side ? side : S.sess;
+function afterAnswer(e, ok, sess = S.sess){
+  const q = itemOf(e), today = TODAY();
+  if(!e.retry){
+    sess.n++; if(ok) sess.ok++;
+    const k = q.d + '.' + q.t;
+    S.th[k] = (S.th[k] || []).concat(ok ? 1 : 0).slice(-12);
+    if(!q.gen){
+      const b = S.box[q.id] || {b:0, due:today, n:0};
+      if(ok){b.b = Math.min(5, b.b + 1); let due = today + INT[b.b]; if(due >= TOETS - 1) due = Math.max(today + 1, TOETS - 2); b.due = due;}
+      else {b.b = 1; b.due = today + 1;}
+      b.n++; S.box[q.id] = b;
+    }
+    if(q.d === 'rek' && GEN[q.t]){
+      const st = stage(q.t);
+      if(q.gen && st.stage === 'kaal'){
+        st.hist = st.hist.concat(ok ? 1 : 0).slice(-10);
+        const need = st.need || 10, last = st.hist.slice(-need);
+        if(last.length >= Math.min(need, 8) && last.reduce((a, b) => a + b, 0) >= Math.ceil(last.length * .8)){
+          st.hist = [];
+          if(st.lvl >= 3 || st.need === 5){st.stage = 'context'; st.need = 10; sess.msgs.push(`Super! Je kunt de kale sommen van <b>${TOPICS.rek[q.t].toLowerCase()}</b>. Nu ga je verder met verhaaltjessommen.`);}
+          else {st.lvl++; sess.msgs.push(`Level omhoog! Kale sommen <b>${TOPICS.rek[q.t].toLowerCase()}</b>: niveau ${st.lvl} van 3.`);}
+        }
+      } else if(!q.gen && st.stage === 'context' && q.f !== 'kaal'){
+        st.cf = ok ? 0 : (st.cf || 0) + 1;
+        if(st.cf >= 2){Object.assign(st, {stage:'kaal', lvl:3, hist:[], need:5, cf:0}); sess.msgs.push(`Dit onderwerp (<b>${TOPICS.rek[q.t].toLowerCase()}</b>) gaat nog niet helemaal goed in een verhaaltje. Pip zet er eerst een paar kale sommen voor je klaar.`);}
+      }
+    }
+  }
+  if(!ok){
+    const copy = Object.assign({}, e, {retry:true});
+    sess.items.splice(Math.min(sess.i + 4, sess.items.length), 0, copy);
+  }
+}
+
+/* ---------- MAATJE ---------- */
+const cat = (cls = 'buddy') => `<svg class="${cls}" viewBox="0 0 160 170" aria-hidden="true">
+<path class="tail" d="M128 150c22-4 30-26 20-44" fill="none" stroke="var(--acc)" stroke-width="12" stroke-linecap="round"/>
+<ellipse cx="80" cy="140" rx="50" ry="28" fill="var(--acc)"/>
+<ellipse cx="80" cy="146" rx="28" ry="16" fill="#fff" opacity=".85"/>
+<path d="M30 40 L40 8 L62 30 Z M130 40 L120 8 L98 30 Z" fill="var(--acc)"/>
+<path d="M38 34 L42 18 L54 30 Z M122 34 L118 18 L106 30 Z" fill="#ffc9de"/>
+<circle cx="80" cy="66" r="52" fill="var(--acc)"/>
+<ellipse cx="80" cy="84" rx="30" ry="22" fill="#fff" opacity=".9"/>
+<ellipse cx="60" cy="62" rx="7" ry="9" fill="#1e1b2e"/><ellipse cx="100" cy="62" rx="7" ry="9" fill="#1e1b2e"/>
+<circle cx="62" cy="59" r="2.5" fill="#fff"/><circle cx="102" cy="59" r="2.5" fill="#fff"/>
+<path d="M75 76 h10 l-5 6 z" fill="#ff7aa8"/>
+<path d="M80 82 q-6 9 -13 3 M80 82 q6 9 13 3" fill="none" stroke="#1e1b2e" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="47" cy="80" r="7" fill="#ff9ec1" opacity=".7"/><circle cx="113" cy="80" r="7" fill="#ff9ec1" opacity=".7"/>
+<path d="M44 74 l-22 -4 M44 80 l-22 2 M116 74 l22 -4 M116 80 l22 2" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+</svg>`;
+const hi = () => S.name ? `Hoi ${esc(S.name)}!` : 'Hoi!';
+const daysLeft = () => TOETS - TODAY();
+const practicedDays = () => Object.keys(S.days).length;
+function buddyText(){
+  const left = Object.keys(DOMS).filter(d => !S.done[d]);
+  if(view.v === 'practice'){
+    const fb = curSess()?.fb;
+    if(fb) return fb.ok ? pick(['Goed zo!', 'Yes, helemaal goed!', 'Knap gedaan!', 'Top!']) : 'Geeft niks, zo leer je juist. Lees de uitleg en probeer het straks nog een keer.';
+    return 'Rustig lezen, en gebruik gerust kladpapier.';
+  }
+  if(view.v === 'welcome'){
+    const st = view.step || 1;
+    if(st === 1) return 'Hoi! Ik ben Pip. Ik help je oefenen voor de doorstroomtoets. Hoe heet jij? En welke kleur vind je mooi?';
+    if(st === 2) return `Leuk je te ontmoeten${S.name ? ', <b>' + esc(S.name) + '</b>' : ''}! Wat is jouw doel?`;
+    return `Super, op naar <b>${ROUTES[S.route].name}</b>! Zo gaan we het doen:`;
+  }
+  if(view.v === 'profile') return 'Hier kun je je naam, je kleur en je doel veranderen.';
+  if(view.v === 'results') return `Kijk eens wat je al kunt! De onderwerpen met <b>één ster</b> komen vaker terug bij het oefenen.`;
+  if(view.v === 'cito') return `Dit is een <b>meting</b>: maak hem in één keer, net als de echte toets. Daarna zie je hoe ver je bent.`;
+  if(!anyDone() && !Object.keys(S.ans).length) return `${hi()} Ik ben Pip. Begin met <b>deel 1</b> van de instaptoets. Gokken hoeft niet: zeg gerust <b>Weet ik niet</b>.`;
+  if(left.length) return `${hi()} Nog ${left.length === 1 ? 'één deel' : left.length + ' delen'} van de instaptoets. Daarna gaan we elke dag een beetje oefenen!`;
+  const dl = daysLeft();
+  if(S.days[TODAY()]) return `${hi()} Je hebt vandaag al geoefend. Nog ${dl} dagen tot de toets. Morgen weer?`;
+  return `${hi()} Nog <b>${dl} dagen</b> tot de doorstroomtoets. Klaar voor je oefening van vandaag?`;
+}
+
+/* ---------- RENDER HELPERS ---------- */
+const app = document.getElementById('app');
+const pct = x => Math.round(x * 100) + '%';
+const starsHTML = st => {const n = st === 'g' ? 3 : st === 'o' ? 2 : 1; return `<span class="stars" aria-label="${n} van 3 sterren">${[0,1,2].map(i => `<span class="${i < n ? 'on' : 'off'}">★</span>`).join('')}</span>`;};
+function hero(cls = ''){
+  return `<div class="hero ${cls}"><div class="wrap herogrid">${cat()}
+  <div><h1>Doorstroomtrainer</h1><div class="bubble" style="margin-top:12px">${buddyText()}</div></div>
+  <div class="nav">${view.v !== 'home' ? '<button class="ghost" data-go="home">← Start</button>' : ''}${anyDone() && view.v !== 'results' ? '<button class="pri" data-go="results">Mijn overzicht</button>' : ''}${view.v !== 'profile' ? '<button class="ghost" data-go="profile">Mijn profiel</button>' : ''}</div></div></div>`;
+}
+function meters(){
+  return `<div class="meters">${Object.entries(DOMS).map(([d, D]) => {
+    const m = domMeter(d);
+    return `<div class="meter" style="--c:${D.c}"><span class="nm">${D.name}</span><div class="bar" role="img" aria-label="${D.name}: ${m === null ? 'nog niet gemaakt' : pct(m) + ' van je doel'}"><i style="width:${m === null ? 0 : m * 100}%"></i></div><span class="v">${m === null ? '–' : pct(m)}</span></div>`;
+  }).join('')}</div>`;
+}
+function confetti(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = document.createElement('div'); box.className = 'confetti';
+  const cols = [THEMES[S.kleur], '#ffc12e', '#3fc47b', '#5c9cff', '#ff7aa8'];
+  box.innerHTML = Array.from({length:70}, (_, i) => `<i style="left:${Math.random() * 100}%;background:${cols[i % cols.length]};animation-delay:${Math.random() * .6}s;transform:rotate(${Math.random() * 180}deg)"></i>`).join('');
+  document.body.appendChild(box); setTimeout(() => box.remove(), 3500);
+}
+const ICON_SPEAK = '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const isNarrow = () => window.matchMedia('(max-width:900px)').matches;
+const ICON = {
+  home:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>',
+  star:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>',
+  user:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'
+};
+function tabbar(){
+  const cur = view.v === 'results' ? 'results' : view.v === 'profile' || view.v === 'parent' ? 'profile' : 'home';
+  const t = (go, ic, lab) => `<button data-go="${go}" class="${cur === go ? 'on' : ''}" ${cur === go ? 'aria-current="page"' : ''}>${ICON[ic]}<span>${lab}</span></button>`;
+  return `<nav class="tabbar" aria-label="Menu">${t('home', 'home', 'Vandaag')}${t('results', 'star', 'Overzicht')}${t('profile', 'user', 'Ik')}</nav>`;
+}
+const isOpen = set => TODAY() >= dayNum(new Date(...CITO_SETS[set].open)) || !!S.unlock[set];
+function textBlock(q){
+  const T = TEXTS[q.x];
+  return `<div class="seg" role="tablist"><button data-rt="tekst" role="tab">Tekst</button><button data-rt="vraag" role="tab">Vraag</button></div>
+  <div class="text"><h3>${esc(T.title)}</h3>${T.html || T.body.map((p, k) => `<p><span class="al">${k + 1}</span>${p}</p>`).join('')}<button class="pri togo" data-rt="vraag">Naar de vraag →</button></div>`;
+}
+const tqOpen = (q, first, D) => `<div class="tq ${q.x ? 'read' : ''}" data-rt="${q.x && first ? 'tekst' : 'vraag'}" style="--c:${D.c}">`;
+function syncTabs(){app.querySelectorAll('.seg [data-rt]').forEach(b => {const on = b.dataset.rt === app.querySelector('.tq')?.dataset.rt; b.classList.toggle('on', on); b.setAttribute('aria-selected', on);});}
+function inputFor(q, prev, disabled){
+  const dis = disabled ? 'disabled' : '';
+  if(q.o) return `<div class="opts" role="radiogroup">${order(q).map((k, pos) => {const on = prev != null && Number(prev) === k; return `<label class="opt ${on ? 'sel' : ''}"><input type="radio" name="mc" value="${k}" ${on ? 'checked' : ''} ${dis}><span class="bub">${'ABCDE'[pos]}</span><span>${q.mdo ? md(q.o[k]) : esc(q.o[k])}</span></label>`;}).join('')}</div>`;
+  if(q.um) return `<div class="ans"><input type="text" id="um0" inputmode="numeric" style="width:90px" value="${esc(prev?.[0] ?? '')}" aria-label="uur" ${dis}> uur en <input type="text" id="um1" inputmode="numeric" style="width:90px" value="${esc(prev?.[1] ?? '')}" aria-label="minuten" ${dis}> minuten</div>`;
+  const numeric = q.d === 'rek' && !q.frac && !(q.a || []).some(a => /\//.test(a));
+  return `<div class="ans">${q.pre ? `<span>${esc(q.pre)}</span>` : ''}<input type="text" id="open" inputmode="${numeric ? 'decimal' : 'text'}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(prev ?? '')}" aria-label="Je antwoord" ${dis}>${q.u ? `<span>${esc(q.u)}</span>` : ''}</div>`;
+}
+function dictHTML(q){
+  return q.s ? `<div class="say"><button class="speak" id="sayb" aria-label="Lees de zin voor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><span class="note">Tik om (nog eens) te luisteren. Je hoort de zin en daarna het woord.</span></div>
+    <div class="gap">${esc(q.g)}</div>
+    <div id="saymsg" class="hidden note">Voorlezen lukt niet op dit apparaat. Vraag iemand om de zin voor te lezen. <span class="tip">Tip voor ouders: zet in de instellingen van de telefoon bij <b>Tekst-naar-spraak</b> de spraakengine van Google aan en download de taal <b>Nederlands</b>.</span> <button class="ghost" id="showzin">Toon zin (voor de voorlezer)</button> <span id="zin" class="hidden"><b>${esc(q.s)}</b></span></div>` : '';
+}
+function readGiven(q){
+  if(q.o) return app.querySelector('.opt input:checked')?.value ?? null;
+  if(q.um){const a = document.getElementById('um0').value.trim(), b = document.getElementById('um1').value.trim(); return a === '' && b === '' ? null : [a || '0', b || '0'];}
+  return document.getElementById('open').value.trim();
+}
+function wireInputs(q, onEnter){
+  const inp = document.getElementById('open') || document.getElementById('um0');
+  if(inp && !inp.disabled){if(!isNarrow()) inp.focus(); app.querySelectorAll('#open,#um0,#um1').forEach(x => x.addEventListener('keydown', e => {if(e.key === 'Enter') onEnter();}));}
+  app.querySelectorAll('.opt input').forEach(r => r.addEventListener('change', () => app.querySelectorAll('.opt').forEach(l => l.classList.toggle('sel', l.querySelector('input').checked))));
+  document.getElementById('sayb')?.addEventListener('click', () => speak(`${q.s} ... ${q.a[0]}`));
+  document.getElementById('showzin')?.addEventListener('click', () => document.getElementById('zin').classList.toggle('hidden'));
+}
+
+/* ---------- VIEWS ---------- */
+function home(){
+  const done = allDone();
+  const parts = Object.entries(DOMS).map(([d, D], k) => {
+    const n = byDom(d).length, m = byDom(d).filter(q => S.ans[q.id]).length, ok = S.done[d];
+    return `<div class="part ${ok ? 'done' : ''}" style="--c:${D.c}"><div class="ic" aria-hidden="true">${D.ic}</div><h3>Deel ${k + 1} · ${D.name}</h3>
+    <div class="meta">${n} vragen · ongeveer ${D.min} minuten${d === 'taal' ? ' · begint met een dictee' : ''}</div>
+    <div class="bar" aria-hidden="true"><i style="width:${m / n * 100}%"></i></div>
+    ${ok ? `<div class="sticker">★ Sticker: ${D.badge}</div>` : ''}
+    <div class="btns">${ok ? `<button class="ghost" data-review="${d}">Antwoorden en uitleg</button>` : `<button class="pri" data-start="${d}">${m ? `Ga verder (${m}/${n})` : 'Start'}</button>`}</div></div>`;
+  }).join('');
+  const today = TODAY();
+  const dueN = POOL.filter(q => S.box[q.id] && S.box[q.id].due <= today).length;
+  const dueD = DQ.filter(q => S.box[q.id] && S.box[q.id].due <= today).length;
+  const practice = done ? `<div class="todo"><div><h2>Oefenen</h2>
+    <p>${S.sess ? `Je bent bezig: vraag ${Math.min(S.sess.i + 1, S.sess.items.length)} van ${S.sess.items.length}.` : `Ongeveer 15 minuten.${dueN ? ` Er staan <b>${dueN} herhaalvragen</b> klaar, plus nieuwe vragen.` : ' Nieuwe vragen, vooral over wat je nog lastig vindt.'}`}</p>
+    <div class="chips"><span class="chip">Nog ${daysLeft()} dagen tot de toets</span><span class="chip">${practicedDays()} ${practicedDays() === 1 ? 'dag' : 'dagen'} geoefend</span>${S.days[today] ? '<span class="chip ok">Vandaag ✓</span>' : ''}</div></div>
+    <div class="btns"><button class="pri big" data-practice="1">${S.sess ? 'Ga verder' : S.days[today] ? 'Nog een ronde' : 'Start oefenen'}</button></div></div>
+    <div class="dcard"><div class="dic" aria-hidden="true">${ICON_SPEAK}</div><div><h3>Dictee</h3><p class="note">5 zinnen: luister en schrijf het woord op.${dueD ? ` ${dueD} ${dueD === 1 ? 'woord' : 'woorden'} om te herhalen.` : ''}</p></div><button class="pri" data-dictee="1">Start</button></div>` : '';
+  const metingen = `<div class="metingen">${Object.entries(CITO_SETS).map(([set, C]) => {
+    const open = isOpen(set), checked = Object.keys(DOMS).filter(d => S.citoChecked[set + '-' + d]).length;
+    return `<div class="meting ${open ? '' : 'locked'}"><div><h3>${C.name}${checked === 3 ? ' ✓' : ''}</h3><p class="note">${C.sub}${open ? '' : ` · gaat open op <b>${dateNL(C.open)}</b>`}</p></div>
+    <div class="btns">${open && done ? Object.entries(DOMS).map(([d, D]) => `<button class="${S.citoChecked[set + '-' + d] ? 'ghost' : 'pri'}" data-cito="${set}:${d}">${D.name}${S.citoChecked[set + '-' + d] ? ' ✓' : ''}</button>`).join('') : `<span class="lockico" aria-label="op slot">🔒</span>`}</div></div>`;
+  }).join('')}<p class="note">Eerst oefenen, dan meten. De metingen zijn echte Cito-voorbeeldtoetsen: maak ze in één keer, op papier, net als de echte toets.</p></div>`;
+  const insta = `<section${done ? '' : ' style="margin-top:6px"'}><h2>Instaptoets${done ? ' ✓' : ''}</h2>
+    ${done ? '<p class="note">Hier kun je je antwoorden en de uitleg nog eens bekijken.</p>' : '<p>Maak de drie delen in je eigen tempo, ook op verschillende dagen. Alles wordt bewaard. Na elk deel zie je je antwoorden met uitleg.</p>'}
+    <div class="parts">${parts}</div></section>`;
+  app.innerHTML = hero() + `<div class="wrap">
+  ${done ? `<section style="margin-top:6px">${practice}</section>
+  <section><h2>Op weg naar ${ROUTES[S.route].name}</h2>${meters()}<p class="note">Hoe voller de balk, hoe dichter je bij je doel bent.</p></section>` : insta}
+  <section><h2>Metingen</h2>${done ? '' : '<p>Na de instaptoets en een paar weken oefenen meet je met de echte Cito-voorbeeldtoetsen hoe ver je bent.</p>'}${metingen}</section>
+  ${done ? insta : ''}</div>`;
+}
+const stairsHTML = () => `<div class="stairs" role="radiogroup" aria-label="Mijn doel">${Object.entries(ROUTES).map(([k, r]) => `<button class="step ${S.route === k ? 'on' : ''}" role="radio" aria-checked="${S.route === k}" data-route="${k}"><b>${r.name}</b><small>${r.sub}</small></button>`).join('')}</div>`;
+const nameHTML = () => `<label for="nm"><b>Mijn naam</b></label><br><input type="text" id="nm" value="${esc(S.name)}" autocomplete="off" maxlength="30" placeholder="Typ je naam">`;
+const colorHTML = () => `<b>Mijn kleur</b><div class="swatches">${Object.entries(THEMES).map(([k, c]) => `<button class="sw ${S.kleur === k ? 'on' : ''}" style="background:${c}" data-kleur="${k}" aria-label="Kleur ${k}" aria-pressed="${S.kleur === k}"></button>`).join('')}</div>`;
+function welcome(){
+  const st = view.step || 1;
+  const dots = `<div class="wdots" aria-label="Stap ${st} van 3">${[1,2,3].map(i => `<i class="${i <= st ? 'on' : ''}"></i>`).join('')}</div>`;
+  let body;
+  if(st === 1) body = `<h2>Hoe heet jij?</h2><div class="wfield">${nameHTML()}</div><div class="wfield">${colorHTML()}</div>
+    <div class="navrow"><span></span><button class="pri big" data-step="2">Volgende →</button></div>`;
+  else if(st === 2) body = `<h2>Welk advies wil je halen?</h2><p>Kies je doel. Je kunt het later altijd nog veranderen.</p>${stairsHTML()}
+    <div class="navrow" style="margin-top:22px"><button class="ghost" data-step="1">← Terug</button><button class="pri big" data-step="3">Volgende →</button></div>`;
+  else body = `<h2>Eerst een instaptoets</h2>
+    <p>Om te zien wat je al kunt, maak je één keer een instaptoets. Die heeft drie delen: <b>rekenen</b>, <b>lezen</b> en <b>taalverzorging</b>. Je mag de delen op verschillende dagen maken.</p>
+    <ul class="wlist"><li>Weet je iets niet? Klik gerust op <b>Weet ik niet</b>. Gokken hoeft niet.</li><li>Na elk deel zie je je antwoorden met uitleg.</li><li>Daarna oefen je elke dag een kwartiertje, vooral met wat je nog lastig vindt.</li></ul>
+    <div class="navrow" style="margin-top:22px"><button class="ghost" data-step="2">← Terug</button><div class="r"><button class="ghost" data-welcome="later">Later beginnen</button><button class="pri big" data-welcome="rek">Start deel 1: Rekenen</button></div></div>`;
+  app.innerHTML = `<div class="welcome"><div class="wrap wgrid">${cat()}<div class="wcard">${dots}<div class="bubble">${buddyText()}</div>${body}</div></div></div>`;
+  if(st === 1) document.getElementById('nm')?.focus();
+}
+function profile(){
+  app.innerHTML = hero() + `<div class="wrap"><section style="margin-top:6px"><h2>Mijn profiel</h2>
+  <div class="settings"><div>${nameHTML()}</div><div>${colorHTML()}</div></div></section>
+  <section><h2>Mijn doel</h2><p>Welk advies wil je halen?</p>${stairsHTML()}</section>
+  <p style="margin-top:26px"><button class="pri" data-go="home">Klaar</button></p>
+  <div class="foot"><button class="link" data-go="parent">Voor ouders en begeleiders</button></div></div>`;
+}
+
+function test(){
+  const d = view.d, list = byDom(d), i = Math.min(S.pos[d] || 0, list.length - 1), q = list[i], D = DOMS[d];
+  const prev = S.ans[q.id];
+  const first = q.x && list.findIndex(x => x.x === q.x) === i;
+  const cheer = i === Math.floor(list.length / 2) ? 'Halverwege, ga zo door!' : i === list.length - 1 ? 'Laatste vraag!' : '';
+  const dictStart = q.s && i === 0;
+  app.innerHTML = hero('qv') + `<div class="wrap">${tqOpen(q, first, D)}${q.x ? textBlock(q) : ''}
+  <div class="qbox">
+    <div class="qhead">${cat('mini mcat')}<span class="qnum">${D.name} · ${i + 1} van ${list.length}</span><div class="bar" aria-hidden="true"><i style="width:${i / list.length * 100}%"></i></div>${cheer ? `<b style="color:var(--deep)">${cheer}</b>` : ''}</div>
+    ${dictStart ? '<div class="intro"><b>Dit deel begint met een dictee.</b> Tik op de luidspreker: je hoort een zin en daarna het woord. Schrijf het woord op dat op de streepjes hoort.</div>' : ''}
+    ${dictHTML(q)}
+    ${q.q ? `<div class="qtext">${q.q}</div>` : '<div class="qtext">Schrijf het woord dat je hoort:</div>'}
+    ${inputFor(q, prev && !prev.idk ? prev.a : null)}
+    <div class="navrow act"><button class="ghost" id="back" ${i === 0 ? 'disabled' : ''} aria-label="Vorige vraag">←<span class="wide"> Vorige</span></button>
+    <div class="r"><button class="ghost" id="idk">Weet ik niet</button><button class="pri" id="next">${i === list.length - 1 ? 'Klaar!' : 'Volgende →'}</button></div></div>
+    <p class="note">Kladpapier mag. Stoppen mag ook altijd: je antwoorden zijn bewaard.</p>
+  </div></div></div>`;
+  const go = (delta, idk) => {
+    let given = null;
+    if(!idk){
+      given = readGiven(q);
+      if(given === null || given === ''){
+        if(delta < 0){S.pos[d] = i - 1; save(); render(); return;}
+        modal(`<h3>Nog geen antwoord</h3><p>Vul een antwoord in, of klik op <b>Weet ik niet</b>.</p><div class="r"><button class="pri" data-close>OK</button></div>`);
+        return;
+      }
+    }
+    S.ans[q.id] = {a: idk ? null : given, ok: idk ? false : check(q, given), idk: !!idk, t: Date.now()};
+    if(delta > 0 && i === list.length - 1){S.done[d] = Date.now(); save(); view = {v:'partdone', d}; render(); confetti(); return;}
+    S.pos[d] = i + delta; save(); render(); window.scrollTo(0, 0);
+  };
+  wireInputs(q, () => document.getElementById('next').click());
+  syncTabs();
+  document.getElementById('next').addEventListener('click', () => go(1, false));
+  document.getElementById('idk').addEventListener('click', () => go(1, true));
+  document.getElementById('back').addEventListener('click', () => go(-1, false));
+}
+
+function partdone(){
+  const d = view.d, D = DOMS[d], list = byDom(d), ok = list.filter(q => S.ans[q.id]?.ok).length;
+  const left = Object.keys(DOMS).filter(k => !S.done[k]);
+  app.innerHTML = hero() + `<div class="wrap"><section style="margin-top:10px;--c:${D.c}"><h2>Deel ${D.name} is klaar!</h2>
+  <p style="font-size:22px">Je hebt de sticker <b class="sticker">★ ${D.badge}</b> verdiend. Je had <b>${ok} van de ${list.length}</b> vragen goed.</p>
+  <p>${left.length ? `Bekijk de uitleg bij je antwoorden en neem dan even pauze. Nog te doen: ${left.map(k => DOMS[k].name).join(' en ')}.` : 'Je hebt de hele instaptoets gemaakt! Vanaf nu ga je elke dag een beetje oefenen.'}</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="pri" data-review="${d}">Antwoorden en uitleg</button><button class="ghost" data-go="${left.length ? 'home' : 'results'}">${left.length ? 'Naar het begin' : 'Mijn overzicht'}</button></div></section></div>`;
+}
+
+function practice(){
+  const sess = curSess();
+  if(!sess || sess.i >= sess.items.length){view = {v:'home'}; return render();}
+  const e = sess.items[sess.i], q = itemOf(e), D = DOMS[q.d], fb = sess.fb;
+  const firstOfText = q.x && (sess.i === 0 || itemOf(sess.items[sess.i - 1]).x !== q.x);
+  const label = sess.mode === 'kaal' ? `Kale sommen · ${TOPICS.rek[sess.topic]}` : sess.mode === 'dictee' ? 'Dictee' : `${D.name} · ${TOPICS[q.d][q.t]}`;
+  app.innerHTML = hero('qv') + `<div class="wrap">${tqOpen(q, firstOfText && !fb, D)}${q.x ? textBlock(q) : ''}
+  <div class="qbox">
+    <div class="qhead">${cat('mini mcat')}<span class="qnum">${esc(label)}</span><div class="bar" aria-hidden="true"><i style="width:${sess.i / sess.items.length * 100}%"></i></div><span class="note">${sess.i + 1} / ${sess.items.length}</span></div>
+    ${e.retry ? '<div class="chip">Nog een keer!</div>' : ''}
+    ${dictHTML(q)}
+    ${q.q ? `<div class="qtext">${q.q}</div>` : '<div class="qtext">Schrijf het woord dat je hoort:</div>'}
+    ${inputFor(q, fb ? fb.given : null, !!fb)}
+    ${fb ? `<div class="fb ${fb.ok ? 'ok' : 'no'}"><b>${fb.ok ? '✓ Goed!' : fb.idk ? 'Geen probleem, hier is de uitleg:' : '✗ Nog niet goed.'}</b>${fb.ok ? '' : ` Het goede antwoord is: <b>${rightText(q)}</b>.`}${q.e ? `<div class="ex">${q.e}</div>` : ''}${fb.msgs.map(m => `<div class="lvlup">${m}</div>`).join('')}</div>` : ''}
+    <div class="navrow act"><span class="wide"></span>
+    <div class="r">${fb ? `<button class="pri" id="next">${sess.i === sess.items.length - 1 ? 'Klaar!' : 'Volgende →'}</button>` : '<button class="ghost" id="idk">Weet ik niet</button><button class="pri" id="chk">Nakijken</button>'}</div></div>
+    <p><button class="link" id="stop">${view.side ? 'Stoppen' : 'Stoppen en later verder'}</button></p>
+  </div></div></div>`;
+  const submit = idk => {
+    let given = null;
+    if(!idk){given = readGiven(q); if(given === null || given === ''){modal(`<h3>Nog geen antwoord</h3><p>Vul een antwoord in, of klik op <b>Weet ik niet</b>.</p><div class="r"><button class="pri" data-close>OK</button></div>`); return;}}
+    const ok = !idk && check(q, given);
+    sess.msgs = [];
+    afterAnswer(e, ok, sess);
+    sess.fb = {ok, idk, given, msgs:sess.msgs.slice()};
+    save(); render();
+    if(ok && !e.retry && Math.random() < .15) confetti();
+  };
+  wireInputs(q, () => (document.getElementById('chk') || document.getElementById('next'))?.click());
+  document.getElementById('chk')?.addEventListener('click', () => submit(false));
+  document.getElementById('idk')?.addEventListener('click', () => submit(true));
+  document.getElementById('next')?.addEventListener('click', () => {
+    sess.fb = null; sess.i++;
+    if(sess.i >= sess.items.length){
+      const t = TODAY(); if(sess.mode !== 'dictee') S.days[t] = (S.days[t] || 0) + 1;
+      view = {v:'practicedone', ok:sess.ok, n:sess.n, mode:sess.mode}; if(sess === side) side = null; else S.sess = null; save(); render(); confetti(); return;
+    }
+    save(); render(); window.scrollTo(0, 0);
+  });
+  document.getElementById('next')?.focus();
+  document.getElementById('stop').addEventListener('click', () => {if(sess === side) side = null; view = {v:'home'}; render(); window.scrollTo(0, 0);});
+  syncTabs();
+}
+
+function practicedone(){
+  const tomorrow = TODAY() + 1;
+  const dueN = POOL.filter(q => S.box[q.id] && S.box[q.id].due <= tomorrow).length;
+  app.innerHTML = hero() + `<div class="wrap"><section style="margin-top:10px"><h2>Oefening klaar!</h2>
+  <p style="font-size:22px">Je had <b>${view.ok} van de ${view.n}</b> in één keer goed. En alles wat fout ging, heb je daarna toch nog goed gedaan.</p>
+  <p>${view.mode === 'kaal' ? 'Goed bezig met de kale sommen!' : view.mode === 'dictee' ? 'Goed bezig met het dictee! De woorden die je fout had, komen morgen terug.' : `Morgen staan er ${dueN ? `<b>${dueN} herhaalvragen</b>` : 'weer nieuwe vragen'} voor je klaar. Je hebt nu <b>${practicedDays()} ${practicedDays() === 1 ? 'dag' : 'dagen'}</b> geoefend.`}</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="pri" data-go="results">Mijn overzicht</button><button class="ghost" data-go="home">Naar het begin</button></div></section></div>`;
+}
+
+function cito(){
+  const {set, d} = view, C = CITO_SETS[set], D = DOMS[d], items = CQ.filter(c => c.set === set && c.d === d), ans = S.cito[set][d], key = set + '-' + d, checked = !!S.citoChecked[key];
+  const ok = checked ? items.filter(c => citoRight(c, ans[c.n])).length : 0;
+  const rowHTML = c => {
+    const v = ans[c.n];
+    let field;
+    if(c.k === 'mc') field = `<div class="bubs" role="radiogroup" aria-label="Vraag ${c.n}">${'ABCDE'.slice(0, c.o).split('').map(L => `<button class="bub-btn ${v === L ? 'on' : ''}" data-cn="${c.n}" data-val="${L}" role="radio" aria-checked="${v === L}" ${checked ? 'disabled' : ''}>${L}</button>`).join('')}</div>`;
+    else if(c.k === 'multi') field = `<div class="bubs">${c.o.map((lab, k) => {const L = 'ABCDEF'[k], on = (v || '').includes(L); return `<button class="bub-btn wide ${on ? 'on' : ''}" data-cn="${c.n}" data-multi="${L}" aria-pressed="${on}" ${checked ? 'disabled' : ''}>${lab}</button>`;}).join('')}<span class="note">kies er twee</span></div>`;
+    else if(c.k === 'uurmin') field = `<div class="bubs"><input type="text" inputmode="numeric" style="width:80px" data-cn="${c.n}" data-part="0" value="${esc(v?.[0] ?? '')}" ${checked ? 'disabled' : ''} aria-label="uur"> uur en <input type="text" inputmode="numeric" style="width:80px" data-cn="${c.n}" data-part="1" value="${esc(v?.[1] ?? '')}" ${checked ? 'disabled' : ''} aria-label="minuten"> minuten</div>`;
+    else field = `<input type="text" data-cn="${c.n}" value="${esc(v ?? '')}" autocomplete="off" autocapitalize="off" spellcheck="false" ${checked ? 'disabled' : ''} aria-label="Antwoord vraag ${c.n}">`;
+    let res = '';
+    if(checked){
+      const good = citoRight(c, v);
+      const right = c.k === 'mc' ? c.a : c.k === 'multi' ? c.o.filter((_, k) => c.a.includes('ABCDEF'[k])).join(' en ') : c.k === 'uurmin' ? `${c.o[0]} uur en ${c.o[1]} minuten` : c.o[0];
+      res = `<div class="res ${good ? 'ok' : 'no'}">${good ? '✓ Goed' : '✗ Goed antwoord: ' + esc(right)}</div>${good ? '' : `<div class="ex">${c.e}</div>`}`;
+    }
+    return `<div class="srow"><span class="n">${c.n}</span>${field}${res}</div>`;
+  };
+  const links = d === 'lez' ? `<a href="${C.pdf.opg}">opgavenboekje</a> en het <a href="${C.pdf.tekst}">tekstboekje</a>` : `<a href="${C.pdf.opg}">opgavenboekje</a>`;
+  app.innerHTML = hero() + `<div class="wrap" style="--c:${D.c}"><section style="margin-top:6px"><h2>${C.name} · ${D.name}</h2>
+  <p>Open het ${links} van Cito (${C.sub}, taak ${C.taak[d]}: ${D.name}). Maak alle opgaven in één keer op papier en vul daarna hier per nummer je antwoord in.${C.pdf.voorlees && d === 'taal' ? ` Voor opgave 1 tot en met 5 leest een volwassene de zinnen voor van het <a href="${C.pdf.voorlees}">voorleesblad</a>. Niet zelf bekijken, want daar staan ook de antwoorden op!` : ''}</p>
+  ${checked ? `<p style="font-size:22px">Je had <b>${ok} van de ${items.length}</b> goed! Bij de foute antwoorden staat uitleg.</p>` : ''}
+  <div class="sheet">${items.map(rowHTML).join('')}</div>
+  <div class="navrow" style="margin-top:16px">${checked ? '<span></span><button class="pri" data-go="results">Mijn overzicht</button>' : '<span class="note">Je antwoorden worden bewaard terwijl je invult.</span><button class="pri" id="ccheck">Nakijken</button>'}</div>
+  </section></div>`;
+  app.querySelectorAll('input[data-cn]').forEach(inp => inp.addEventListener('input', () => {
+    const n = Number(inp.dataset.cn);
+    if(inp.dataset.part !== undefined){const cur = Array.isArray(ans[n]) ? ans[n].slice() : ['', '']; cur[Number(inp.dataset.part)] = inp.value.trim(); ans[n] = cur;}
+    else ans[n] = inp.value.trim();
+    save();
+  }));
+  document.getElementById('ccheck')?.addEventListener('click', () => {
+    const empty = items.filter(c => {const v = ans[c.n]; return v == null || v === '' || (Array.isArray(v) && v.some(x => x === ''));}).length;
+    const doCheck = () => {
+      for(const c of items) S.ans[c.id] = {a: ans[c.n] ?? null, ok: citoRight(c, ans[c.n]), idk: false, t: Date.now()};
+      S.citoChecked[key] = Date.now(); save(); modalEl.innerHTML = ''; render(); window.scrollTo(0, 0); confetti();
+    };
+    if(empty){modal(`<h3>Nog ${empty} ${empty === 1 ? 'vraag' : 'vragen'} leeg</h3><p>Lege vragen tellen als fout. Toch nakijken?</p><div class="r"><button class="ghost" data-close>Verder invullen</button><button class="pri" id="mcheck">Nakijken</button></div>`); document.getElementById('mcheck').addEventListener('click', doCheck);}
+    else doCheck();
+  });
+}
+
+function results(){
+  const rows = topicRows(), focus = focusList(rows), R0 = ROUTES[S.route], done = allDone();
+  const domHTML = Object.entries(DOMS).map(([d, D]) => {
+    const rs = rows.filter(x => x.d === d);
+    if(!rs.length) return `<div class="dom" style="--c:${D.c}"><h2>${D.name}</h2><p class="note">Nog niet gemaakt.</p></div>`;
+    return `<div class="dom" style="--c:${D.c}"><h2>${D.name}</h2>${rs.map(x => {
+      const st = d === 'rek' && done ? stage(x.t) : null;
+      const sub = st && st.stage === 'kaal' ? `Eerst kale sommen: niveau ${st.lvl} van 3` : x.st === 'g' ? 'Kan ik al!' : x.st === 'o' ? 'Bijna! Nog even oefenen.' : 'Hier ga ik mee oefenen.';
+      return `<div class="trow"><span>${x.name}<span class="sub">${sub}</span></span><span class="tr-r">${d === 'rek' && done ? `<button class="ghost small" data-kaal="${x.t}">Kale sommen</button>` : ''}${starsHTML(x.st)}</span></div>`;
+    }).join('')}</div>`;
+  }).join('');
+  app.innerHTML = hero() + `<div class="wrap"><section style="margin-top:6px"><h2>Mijn overzicht · op weg naar ${R0.name}</h2>
+  ${meters()}
+  <div class="two"><div class="focus"><h3>Hier oefen ik vooral mee</h3>${focus.length ? `<ol>${focus.map(x => `<li><b>${x.name}</b> <span class="note">(${DOMS[x.d].name})</span></li>`).join('')}</ol>` : '<p>Je kunt alles al wat je nodig hebt voor dit doel. Knap! Durf je een stap hoger?</p>'}</div>
+  <div><h3>Wat betekenen de sterren?</h3><p><span class="stars"><span class="on">★★★</span></span> kan ik al<br><span class="stars"><span class="on">★★</span><span class="off">★</span></span> bijna<br><span class="stars"><span class="on">★</span><span class="off">★★</span></span> hier ga ik mee oefenen</p>${done ? '<p class="note">Met <b>Kale sommen</b> oefen je een rekenonderwerp zonder verhaaltje, met steeds nieuwe getallen.</p>' : ''}</div></div>
+  ${domHTML}</section></div>`;
+}
+
+function parent(){
+  const r = S.route, R0 = ROUTES[r], rows = topicRows(r), focus = focusList(rows), pairInfo = pairs();
+  const rulers = Object.entries(DOMS).map(([d, D]) => {
+    const est = domEstimate(d), flag = R0.flag[d];
+    return `<div class="ruler" style="--c:${D.c}"><span class="nm">${D.name}</span>
+    <div class="track" role="img" aria-label="${D.name}: ${est ? est.label : 'nog niet gemeten'}"><span class="tick" style="left:50%"></span><span class="tick" style="left:calc(100% - 2px)"></span>
+    <span class="mk" style="left:50%">1F</span><span class="mk" style="left:96%">${D.hi}</span>
+    <span class="fill" style="width:${est ? est.pos : 0}%"></span><span class="flag" style="left:calc(${flag}% - 2px)"></span></div>
+    <span class="est">${est ? esc(est.label) : '<span class="note">niet gemeten</span>'}</span></div>`;
+  }).join('');
+  const citoRows = Object.entries(CITO_SETS).map(([set, C]) => `<tr><td>${C.name}<span class="sub">${C.sub}</span></td>${Object.keys(DOMS).map(d => {
+    const items = CQ.filter(c => c.set === set && c.d === d);
+    if(!S.citoChecked[set + '-' + d]) return '<td class="num note">–</td>';
+    const ok = items.filter(c => S.ans[c.id]?.ok).length;
+    const nw = items.filter(c => !c.seen), nwOk = nw.filter(c => S.ans[c.id]?.ok).length;
+    return `<td class="num">${ok}/${items.length}${C.seen && nw.length < items.length ? `<span class="sub">nieuw: ${nwOk}/${nw.length}</span>` : ''}</td>`;
+  }).join('')}<td>${isOpen(set) ? (S.unlock[set] && TODAY() < dayNum(new Date(...C.open)) ? '<button class="link" data-lock="' + set + '">weer op slot</button>' : 'open') : `op slot tot ${dateNL(C.open)} <button class="link" data-unlock="${set}">nu openen</button>`}</td></tr>`).join('');
+  const boxes = Object.entries(DOMS).map(([d, D]) => {
+    const its = POOL.filter(q => q.d === d && S.box[q.id]);
+    const hiB = its.filter(q => S.box[q.id].b >= 4).length;
+    return `<tr><td>${D.name}</td><td class="num">${its.length}</td><td class="num">${hiB}</td><td class="num">${POOL.filter(q => q.d === d).length}</td></tr>`;
+  }).join('');
+  const ladder = allDone() ? Object.keys(GEN).map(t => {const st = stage(t); return `<tr><td>${TOPICS.rek[t]}</td><td>${st.stage === 'kaal' ? `kale sommen, niveau ${st.lvl} van 3` : 'verhaaltjessommen'}</td></tr>`;}).join('') : '';
+  app.innerHTML = hero() + `<div class="wrap"><section style="margin-top:6px"><h2>Voor ouders en begeleiders · doel ${R0.name}</h2>
+  <p>Hier staan de referentieniveaus en details. Elif ziet in haar eigen overzicht alleen sterren en voortgangsbalken.</p>
+  <h3 style="margin-top:20px">Geschat niveau per vak (instaptoets)</h3>
+  <div class="rulers">${rulers}</div>
+  <p class="note">De rode streep is het doel voor ${R0.name}: lezen en taalverzorging 2F${r === 'gt' ? ', rekenen stevig 1F met een deel van 1S' : ', rekenen 1S'}. Het is een schatting op 20 tot 35 vragen per vak; het toetsadvies volgt uit de combinatie van de drie vakken.</p>
+  <h3 style="margin-top:24px">Metingen (Cito-voorbeeldmateriaal)</h3>
+  <div class="scroll"><table class="ptable"><thead><tr><th>Meting</th>${Object.values(DOMS).map(D => `<th class="num">${D.name}</th>`).join('')}<th>Status</th></tr></thead><tbody>${citoRows}</tbody></table></div>
+  <p class="note">De eindmeting deelt een deel van de opgaven met meting 1. Onder ‘nieuw’ staat de score op alleen de opgaven die Elif nog niet eerder zag; dat is de eerlijkste maat.</p>
+  <h3 style="margin-top:24px">Oefenen</h3>
+  <p>${practicedDays()} dagen geoefend · nog ${daysLeft()} dagen tot de toets (26 januari).</p>
+  <div class="scroll"><table class="ptable"><thead><tr><th>Vak</th><th class="num">Vragen geoefend</th><th class="num">Goed vastgezet (bakje 4–5)</th><th class="num">Vragen beschikbaar</th></tr></thead><tbody>${boxes}</tbody></table></div>
+  <p class="note">Naast deze vragen maakt de app eindeloos veel kale sommen en werkwoordvragen.</p>
+  ${ladder ? `<h3 style="margin-top:24px">Rekenen: kale sommen of verhaaltjes</h3><div class="scroll"><table class="ptable"><thead><tr><th>Onderwerp</th><th>Fase</th></tr></thead><tbody>${ladder}</tbody></table></div>` : ''}
+  <h3 style="margin-top:24px">Onderwerpen</h3>
+  <div class="scroll"><table class="ptable"><thead><tr><th>Vak</th><th>Onderwerp</th><th>Status</th><th class="num">Score</th><th>Bron</th></tr></thead><tbody>
+  ${rows.map(x => `<tr><td>${DOMS[x.d].name}</td><td>${x.name}</td><td><span class="dot ${x.st}"></span>${x.st === 'g' ? 'beheerst' : x.st === 'o' ? 'wankel' : 'oefenen'}</td><td class="num">${pct(x.pct)}</td><td>${x.src === 'oefenen' ? 'laatste oefenvragen' : 'toetsen'}</td></tr>`).join('') || '<tr><td colspan="5">Nog geen gegevens.</td></tr>'}
+  </tbody></table></div>
+  ${pairInfo.length ? `<h3 style="margin-top:24px">Instaptoets: kale som of verhaaltjessom?</h3><div class="scroll"><table class="ptable"><thead><tr><th>Onderwerp</th><th>Kaal</th><th>Verhaal</th><th>Wat betekent dit?</th></tr></thead><tbody>${pairInfo.map(p => `<tr><td>${p.name}</td><td>${p.k ? '✅' : '❌'}</td><td>${p.c ? '✅' : '❌'}</td><td>${p.advice}</td></tr>`).join('')}</tbody></table></div>` : ''}
+  <p style="margin-top:20px"><button class="pri" id="copy">Kopieer samenvatting</button></p>
+  <h3 style="margin-top:28px">Beheer</h3>
+  <p class="note">Deze knoppen staan alleen hier, achter de pincode.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button class="ghost" data-pinchange="1">Pincode wijzigen</button><button class="ghost" data-reset="1">Opnieuw beginnen (alles wissen)</button></div></section></div>`;
+  document.getElementById('copy').addEventListener('click', async () => {
+    const txt = summaryText(rows, focus);
+    try{await navigator.clipboard.writeText(txt); modal('<h3>Gekopieerd</h3><p>Plak de samenvatting in een bericht of mail.</p><div class="r"><button class="pri" data-close>OK</button></div>');}
+    catch(e){modal(`<h3>Kopieer deze tekst</h3><textarea readonly>${esc(txt)}</textarea><div class="r"><button class="pri" data-close>Sluiten</button></div>`);}
+  });
+}
+function pairs(){
+  const out = [];
+  if(!S.done.rek) return out;
+  for(const p of [...new Set(byDom('rek').filter(q => q.p).map(q => q.p))]){
+    const k = Q.find(q => q.p === p && q.f === 'kaal'), c = Q.find(q => q.p === p && q.f === 'context');
+    const ak = S.ans[k.id], ac = S.ans[c.id];
+    if(!ak || !ac) continue;
+    const advice = ak.ok && ac.ok ? 'Beheerst: alleen herhalen.' : !ak.ok && !ac.ok ? 'Eerst kale sommen, dan verhaaltjes.' : ak.ok ? 'Rekenen lukt, de som uit het verhaal halen nog niet.' : 'Verhaal goed, kale som fout: waarschijnlijk slordig.';
+    out.push({name: TOPICS.rek[k.t], k: ak.ok, c: ac.ok, advice});
+  }
+  return out;
+}
+function summaryText(rows, focus){
+  const lines = [`Doorstroomtrainer${S.name ? ' · ' + S.name : ''}`, `Doel: ${ROUTES[S.route].name}`, `Dagen geoefend: ${practicedDays()} · nog ${daysLeft()} dagen tot de toets`, ''];
+  for(const [d, D] of Object.entries(DOMS)){
+    const est = domEstimate(d), n = byDom(d).length, ok = byDom(d).filter(q => S.ans[q.id]?.ok).length;
+    lines.push(`${D.name}: ${est ? est.label + ` (instaptoets ${ok}/${n})` : 'instaptoets nog niet af'}`);
+  }
+  for(const [set, C] of Object.entries(CITO_SETS)){
+    const parts = Object.entries(DOMS).filter(([d]) => S.citoChecked[set + '-' + d]).map(([d, D]) => {const it = CQ.filter(c => c.set === set && c.d === d); return `${D.name} ${it.filter(c => S.ans[c.id]?.ok).length}/${it.length}`;});
+    if(parts.length) lines.push(`${C.name}: ${parts.join(', ')}`);
+  }
+  lines.push('', 'Aandachtspunten:');
+  focus.forEach(x => lines.push(`- ${x.name} (${DOMS[x.d].name}, ${pct(x.pct)})`));
+  if(!focus.length) lines.push('- geen zwakke onderwerpen voor dit doel');
+  return lines.join('\n');
+}
+function review(){
+  const d = view.d, D = DOMS[d];
+  if(!S.done[d]){view = {v:'home'}; return render();}
+  const list = byDom(d).filter(q => S.ans[q.id]);
+  app.innerHTML = hero() + `<div class="wrap"><section style="margin-top:6px;--c:${D.c}"><h2>${D.name}: antwoorden en uitleg</h2>
+  ${list.map(q => {
+    const a = S.ans[q.id], yours = a.idk ? 'Weet ik niet' : q.o ? q.o[Number(a.a)] : a.a;
+    const qt = q.q ? q.q.replace(/<table[\s\S]*?<\/table>/g, ' (tabel) ') : 'Dictee: ' + esc(q.s);
+    return `<div class="rv"><div class="note">${TOPICS[d][q.t]}${q.x ? ' · ' + esc(TEXTS[q.x].title.split(' · ')[0]) : ''}</div><div>${qt}</div>
+    <div class="res ${a.ok ? 'ok' : 'no'}">${a.ok ? '✓ Goed' : '✗ ' + (a.idk ? 'Weet ik niet' : 'Jouw antwoord: ' + esc(yours))}</div>
+    ${a.ok ? '' : `<div>Goed antwoord: <b>${rightText(q)}</b></div>`}<div class="ex">${q.e}</div></div>`;
+  }).join('') || '<p>Nog geen antwoorden.</p>'}</section></div>`;
+}
+
+/* ---------- MODAL / ROUTING ---------- */
+const modalEl = document.getElementById('modal');
+function modal(html){modalEl.innerHTML = `<div class="modal" role="dialog" aria-modal="true"><div>${html}</div></div>`; (modalEl.querySelector('input') || modalEl.querySelector('button'))?.focus();}
+/* ---------- PINCODE (ouderweergave) ----------
+   Een slot tegen per ongeluk openen door de leerling, geen echte beveiliging. */
+const pinHash = p => {let h = 2166136261; for(const c of 'dst-' + p){h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0;} return h.toString(36);};
+const pinField = (id, label) => `<div><label for="${id}"><b>${label}</b></label><br><input type="password" id="${id}" class="pin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="${label}"></div>`;
+function openParent(){view = {v:'parent'}; modalEl.innerHTML = ''; render(); window.scrollTo(0, 0);}
+function setPinModal(change){
+  modal(`<h3>${change ? 'Nieuwe pincode' : 'Pincode instellen'}</h3><p>${change ? '' : 'Dit deel is voor ouders en begeleiders. Kies een pincode van 4 cijfers die Elif niet kent. Deel hem alleen met wie mag meekijken.'}</p>
+  <div class="pinrow">${pinField('pin1', 'Pincode')}${pinField('pin2', 'Nog een keer')}</div><p id="pinmsg" class="pinmsg" role="alert"></p>
+  <div class="r"><button class="ghost" data-close>Annuleren</button><button class="pri" id="pinset">Opslaan</button></div>`);
+  const go = () => {
+    const a = document.getElementById('pin1').value, b = document.getElementById('pin2').value, msg = document.getElementById('pinmsg');
+    if(!/^\d{4}$/.test(a)){msg.textContent = 'Gebruik precies 4 cijfers.'; return;}
+    if(a !== b){msg.textContent = 'De twee pincodes zijn niet hetzelfde.'; return;}
+    S.pin = pinHash(a); save();
+    if(change){modal('<h3>Pincode gewijzigd</h3><div class="r"><button class="pri" data-close>OK</button></div>');} else openParent();
+  };
+  document.getElementById('pinset').addEventListener('click', go);
+  modalEl.querySelectorAll('.pin').forEach(x => x.addEventListener('keydown', e => {if(e.key === 'Enter') go();}));
+}
+function askParent(){
+  if(!S.pin) return setPinModal(false);
+  modal(`<h3>Voor ouders en begeleiders</h3><p>Vul de pincode in.</p>${pinField('pin0', 'Pincode')}<p id="pinmsg" class="pinmsg" role="alert"></p>
+  <div class="r"><button class="link" id="pinforgot">Pincode vergeten?</button><button class="ghost" data-close>Annuleren</button><button class="pri" id="pinok">Openen</button></div>`);
+  const inp = document.getElementById('pin0');
+  const go = () => {if(pinHash(inp.value) === S.pin) openParent(); else {document.getElementById('pinmsg').textContent = 'Deze pincode klopt niet.'; inp.value = ''; inp.focus();}};
+  document.getElementById('pinok').addEventListener('click', go);
+  inp.addEventListener('keydown', e => {if(e.key === 'Enter') go();});
+  inp.addEventListener('input', () => {if(inp.value.length === 4) go();});
+  document.getElementById('pinforgot').addEventListener('click', () => modal(`<h3>Pincode vergeten?</h3><p>De pincode kan alleen weg door de app helemaal opnieuw te beginnen. Dan worden <b>alle antwoorden en oefenresultaten gewist</b>. Dit kun je niet ongedaan maken.</p><div class="r"><button class="ghost" data-close>Annuleren</button><button class="pri" data-confirm-reset="nopin">Alles wissen</button></div>`));
+}
+modalEl.addEventListener('click', e => {
+  if(e.target.closest('[data-close]') || e.target.classList.contains('modal')) modalEl.innerHTML = '';
+  const cr = e.target.closest('[data-confirm-reset]');
+  if(cr){const k = S.kleur, n = S.name, pin = cr.dataset.confirmReset === 'nopin' ? null : S.pin; S = fresh(); S.kleur = k; S.name = n; S.pin = pin; save(); modalEl.innerHTML = ''; view = {v:'home'}; render();}
+});
+function render(){
+  document.documentElement.dataset.kleur = S.kleur;
+  if(!S.welcomed && view.v !== 'welcome') view = {v:'welcome', step:1};
+  ({welcome, profile, home, test, partdone, practice, practicedone, results, review, cito, parent})[view.v]();
+  document.body.classList.toggle('tabs', view.v !== 'welcome');
+  if(view.v !== 'welcome') app.insertAdjacentHTML('beforeend', tabbar());
+}
+app.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if(!b) return;
+  const top = () => window.scrollTo(0, 0);
+  if(b.dataset.go === 'parent') askParent();
+  else if(b.dataset.pinchange) setPinModal(true);
+  else if(b.dataset.go){view = {v:b.dataset.go}; render(); top();}
+  else if(b.dataset.step){view = {v:'welcome', step:Number(b.dataset.step)}; render(); top();}
+  else if(b.dataset.welcome){S.welcomed = true; save(); view = b.dataset.welcome === 'later' ? {v:'home'} : {v:'test', d:b.dataset.welcome}; render(); top();}
+  else if(b.dataset.route){S.route = b.dataset.route; save(); render();}
+  else if(b.dataset.kleur){S.kleur = b.dataset.kleur; save(); render();}
+  else if(b.dataset.start){view = {v:'test', d:b.dataset.start}; render(); top();}
+  else if(b.dataset.review){view = {v:'review', d:b.dataset.review}; render(); top();}
+  else if(b.dataset.practice){if(!S.sess) S.sess = buildSession(); save(); view = {v:'practice'}; render(); top();}
+  else if(b.dataset.kaal){side = buildSession({kaal:b.dataset.kaal}); view = {v:'practice', side:true}; render(); top();}
+  else if(b.dataset.dictee){side = buildSession({dictee:true}); view = {v:'practice', side:true}; render(); top();}
+  else if(b.dataset.rt){const tq = app.querySelector('.tq'); if(tq){tq.dataset.rt = b.dataset.rt; syncTabs(); top(); if(b.dataset.rt === 'vraag' && !isNarrow()) document.getElementById('open')?.focus();}}
+  else if(b.dataset.cito){const [set, d] = b.dataset.cito.split(':'); view = {v:'cito', set, d}; render(); top();}
+  else if(b.dataset.unlock){S.unlock[b.dataset.unlock] = true; save(); render();}
+  else if(b.dataset.lock){delete S.unlock[b.dataset.lock]; save(); render();}
+  else if(b.dataset.cn && b.dataset.val){S.cito[view.set][view.d][b.dataset.cn] = b.dataset.val; save(); b.parentElement.querySelectorAll('.bub-btn').forEach(x => {const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on);});}
+  else if(b.dataset.cn && b.dataset.multi){const n = b.dataset.cn, cur = new Set(S.cito[view.set][view.d][n] || ''); cur.has(b.dataset.multi) ? cur.delete(b.dataset.multi) : cur.add(b.dataset.multi); S.cito[view.set][view.d][n] = [...cur].sort().join(''); save(); b.classList.toggle('on'); b.setAttribute('aria-pressed', b.classList.contains('on'));}
+  else if(b.dataset.reset){modal('<h3>Opnieuw beginnen?</h3><p>Alle antwoorden en oefenresultaten worden gewist. Dit kun je niet ongedaan maken.</p><div class="r"><button class="ghost" data-close>Annuleren</button><button class="pri" data-confirm-reset>Ja, alles wissen</button></div>');}
+});
+app.addEventListener('input', e => {
+  if(e.target.id === 'nm'){S.name = e.target.value.slice(0, 30); save(); const bub = app.querySelector('.bubble'); if(bub) bub.innerHTML = buddyText();}
+});
+render();
+}
+</script>
+<script>if('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
