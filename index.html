@@ -289,6 +289,91 @@ button{touch-action:manipulation}
   .step{padding:10px}
 }
 #saymsg .tip{display:block;margin-top:6px}
+
+/* advies oefentijd */
+.adv{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--panel, #fff);border:2px solid var(--soft, #e6dcff)}
+.adv .advt{margin-bottom:8px}
+.adv .bar{margin:6px 0 4px}
+.adv.big{margin-top:16px;font-size:18px}
+
+/* dagplan */
+.plan{border:3px solid var(--acc);border-radius:22px;padding:18px 20px;background:var(--tint)}
+.plist{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px}
+.pitem{width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--panel,#fff);font:inherit;font-size:18px;text-align:left;color:inherit;cursor:pointer;box-sizing:border-box}
+button.pitem:hover{border-color:var(--acc)}
+.plist li.next .pitem{border-color:var(--acc);border-width:3px}
+.plist li.done .pitem{cursor:default;opacity:.7}
+.plist li.done .pl{text-decoration:line-through}
+.ck{width:28px;height:28px;border-radius:50%;border:2px solid var(--acc);display:grid;place-items:center;flex:none;font-weight:800;color:#fff;font-size:16px}
+.plist li.done .ck{background:var(--ok,#2e9d6a);border-color:var(--ok,#2e9d6a)}
+.pl{flex:1;min-width:0}.pl small{color:var(--mid,#666);font-size:14px;margin-left:4px}
+.pm{font-size:14px;color:var(--mid,#666);white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.plan .big{width:100%;margin-top:4px}
+.plan .chips{margin-top:12px}
+.pdone{font-size:22px;font-weight:700;margin:6px 0 10px}
+
+/* ---------- animaties: Laat zien hoe ---------- */
+.anbtn{margin-top:10px}
+.anmodal{z-index:10}
+.anmodal>.anbox{background:var(--bg);border-radius:20px;padding:14px 16px 16px;max-width:820px;width:100%;max-height:94vh;overflow:auto}
+.anhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.anhead b{font-size:17px}
+.anx{padding:0;min-height:0;border:none;background:var(--tint);color:var(--ink);border-radius:999px;width:36px;height:36px;font-size:16px;cursor:pointer}
+.anctx{background:var(--tint);border-radius:14px;padding:12px 14px;font-size:17px;line-height:1.5}
+.anq{font-weight:700;color:var(--deep);margin-bottom:4px}
+.anctx p{margin:0 0 8px}
+.ansum{font-size:19px}
+.anpart{font-size:13px;color:var(--soft);margin-bottom:4px}
+.anstage{overflow-x:auto;padding:4px 0;background:#fff;border-radius:12px}
+svg.anv{display:block;max-width:100%;height:auto;margin:0 auto;--ink:#2f6db3;--grid:#d4d9e2;--hl:#fff3b8;--seg:#cfe0f6;--seg2:#ffb86b}
+.ansay{min-height:64px;margin:10px 2px 4px;font-size:18px;line-height:1.45}
+.ansay b{color:var(--deep)}
+.anctrl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.anctrl button{min-width:44px}
+.anctrl button:disabled{opacity:.4;cursor:default}
+.ansnd{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--soft)}
+.andots{display:flex;gap:5px;margin-left:auto;flex-wrap:wrap}
+.andots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.andots i.on{background:var(--acc)}
+.annext{display:flex;justify-content:flex-end;margin-top:8px;min-height:0}
+@media (prefers-reduced-motion: reduce){svg.anv .pop,svg.anv .slide,svg.anv .fade,svg.anv .draw{animation:none!important;opacity:1;stroke-dashoffset:0}}
+svg.anv .cell{fill:#fff;stroke:var(--grid);stroke-width:1}
+svg.anv .hl{fill:var(--hl)}
+svg.anv .d{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:600;fill:var(--ink);font-size:26px;text-anchor:middle;dominant-baseline:central}
+svg.anv .sm{font-size:15px}
+svg.anv .wd{font-size:17px;font-weight:600}
+svg.anv .lab{font-size:17px;font-weight:700;fill:#9a5c00;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+svg.anv .op{font-size:34px;font-weight:600}
+svg.anv .seglab{font-size:15px;fill:#24456e}
+svg.anv .carc{fill:none;stroke:var(--ink);stroke-width:1.3}
+svg.anv .ln{stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none}
+svg.anv .arc{stroke:#c47a00;stroke-width:1.8;fill:none}
+svg.anv .pad{fill:#a08ce0}
+svg.anv .cm{font-size:38px;font-weight:800}
+svg.anv .nw{fill:#7b5cf0}
+svg.anv .bor{font-size:15px;fill:#c47a00}
+svg.anv .fac{font-size:16px;font-weight:700;fill:#c47a00}
+svg.anv .und{stroke:#d9534f;stroke-width:3}
+svg.anv .strike{stroke:#d9534f;stroke-width:2.4}
+svg.anv .dot{stroke:#8f8aa8;stroke-width:1.6;stroke-dasharray:2 5}
+svg.anv .seg{fill:var(--seg);stroke:#fff;stroke-width:2}
+svg.anv .seg.on{fill:var(--seg2)}
+svg.anv .barbox{fill:none;stroke:#24456e;stroke-width:1.5}
+svg.anv .g{transform-box:fill-box;transform-origin:center}
+svg.anv .pop{animation:anPop .8s ease-out both}
+@keyframes anPop{0%{opacity:0;transform:translateY(-10px) scale(.6)}70%{opacity:1;transform:translateY(0) scale(1.12)}100%{opacity:1;transform:none}}
+svg.anv .slide{animation:anSlide .9s ease-out both}
+@keyframes anSlide{0%{opacity:0;transform:translateX(-30px)}100%{opacity:1;transform:none}}
+svg.anv .fade{animation:anFade .9s ease-out both}
+@keyframes anFade{0%{opacity:0}100%{opacity:1}}
+svg.anv .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:anDraw .9s ease-out forwards}
+@keyframes anDraw{to{stroke-dashoffset:0}}
+.errtip{background:light-dark(#fff6db,#2b2410);border-radius:12px;padding:8px 12px;margin-top:8px}
+.errtab td{vertical-align:top;font-size:14px}
+.errtab .sub{display:block;font-size:12px;color:var(--soft)}
+section h4{margin:16px 0 6px}
+.meting .link{padding:0 0 4px;min-height:0;font-size:14px}
 </style>
 </head>
 <body>
@@ -351,22 +436,24 @@ const Q = [
 {id:'r1',d:'rek',t:'getal',l:'1F',f:'kaal',p:'getal',q:'Rond <b>4 768</b> af op honderdtallen.',o:['4 700','4 800','4 770','5 000'],a:1,e:'Kijk naar het cijfer rechts van de honderdtallen: 6. Dat is 5 of meer, dus je rondt naar boven af: 4 800.'},
 {id:'r2',d:'rek',t:'getal',l:'1F',f:'context',p:'getal',q:'Bij een voetbalwedstrijd zijn <b>38 452</b> toeschouwers. In de krant staat het aantal afgerond op duizendtallen. Welk getal staat in de krant?',o:['38 000','38 500','39 000','40 000'],a:0,e:'Rechts van de duizendtallen staat een 4. Dat is minder dan 5, dus naar beneden: 38 000.'},
 {id:'r3',d:'rek',t:'getal',l:'1S',q:'Welk getal ligt precies in het midden tussen <b>2,4</b> en <b>3</b>?',o:['2,6','2,65','2,7','2,8'],a:2,e:'Het verschil is 0,6. De helft daarvan is 0,3. 2,4 + 0,3 = 2,7.'},
-{id:'r4',d:'rek',t:'bew',l:'1F',f:'kaal',p:'bew',q:'864 : 24 =',a:['36'],e:'Tip: 24 × 30 = 720. Dan blijft er 144 over, en 24 × 6 = 144. Samen 30 + 6 = 36.'},
-{id:'r5',d:'rek',t:'bew',l:'1F',f:'context',p:'bew',q:'Een bakker verdeelt 864 koekjes over zakjes. In elk zakje gaan 24 koekjes. Hoeveel zakjes kan hij vullen?',a:['36'],u:'zakjes',e:'Dit is een deelsom: 864 : 24 = 36 zakjes.'},
+{id:'r4',d:'rek',t:'bew',l:'1F',f:'kaal',p:'bew',q:'252 : 7 =',a:['36'],e:'Tip: 7 × 30 = 210. Dan blijft er 42 over, en 7 × 6 = 42. Samen 30 + 6 = 36.'},
+{id:'r5',d:'rek',t:'bew',l:'1F',f:'context',p:'bew',q:'Mila heeft 192 stickers. Ze plakt er 8 op elke bladzijde van haar album. Hoeveel bladzijden kan ze vol plakken?',a:['24'],u:'bladzijden',e:'Dit is een deelsom: 192 : 8. Tip: 8 × 20 = 160, er blijft 32 over, en 8 × 4 = 32. Samen 24 bladzijden.'},
 {id:'r6',d:'rek',t:'bew',l:'1F',q:'Er gaan 230 mensen mee op schoolreis. In één bus passen 50 mensen. Hoeveel bussen zijn er minstens nodig?',a:['5'],u:'bussen',e:'230 : 50 = 4 rest 30. Die 30 mensen moeten ook mee, dus je hebt een vijfde bus nodig: 5 bussen.'},
+{id:'r35',d:'rek',t:'bew',l:'1F',q:'864 : 24 =',a:['36'],e:'Een lastige deelsom. Tip: 24 × 30 = 720. Dan blijft er 144 over, en 24 × 6 = 144. Samen 30 + 6 = 36.'},
 {id:'r7',d:'rek',t:'bew',l:'1S',q:'Een printer print 18 bladzijden per minuut. Hoeveel minuten heeft hij nodig voor 1 000 bladzijden? Rond af op hele minuten.',a:['56'],u:'minuten',e:'1 000 : 18 ≈ 55,6. Afgerond is dat 56 minuten.'},
 {id:'r8',d:'rek',t:'komma',l:'1F',f:'kaal',p:'komma',q:'3,75 + 2,6 =',a:['6,35'],e:'Zet de komma’s onder elkaar: 3,75 + 2,60 = 6,35. Let op: 2,6 is hetzelfde als 2,60.'},
 {id:'r9',d:'rek',t:'komma',l:'1F',f:'context',p:'komma',q:'Lisa koopt een schrift van € 2,45 en een pen van € 1,80. Ze betaalt met een briefje van € 10. Hoeveel krijgt ze terug?',pre:'€',a:['5,75'],e:'Samen kost het € 2,45 + € 1,80 = € 4,25. Terug: € 10 − € 4,25 = € 5,75.'},
 {id:'r10',d:'rek',t:'komma',l:'1S',q:'0,4 × 0,3 =',a:['0,12'],e:'4 × 3 = 12. Er staan samen twee cijfers achter de komma (0,<b>4</b> en 0,<b>3</b>), dus 0,12.'},
-{id:'r11',d:'rek',t:'breuk',l:'1F',f:'kaal',p:'breuk',q:'<sup>1</sup>/<sub>2</sub> + <sup>1</sup>/<sub>3</sub> = <span class="note">(schrijf als breuk, bijvoorbeeld 3/4)</span>',a:['5/6'],e:'Maak de noemers gelijk: 1/2 = 3/6 en 1/3 = 2/6. Dan 3/6 + 2/6 = 5/6.'},
+{id:'r11',d:'rek',t:'breuk',l:'1F',f:'kaal',p:'breuk',q:'<sup>1</sup>/<sub>2</sub> + <sup>1</sup>/<sub>4</sub> = <span class="note">(schrijf als breuk, bijvoorbeeld 2/5)</span>',a:['3/4'],e:'Een half is hetzelfde als twee kwart: 1/2 = 2/4. Dan 2/4 + 1/4 = 3/4.'},
 {id:'r12',d:'rek',t:'breuk',l:'1F',f:'context',p:'breuk',q:'Sem eet <sup>1</sup>/<sub>4</sub> van een pizza. Noor eet <sup>3</sup>/<sub>8</sub> van dezelfde pizza. Welk deel van de pizza hebben ze samen opgegeten?',o:['4/12','4/8','5/8','1/2'],a:2,e:'1/4 = 2/8. Dan 2/8 + 3/8 = 5/8. Je mag tellers en noemers niet zomaar optellen (4/12 is fout).'},
 {id:'r13',d:'rek',t:'breuk',l:'1F',q:'Een klas heeft 28 leerlingen. <sup>3</sup>/<sub>4</sub> van de klas komt met de fiets naar school. Hoeveel leerlingen komen met de fiets?',a:['21'],u:'leerlingen',e:'1/4 van 28 is 28 : 4 = 7. Dan is 3/4 gelijk aan 3 × 7 = 21.'},
+{id:'r36',d:'rek',t:'breuk',l:'1S',q:'<sup>1</sup>/<sub>2</sub> + <sup>1</sup>/<sub>3</sub> = <span class="note">(schrijf als breuk, bijvoorbeeld 2/5)</span>',a:['5/6'],e:'Maak de noemers gelijk: 1/2 = 3/6 en 1/3 = 2/6. Dan 3/6 + 2/6 = 5/6.'},
 {id:'r14',d:'rek',t:'breuk',l:'1S',q:'Welke breuk is het grootst?',o:['3/5','5/8','2/3','7/12'],a:2,e:'Maak er kommagetallen van: 3/5 = 0,6; 5/8 = 0,625; 2/3 ≈ 0,667; 7/12 ≈ 0,583. 2/3 is het grootst.'},
 {id:'r15',d:'rek',t:'proc',l:'1F',f:'kaal',p:'proc',q:'25% van 80 =',a:['20'],e:'25% is hetzelfde als 1/4. 80 : 4 = 20.'},
 {id:'r16',d:'rek',t:'proc',l:'1F',f:'context',p:'proc',q:'Een spijkerbroek kost € 60. Je krijgt 20% korting. Hoeveel moet je betalen?',o:['€ 12','€ 40','€ 48','€ 50'],a:2,e:'10% van € 60 is € 6, dus 20% is € 12. Je betaalt € 60 − € 12 = € 48. Let op: € 12 is de korting, niet de prijs!'},
 {id:'r17',d:'rek',t:'proc',l:'1S',q:'Een fiets kostte € 400. Nu kost hij € 340. Hoeveel procent korting is dat?',a:['15'],u:'%',e:'De korting is € 60. 60 van de 400 = 60/400 = 15/100 = 15%.'},
-{id:'r18',d:'rek',t:'verh',l:'1F',f:'kaal',p:'verh',q:'Vul in: 4 staat tot 6 als 10 staat tot …',a:['15'],e:'Van 4 naar 6 is × 1,5. Dus 10 × 1,5 = 15. Of: 4 → 2 → 10 en 6 → 3 → 15.'},
-{id:'r19',d:'rek',t:'verh',l:'1F',f:'context',p:'verh',q:'Voor 4 personen heb je 300 gram pasta nodig. Hoeveel gram heb je nodig voor 6 personen?',a:['450'],u:'gram',e:'Maak een verhoudingstabel: 4 personen → 300 g, 2 personen → 150 g, 6 personen → 450 g.'},
+{id:'r18',d:'rek',t:'verh',l:'1F',f:'kaal',p:'verh',q:'Maak de verhoudingstabel af.<table><tr><td>4</td><td>10</td></tr><tr><td>6</td><td>…</td></tr></table>',a:['15'],e:'Boven en onder gaan op dezelfde manier. Tussenstap: 4 : 2 = 2 en 6 : 2 = 3. Van 2 naar 10 is × 5, dus 3 × 5 = 15.'},
+{id:'r19',d:'rek',t:'verh',l:'1F',f:'context',p:'verh',q:'Voor 3 personen heb je 240 gram pasta nodig. Hoeveel gram heb je nodig voor 5 personen?',a:['400'],u:'gram',e:'Maak een verhoudingstabel: 3 personen → 240 g, 1 persoon → 80 g, 5 personen → 400 g.'},
 {id:'r20',d:'rek',t:'verh',l:'1S',q:'Op een kaart met schaal 1 : 50 000 is een fietspad 6 cm lang. Hoe lang is het fietspad in het echt?',o:['300 meter','3 kilometer','30 kilometer','300 kilometer'],a:1,e:'6 × 50 000 = 300 000 cm. 300 000 cm = 3 000 m = 3 km.'},
 {id:'r21',d:'rek',t:'maat',l:'1F',f:'kaal',p:'maat',q:'2,5 liter = … ml',a:['2500'],u:'ml',e:'1 liter = 1 000 ml. Dus 2,5 liter = 2 500 ml.'},
 {id:'r22',d:'rek',t:'maat',l:'1F',f:'context',p:'maat',q:'Een fles limonade bevat 1,5 liter. Hoeveel glazen van 250 ml kun je ermee vullen?',o:['4','5','6','8'],a:2,e:'1,5 liter = 1 500 ml. 1 500 : 250 = 6 glazen.'},
@@ -386,7 +473,7 @@ const Q = [
 {id:'l2',d:'lez',t:'zoek',l:'1F',x:'A',q:'Waarom moeten de kattenhokken elke dag schoon?',o:['omdat Yara dat wil','omdat de dieren anders ziek worden','omdat er bezoekers komen','omdat de katten anders niet eten'],a:1,e:'In alinea 1 staat: “anders worden de dieren ziek”.'},
 {id:'l3',d:'lez',t:'verwijs',l:'1F',x:'A',q:'“<i>Hij</i> loopt langzaam, maar hij kwispelt altijd.” (alinea 2) Wie is ‘hij’?',o:['de verzorger','de schrijver','Bo','poes Mila'],a:2,e:'Kijk naar de zin ervoor: daar wordt Bo genoemd, de oude labrador. ‘Hij’ verwijst naar Bo.'},
 {id:'l4',d:'lez',t:'woord',l:'1F',x:'A',q:'“Yara moest bijna huilen van <i>blijdschap</i>.” Wat betekent ‘blijdschap’?',o:['verdriet','een blij gevoel','schrik','moeheid'],a:1,e:'Mila heeft een nieuw baasje gevonden: dat is goed nieuws. Blijdschap = blij zijn. Je kunt ook huilen van geluk.'},
-{id:'l5',d:'lez',t:'feit',l:'1F',x:'A',q:'Welke zin uit tekst 1 is een <b>mening</b>?',o:['Bo woont al acht maanden in het asiel.','Dat vind ik jammer.','Vorige week vond poes Mila een nieuw baasje.','De poster hangt nu bij de supermarkt.'],a:1,e:'Een mening is wat iemand vindt; daar kun je het mee oneens zijn. “Ik vind” is een duidelijk signaal. De andere zinnen kun je controleren: dat zijn feiten.'},
+{id:'l5',d:'lez',t:'feit',l:'2F',x:'A',q:'Welke zin uit tekst 1 is een <b>mening</b>?',o:['Bo woont al acht maanden in het asiel.','Dat vind ik jammer.','Vorige week vond poes Mila een nieuw baasje.','De poster hangt nu bij de supermarkt.'],a:1,e:'Een mening is wat iemand vindt; daar kun je het mee oneens zijn. “Ik vind” is een duidelijk signaal. De andere zinnen kun je controleren: dat zijn feiten.'},
 {id:'l6',d:'lez',t:'concl',l:'1F',x:'A',q:'Waarom heeft de schrijver een poster over Bo gemaakt?',o:['omdat Bo ziek is','zodat iemand Bo als huisdier wil nemen','omdat de supermarkt daarom vroeg','om geld in te zamelen voor het asiel'],a:1,e:'De schrijver hoopt “dat Bo ook snel een thuis vindt” en maakt “daarom” een poster. ‘Daarom’ verbindt de reden met de poster.'},
 {id:'l7',d:'lez',t:'zoek',l:'1F',x:'B',q:'Jamal is 13 jaar. Hij gaat zwemmen met zijn vader. Hoeveel betalen ze samen?',o:['€ 10,25','€ 11,25','€ 12,25','€ 13,50'],a:2,e:'Jamal is 13, dus tiener: € 5,50. Zijn vader is volwassene: € 6,75. Samen € 12,25.'},
 {id:'l8',d:'lez',t:'zoek',l:'1F',x:'B',q:'Daan is 10 jaar. Mag hij in zijn eentje naar het Golfslagbad-feest?',o:['Ja, het feest is voor kinderen tot en met 12 jaar.','Nee, hij moet met een volwassene komen.','Nee, hij is te jong.','Ja, maar alleen op zaterdag.'],a:1,e:'Er staat: “onder begeleiding van een volwassene”. Daan is oud genoeg, maar moet wel met een volwassene komen.'},
@@ -403,18 +490,18 @@ const Q = [
 {id:'l19',d:'lez',t:'opbouw',l:'2F',x:'D',q:'In alinea 4 noemt de schrijver een <b>tegenargument</b>. Welk?',o:['Kinderen zijn na school moe en willen tijd voor sport en vrienden.','Een kwartier per dag past in je middag.','Gespreid leren werkt beter.','Op de middelbare school krijg je veel huiswerk.'],a:0,e:'Een tegenargument is een reden van mensen die het er níet mee eens zijn. ‘Natuurlijk zeggen sommige kinderen…’ kondigt dat aan.'},
 {id:'l20',d:'lez',t:'signaal',l:'2F',x:'D',q:'Met welk woord begint de schrijver zijn <b>tweede argument</b>?',o:['Natuurlijk','Daarnaast','Kortom','Daarom'],a:1,e:'‘Daarnaast’ betekent ‘ook nog’: een signaalwoord voor een opsomming van argumenten.'},
 {id:'l21',d:'lez',t:'signaal',l:'2F',x:'D',q:'Alinea 5 begint met ‘Kortom’. Wat laat dat woord zien?',o:['Er komt een voorbeeld.','Er komt een tegenstelling.','Er komt een samenvatting of conclusie.','Er komt een oorzaak.'],a:2,e:'‘Kortom’ = ‘in het kort’. Daarna volgt de conclusie van de tekst.'},
-{id:'t1',d:'taal',t:'komma',l:'1F',q:'In welke zin staan de komma’s goed?',o:['Ik neem appels, peren, bananen en druiven mee.','Ik neem appels peren, bananen, en druiven mee.','Ik neem, appels, peren, bananen en druiven mee.','Ik neem appels, peren, bananen, en, druiven mee.'],a:0,e:'Bij een opsomming zet je komma’s tussen de dingen. Voor ‘en’ komt geen komma.'},
+{id:'t1',d:'taal',t:'komma',l:'2F',q:'In welke zin staan de komma’s goed?',o:['Ik neem appels, peren, bananen en druiven mee.','Ik neem appels peren, bananen, en druiven mee.','Ik neem, appels, peren, bananen en druiven mee.','Ik neem appels, peren, bananen, en, druiven mee.'],a:0,e:'Bij een opsomming zet je komma’s tussen de dingen. Voor ‘en’ komt geen komma.'},
 {id:'t2',d:'taal',t:'komma',l:'2F',q:'In welke zin staat de komma goed?',o:['Toen de bel ging, rende iedereen naar buiten.','Toen de bel, ging rende iedereen naar buiten.','Toen, de bel ging rende iedereen naar buiten.','Toen de bel ging rende, iedereen naar buiten.'],a:0,e:'Tussen twee werkwoorden die naast elkaar staan (ging – rende) komt een komma. Zo scheid je de twee zinsdelen.'},
-{id:'t3',d:'taal',t:'komma',l:'2F',q:'In welke zin staan de komma’s goed?',o:['Mijn zus die, in Utrecht woont komt morgen langs.','Mijn zus, die in Utrecht woont, komt morgen langs.','Mijn zus die in Utrecht woont, komt, morgen langs.','Mijn, zus die in Utrecht woont komt morgen langs.'],a:1,e:'Het stukje “die in Utrecht woont” is extra informatie. Dat zet je tussen twee komma’s.'},
+{id:'t27',d:'taal',t:'teken',l:'2F',q:'In welke zin zijn de hoofdletters goed?',o:['Op de markt kopen we franse kaas en een italiaanse pizza.','Op de markt kopen we Franse kaas en een Italiaanse pizza.','Op de Markt kopen we Franse Kaas en een Italiaanse pizza.','Op de markt kopen we Franse kaas en een italiaanse Pizza.'],a:1,e:'Woorden die van een land komen, krijgen ook een hoofdletter: Frankrijk → Franse kaas, Italië → Italiaanse pizza. ‘markt’, ‘kaas’ en ‘pizza’ zijn gewone woorden.'},
 {id:'t4',d:'taal',t:'aanhaal',l:'1F',q:'Welke zin is goed geschreven?',o:['Juf zegt: “Pak je schrift maar.”','Juf zegt “pak je schrift maar”.','Juf zegt: pak je schrift maar.”','Juf zegt: “pak je schrift maar.'],a:0,e:'Na ‘zegt’ komt een dubbele punt. Wat iemand zegt staat tussen aanhalingstekens en begint met een hoofdletter. De punt staat binnen de aanhalingstekens.'},
 {id:'t5',d:'taal',t:'aanhaal',l:'2F',q:'Welke zin is goed geschreven?',o:['“Heb jij mijn sleutels gezien?” vroeg mama.','“Heb jij mijn sleutels gezien,” vroeg mama?','“Heb jij mijn sleutels gezien?” Vroeg mama.','“Heb jij mijn sleutels gezien”? vroeg mama.'],a:0,e:'Het vraagteken hoort bij wat mama zegt, dus binnen de aanhalingstekens. ‘vroeg’ gaat gewoon verder met een kleine letter.'},
-{id:'t6',d:'taal',t:'teken',l:'1F',q:'In welke zin zijn de hoofdletters goed?',o:['In de zomer gaan we met oma naar frankrijk.','In de zomer gaan we met oma naar Frankrijk.','in de Zomer gaan we met oma naar Frankrijk.','In de zomer gaan we met Oma naar Frankrijk.'],a:1,e:'Hoofdletters: aan het begin van de zin en bij namen van landen, steden en personen. ‘zomer’ en ‘oma’ krijgen geen hoofdletter.'},
+{id:'t6',d:'taal',t:'teken',l:'2F',q:'In welke zin zijn de hoofdletters goed?',o:['In de zomer gaan we met oma naar frankrijk.','In de zomer gaan we met oma naar Frankrijk.','in de Zomer gaan we met oma naar Frankrijk.','In de zomer gaan we met Oma naar Frankrijk.'],a:1,e:'Hoofdletters: aan het begin van de zin en bij namen van landen, steden en personen. ‘zomer’ en ‘oma’ krijgen geen hoofdletter.'},
 {id:'t7',d:'taal',t:'teken',l:'2F',q:'Welke zin is goed geschreven?',o:['Op maandag 3 maart vieren we de Verjaardag van Sanne.','Op Maandag 3 Maart vieren we de verjaardag van Sanne.','Op maandag 3 maart vieren we de verjaardag van Sanne.','op maandag 3 maart vieren we de verjaardag van sanne.'],a:2,e:'Dagen en maanden krijgen in het Nederlands géén hoofdletter. Namen (Sanne) en het begin van de zin wel.'},
 {id:'t8',d:'taal',t:'teken',l:'1F',q:'Welk leesteken hoort aan het eind van deze zin?<br>“Wat een prachtig doelpunt”',o:['een punt ( . )','een vraagteken ( ? )','een uitroepteken ( ! )','een komma ( , )'],a:2,e:'Het is geen vraag, maar een uitroep van verbazing of blijdschap: daar hoort een uitroepteken bij.'},
-{id:'t9',d:'taal',t:'ttt',l:'1F',q:'Vul de goede vorm in van <b>vinden</b>:<br>Mijn broer ______ het spel saai.',a:['vindt'],e:'Onderwerp ‘mijn broer’ = hij. Stam ‘vind’ + t = vindt. Test met ‘lopen’: hij loopt → ook een t.'},
-{id:'t10',d:'taal',t:'ttt',l:'2F',q:'Vul de goede vorm in van <b>worden</b>:<br>______ jij morgen twaalf jaar?',a:['Word'],e:'Staat ‘jij’ of ‘je’ áchter het werkwoord, dan komt er geen t: word jij. (Maar: jij wordt.)'},
+{id:'t9',d:'taal',t:'ttt',l:'2F',q:'Vul de goede vorm in van <b>vinden</b>:<br>Mijn broer ______ het spel saai.',a:['vindt'],e:'Onderwerp ‘mijn broer’ = hij. Stam ‘vind’ + t = vindt. Test met ‘lopen’: hij loopt → ook een t.'},
+{id:'t28',d:'taal',t:'vtt',l:'2F',q:'Vul de goede vorm in van <b>praten</b> (verleden tijd):<br>Gisteren ______ we lang met de juf.',a:['praatten'],e:'Stam ‘praat’ eindigt op een t (’t kofschip), dus -te(n) erachter: praat + ten = praatten. Je hoort één t, maar je schrijft er twee.'},
 {id:'t11',d:'taal',t:'ttt',l:'2F',q:'Vul de goede vorm in van <b>antwoorden</b>:<br>Hij ______ altijd heel snel.',a:['antwoordt'],e:'Stam ‘antwoord’ + t bij ‘hij’ = antwoordt. Je hoort de dt niet, maar je schrijft hem wel.'},
-{id:'t12',d:'taal',t:'ttt',l:'2F',q:'Vul de goede vorm in van <b>rijden</b>:<br>Wanneer ______ je vader naar huis?',a:['rijdt'],e:'Instinker! Het onderwerp is niet ‘je’ maar ‘je vader’ (= hij). Dus stam + t: rijdt.'},
+{id:'t29',d:'taal',t:'vtt',l:'2F',q:'Vul de goede vorm in van <b>landen</b> (verleden tijd):<br>Het vliegtuig van oma ______ om drie uur.',a:['landde'],e:'Stam ‘land’ eindigt op een d (niet in ’t kofschip), dus -de erachter: land + de = landde.'},
 {id:'t13',d:'taal',t:'vtt',l:'1F',q:'Vul de goede vorm in van <b>fietsen</b> (verleden tijd):<br>Gisteren ______ wij naar het strand.',a:['fietsten'],e:'De stam ‘fiets’ eindigt op een s. Die zit in ’t kofschip, dus -te(n): fietsten.'},
 {id:'t14',d:'taal',t:'vtt',l:'2F',q:'Vul de goede vorm in van <b>verhuizen</b> (verleden tijd):<br>Vorige week ______ de buren naar Amsterdam.',a:['verhuisden'],e:'Kijk naar ‘verhuizen’: de z (niet in ’t kofschip), dus -de(n). In de stam wordt de z een s: verhuisden.'},
 {id:'t15',d:'taal',t:'vd',l:'1F',q:'Vul de goede vorm in van <b>maken</b>:<br>Ik heb mijn huiswerk al ______.',a:['gemaakt'],e:'Voltooid deelwoord: ge + stam + t/d. Stam ‘maak’, de k zit in ’t kofschip → gemaakt.'},
@@ -423,10 +510,11 @@ const Q = [
 {id:'t18',d:'taal',t:'spel',l:'1F',s:'Het konijntje knabbelt aan een wortel.',g:'Het ______ knabbelt aan een wortel.',a:['konijntje'],e:'Verkleinwoord: konijn + tje = konijntje.'},
 {id:'t19',d:'taal',t:'spel',l:'1F',s:'Zij wachtte geduldig op de bus.',g:'Zij wachtte ______ op de bus.',a:['geduldig'],e:'Je hoort ‘uch’, maar je schrijft -ig: geduldig (net als: gezellig, prettig).'},
 {id:'t20',d:'taal',t:'spel',l:'1F',s:'Na het feest lagen er overal slingers en ballonnen.',g:'Na het feest lagen er overal slingers en ______.',a:['ballonnen'],e:'Ballon heeft een korte o. In het meervoud verdubbel je de n: ballonnen.'},
-{id:'t21',d:'taal',t:'spel',l:'2F',s:'In de vakantie logeren we in een chalet in de bergen.',g:'In de vakantie logeren we in een ______ in de bergen.',a:['chalet'],e:'Leenwoord uit het Frans: je hoort ‘sjalee’, maar je schrijft chalet.'},
+{id:'t21',d:'taal',t:'spel',l:'1F',s:'In de vakantie logeren we in een chalet in de bergen.',g:'In de vakantie logeren we in een ______ in de bergen.',a:['chalet'],e:'Leenwoord uit het Frans: je hoort ‘sjalee’, maar je schrijft chalet.'},
 {id:'t22',d:'taal',t:'spel',l:'2F',s:'Mijn opa is erg nieuwsgierig naar mijn nieuwe school.',g:'Mijn opa is erg ______ naar mijn nieuwe school.',a:['nieuwsgierig'],e:'Nieuws + gierig = nieuwsgierig. Let op de s in het midden.'},
 {id:'t23',d:'taal',t:'spel',l:'1F',q:'Welk woord is goed geschreven?',o:['eigelijk','eigenlijk','eijgenlijk','ijgenlijk'],a:1,e:'Eigenlijk komt van ‘eigen’ + ‘lijk’. Je hoort de n bijna niet, maar hij staat er wel.'},
 {id:'t24',d:'taal',t:'spel',l:'2F',q:'Welk woord is <b>fout</b> geschreven?',o:['politie','chauffeur','cadeau','restorant'],a:3,e:'Het is ‘restaurant’, met au. Het woord komt uit het Frans.'},
+{id:'t30',d:'taal',t:'spel',l:'2F',q:'Wat is het meervoud van <b>menu</b>?',o:['menus','menu’s','menuen','menuus'],a:1,e:'Eindigt een woord op een a, i, o, u of y, dan krijgt het meervoud ’s: menu’s, foto’s, paraplu’s. Zonder ’ zou je ‘menus’ anders uitspreken.'},
 {id:'t25',d:'taal',t:'zin',l:'1F',q:'Welke zin is goed?',o:['Hun hebben gewonnen.','Zij hebben gewonnen.','Hullie hebben gewonnen.','Hen hebben gewonnen.'],a:1,e:'Als onderwerp gebruik je ‘zij’ (of ‘ze’). ‘Hun’ en ‘hen’ zijn nooit het onderwerp.'},
 {id:'t26',d:'taal',t:'zin',l:'2F',q:'Welke zin is goed?',o:['Ik ben groter dan mijn broer.','Ik ben groter als mijn broer.','Ik ben groter dan als mijn broer.','Ik ben groter wie mijn broer.'],a:0,e:'Na een vergrotende trap (groter, sneller) gebruik je ‘dan’. ‘Als’ gebruik je bij gelijkheid: even groot als.'}
 ];
@@ -443,7 +531,7 @@ const GAAP = {
   a19:'Er worden vragen gesteld en een deskundige geeft antwoord: een interview.'
 };
 const CITO_SETS = {
-vo:{name:'Meting 1', sub:'Cito-voorbeeldopgaven 2026', open:[2027,0,5], short:true,
+vo:{name:'Meting 1', sub:'Cito-voorbeeldopgaven 2026', open:[2027,0,2], short:true,
   pdf:{opg:'https://cito.nl/media/ljun0o5m/lib_dst_vbopg_26_ce.pdf', tekst:'https://cito.nl/media/enqgra0c/lib_dst_vbtekst_26_ce.pdf'},
   taak:{lez:1, rek:2, taal:3},
   items:{
@@ -751,7 +839,12 @@ const gapOf = (zin, w) => zin.replace(new RegExp('(^|[^a-zà-ÿ])' + w.replace(/
 const DQ = DICT.map(([w, zin, tip, l]) => ({id:'d-' + w, d:'taal', t:'spel', l, s:zin, g:gapOf(zin, w), a:[w], e:tip, dict:true}));
 const byId = Object.fromEntries(POOL.concat(DQ).map(q => [q.id, q]));
 /* deel 3 begint met het dictee, net als bij de echte toets */
-const byDom = d => {const l = Q.filter(q => q.d === d); return d === 'taal' ? l.filter(q => q.s).concat(l.filter(q => !q.s)) : l;};
+// Taal: dictee vooraan. Rekenen: eerst alle kale sommen, daarna de rest, zodat een kale som
+// en het verhaaltje dat erbij hoort nooit vlak na elkaar komen.
+const byDom = d => {const l = Q.filter(q => q.d === d);
+  if(d === 'taal') return l.filter(q => q.s).concat(l.filter(q => !q.s));
+  if(d === 'rek') return l.filter(q => q.f === 'kaal').concat(l.filter(q => q.f !== 'kaal'));
+  return l;};
 
 /* ---------- HULP: getallen ---------- */
 const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -794,12 +887,16 @@ getal(l){
   return {q:`Welke waarde heeft de <b>${dg}</b> in het getal ${fmt(n)}?`, a:[String(val)], e:`Zet het getal in groepjes van drie: ${fmt(n)}. De ${dg} staat op de plek van de ${PLACE[p]}: ${fmt(val)}.`};
 },
 bew(l){
+  const deel = (b, q) => {const n = b * q, t = Math.floor(q / 10) * 10;
+    return {q:`${fmt(n)} : ${b} =`, a:[String(q)], e:`${b} × ${t} = ${fmt(b * t)}. Er blijft ${fmt(n - b * t)} over, en ${b} × ${q - t} = ${fmt(b * (q - t))}. Samen ${t} + ${q - t} = ${q}.`};};
+  // Niveau 1: tafels toepassen (× of : door één cijfer), niveau 2: twee cijfers (getal onder 1000), niveau 3: grotere deelsommen.
+  if(l === 1 && Math.random() < .5){let b, q; do{b = R(3, 9); q = R(12, 99);}while(q % 10 === 0 || b * q < 100); return deel(b, q);}
+  if(l === 2 && Math.random() < .5){let b, q; do{b = R(12, 25); q = R(11, 39);}while(q % 10 === 0 || b * q >= 1000); return deel(b, q);}
   if(l === 1){const a = R(13, 49), b = R(3, 9), t = Math.floor(a / 10) * 10;
     return {q:`${a} × ${b} =`, a:[String(a * b)], e:`Splits ${a} in ${t} en ${a - t}: ${t} × ${b} = ${t * b} en ${a - t} × ${b} = ${(a - t) * b}. Samen ${fmt(a * b)}.`};}
   if(l === 2){const a = R(12, 59), b = R(12, 39), t = Math.floor(b / 10) * 10;
     return {q:`${a} × ${b} =`, a:[String(a * b)], e:`${a} × ${t} = ${fmt(a * t)} en ${a} × ${b - t} = ${fmt(a * (b - t))}. Samen ${fmt(a * b)}.`};}
-  const b = R(12, 35), q = R(12, 45), n = b * q, t = Math.floor(q / 10) * 10;
-  return {q:`${fmt(n)} : ${b} =`, a:[String(q)], e:`${b} × ${t} = ${fmt(b * t)}. Er blijft ${fmt(n - b * t)} over, en ${b} × ${q - t} = ${fmt(b * (q - t))}. Samen ${q}.`};
+  let b, q; do{b = R(12, 35); q = R(12, 45);}while(q % 10 === 0); return deel(b, q);
 },
 komma(l){
   if(l === 1){const a = R(110, 999), b = R(11, 99) * 10;
@@ -941,17 +1038,1289 @@ function makeGen(d, t, lvl){
   return Object.assign({id:`g-${t}-${Date.now()}-${genSeq++}`, d, t, l: lvl === 3 ? '1S' : '1F', gen:true, lvl, kaal: d === 'rek', e:''}, base);
 }
 
+/* ---------- ANIMATIES PER VRAAG ----------
+   an: de som achter de vraag (soort + getallen), voor de animatie "Laat zien hoe".
+       Meerdere sommen achter elkaar: een lijst van lijsten.
+   w:  bij een verhaaltjessom: hoe je in de vraag ziet welke som je moet maken (eigen tekst).
+   s:  de som die je dan opschrijft.
+   Bij de Cito-metingen staat alleen de som (eigen metadata per opgavenummer), nooit de tekst van de opgave. */
+const ANIM_MAP = {
+// instaptoets
+r4:{an:['del','252',7]},
+r5:{an:['del','192',8], w:'Ze plakt er 8 op <b>elke</b> bladzijde: ze maakt steeds groepjes van 8. <b>Hoeveel groepjes van 8</b> passen in 192? Dat is <b>delen</b>.', s:'192 : 8'},
+r6:{an:['del','230',50], w:'In één bus passen 50 mensen. <b>Hoeveel keer past 50</b> in 230? Dat is <b>delen</b>. Let op de rest: die mensen moeten ook mee, dus daar komt nog een bus bij.', s:'230 : 50'},
+r35:{an:['del','864',24]},
+r7:{an:['del','1000',18,'komma'], w:'18 bladzijden <b>per minuut</b>. Hoeveel keer past 18 in 1 000? Dat is <b>delen</b>. Blijft er iets over, dan heb je nog een (deel van een) minuut nodig.', s:'1 000 : 18'},
+r8:{an:['opt',['3,75','2,6']]},
+r9:{an:[['opt',['2,45','1,80']], ['af','10','4,25']], w:'Eerst reken je uit wat ze <b>samen</b> betaalt: <b>optellen</b>. Wat ze <b>terugkrijgt</b> van € 10 is wat overblijft: <b>aftrekken</b>.', s:'2,45 + 1,80 en daarna 10 − 4,25'},
+r10:{an:['ha','0,4','*','0,3']},
+r11:{an:['br','+',{n:1,d:2},{n:1,d:4}]},
+r12:{an:['br','+',{n:1,d:4},{n:3,d:8}], w:'Wat ze <b>samen</b> opeten: de stukken bij elkaar. Dat is <b>optellen</b>.', s:'1/4 + 3/8'},
+r13:{an:['deel',3,4,28], w:'3/4 <b>van</b> de klas: “van” betekent hier: <b>een deel van een aantal</b> uitrekenen.', s:'3/4 deel van 28'},
+r36:{an:['br','+',{n:1,d:2},{n:1,d:3}]},
+r15:{an:['pr',25,80]},
+r16:{an:['pr',20,60,'af'], w:'<b>Korting</b> betekent: de prijs gaat omlaag. Reken eerst uit hoeveel 20% van € 60 is, en haal dat eraf.', s:'60 neemt af met 20%'},
+r17:{an:['vh','€','%',400,100,60], w:'De korting is € 400 − € 340 = € 60. De vraag is: <b>hoeveel procent</b> is 60 van 400? Maak een tabel: € 400 hoort bij 100%.', s:'€ 400 = 100%, € 60 = … %'},
+r18:{an:['vh','','',4,6,10]},
+r19:{an:['vh','personen','gram',3,240,5], w:'Bij 3 personen hoort 240 gram. Meer personen, meer pasta, steeds op dezelfde manier: dat is een <b>verhouding</b>. Maak een tabel.', s:'3 personen = 240 g, 5 personen = … g'},
+r20:{an:['vh','kaart','echt',1,50000,6], w:'Schaal 1 : 50 000 betekent: <b>1 cm op de kaart is 50 000 cm in het echt</b>. Maak een tabel. Daarna reken je de centimeters om naar kilometers.', s:'1 cm = 50 000 cm, 6 cm = … cm'},
+r21:{an:['ha','2,5','*','1000'], w:'1 liter = 1 000 ml. Van liter naar ml is dus <b>keer 1 000</b>.', s:'2,5 × 1 000'},
+r22:{an:['del','1500',250], w:'Maak eerst alles ml: 1,5 liter = 1 500 ml. <b>Hoeveel glazen van 250</b> passen in 1 500? Dat is <b>delen</b>.', s:'1 500 : 250'},
+r23:{an:['vh','minuten','km',60,90,1], w:'90 km <b>per uur</b> betekent: in 60 minuten 90 km. Maak een tabel en ga naar 1 minuut. Daarna km naar meter (× 1 000).', s:'60 min = 90 km, 1 min = … km'},
+r24:{an:['keer','9','4'], w:'Oppervlakte van een rechthoek = <b>lengte × breedte</b>.', s:'9 × 4'},
+r25:{an:[['keer','5','4'], ['del','20',2]], w:'Eerst de oppervlakte van de vloer: <b>lengte × breedte</b>. Dan: hoeveel keer past 2 m² in die vloer? Dat is <b>delen</b>.', s:'5 × 4 en daarna 20 : 2'},
+r27:{an:['keer','60','2,5'], w:'1 uur = 60 minuten. Van uren naar minuten is dus <b>keer 60</b>.', s:'60 × 2,5'},
+r30:{an:[['keer','1,75','3'], ['af','10','5,25']], w:'3 ijsjes van € 1,75: <b>keer</b>. Wisselgeld van € 10 is wat overblijft: <b>aftrekken</b>.', s:'3 × 1,75 en daarna 10 − 5,25'},
+r31:{an:['af','18','9'], w:'<b>Verschil</b> tussen de warmste (18) en de koudste dag (9): <b>aftrekken</b>.', s:'18 − 9'},
+r32:{an:[['opt',['12','15','9','18','14']], ['del','68',5,'komma']], w:'<b>Gemiddelde</b>: tel alles op en <b>deel</b> door het aantal dagen.', s:'12 + 15 + 9 + 18 + 14 en daarna 68 : 5'},
+r34:{an:['vr','3 + 4 × 5']},
+// extra oefenvragen
+'x-rek-03':{an:['del','504',8]},
+'x-rek-04':{an:['keer','23','46']},
+'x-rek-07':{an:['opt',['4,5','3,75']]},
+'x-rek-08':{an:['ha','0,4','*','0,5']},
+'x-rek-09':{an:['ha','50',':','0,25'], w:'<b>Hoeveel keer past</b> 0,25 in 50? Dat is <b>delen</b>.', s:'50 : 0,25'},
+'x-rek-10':{an:['ha','40','*','20'], w:'<b>Ongeveer</b>: rond af. 39 is bijna 40 en € 19,95 is bijna € 20. 39 dozen van die prijs: <b>keer</b>.', s:'40 × 20'},
+'x-rek-14':{an:['br','-',{n:3,d:4},{n:1,d:2}]},
+'x-rek-15':{an:['br','+',{n:2,d:3},{n:1,d:6}]},
+'x-rek-16':{an:['ver',36,48], w:'36 van de 48 schrijf je als breuk: 36/48. Maak hem zo eenvoudig mogelijk.', s:'36/48'},
+'x-rek-19':{an:['deel',2,5,60]},
+'x-rek-20':{an:['pr',30,250]},
+'x-rek-21':{an:['vh','aantal','%',24,100,18], w:'<b>Hoeveel procent</b> is 18 van 24? Het hele aantal (24) is 100%. Maak een tabel.', s:'24 = 100%, 18 = … %'},
+'x-rek-22':{an:['pr',25,480,'af'], w:'<b>Korting</b>: de prijs gaat omlaag. Reken 25% van € 480 uit en haal dat eraf.', s:'480 neemt af met 25%'},
+'x-rek-23':{an:['vh','€','%',40,100,10], w:'De prijs stijgt € 50 − € 40 = € 10. <b>Hoeveel procent</b> is 10 van 40? De oude prijs (€ 40) is 100%.', s:'€ 40 = 100%, € 10 = … %'},
+'x-rek-24':{an:['ha','3,5','*','1000'], w:'1 km = 1 000 m. Van km naar m is dus <b>keer 1 000</b>.', s:'3,5 × 1 000'},
+'x-rek-25':{an:['vh','ml','liter',1000,1,750], w:'1 000 ml = 1 liter. Maak een tabel.', s:'1 000 ml = 1 liter, 750 ml = … liter'},
+'x-rek-26':{an:['keer','60','1,25'], w:'1 uur = 60 minuten: <b>keer 60</b>.', s:'60 × 1,25'},
+'x-rek-29':{an:['keer','12,5','4'], w:'Een vierkant heeft <b>4 even lange zijden</b>. Omtrek = alle zijden samen: 4 × 12,5.', s:'12,5 × 4'},
+'x-rek-30':{an:['keer','6,5','8'], w:'Oppervlakte = <b>lengte × breedte</b>.', s:'6,5 × 8'},
+'x-rek-32':{an:['vh','kaart','echt',1,25000,4], w:'Schaal 1 : 25 000: <b>1 cm op de kaart is 25 000 cm in het echt</b>. Daarna cm omrekenen naar km.', s:'1 cm = 25 000 cm, 4 cm = … cm'},
+'x-rek-33':{an:['vh','personen','gram',4,300,10], w:'Meer personen, meer pasta, steeds op dezelfde manier: een <b>verhouding</b>. Maak een tabel.', s:'4 personen = 300 g, 10 personen = … g'},
+'x-rek-34':{an:['vh','minuten','km',60,80,135], w:'80 km <b>per uur</b> = 80 km in 60 minuten. 2 uur en 15 minuten = 135 minuten. Maak een tabel.', s:'60 min = 80 km, 135 min = … km'},
+'x-rek-36':{an:[['opt',['12','15','9','14','10']], ['del','60',5]], w:'<b>Gemiddelde</b>: alles optellen en dan <b>delen</b> door het aantal dagen.', s:'12 + 15 + 9 + 14 + 10 en daarna 60 : 5'},
+'x-rek-37':{an:['af','15','9'], w:'<b>Verschil</b> tussen de warmste en de koudste dag: <b>aftrekken</b>.', s:'15 − 9'},
+// Cito-metingen: alleen de som achter de opgave
+'c-vo-rek-4':{an:['ha','2,3','*','1000'], w:'1 kg = 1 000 g: van kg naar g is <b>keer 1 000</b>.', s:'2,3 × 1 000'},
+'c-vo-rek-5':{an:['vr','100 − 15 − 20 − 35'], w:'Alle delen samen zijn <b>100%</b>. Haal de andere delen ervan af.', s:'100 − 15 − 20 − 35'},
+'c-vo-rek-7':{an:['keer','119','12']},
+'c-vo-rek-8':{an:['pr',25,180]},
+'c-vo-rek-9':{an:['opt',['70','35','70','35']], w:'<b>Omtrek</b>: alle zijden bij elkaar optellen.', s:'70 + 35 + 70 + 35'},
+'c-vo-rek-10':{an:['pr',15,60,'af'], w:'<b>Korting</b>: de prijs gaat omlaag. Reken 15% uit en haal het eraf.', s:'60 neemt af met 15%'},
+'c-vt-rek-5':{an:['del','15000',50], w:'Maak eerst dezelfde maat: 150 m = 15 000 cm. Hoeveel keer zo groot is het echt? Dat is <b>delen</b>.', s:'15 000 : 50'},
+'c-vt-rek-8':{an:['ha','15','*','50'], w:'<b>Schatten</b>: rond af naar mooie getallen, dan <b>keer</b>.', s:'15 × 50'},
+'c-vt-rek-9':{an:['keer','22','1,5'], w:'Elk uur dezelfde afstand: <b>keer</b> het aantal uren.', s:'22 × 1,5'},
+'c-vt-rek-10':{an:[['opt',['210','255','190','245']], ['del','900',4]], w:'<b>Gemiddelde</b>: alles optellen en dan <b>delen</b> door het aantal.', s:'210 + 255 + 190 + 245 en daarna 900 : 4'},
+'c-vt-rek-11':{an:['br','*',{n:1,d:2},{n:1,d:3}]},
+'c-vt-rek-14':{an:['deel',1,3,180], w:'Een derde <b>van</b> het geheel: deel van een aantal.', s:'1/3 deel van 180'},
+'c-vt-rek-15':{an:['del','378',9]},
+'c-vt-rek-18':{an:['ver',125,1000]},
+'c-vt-rek-19':{an:['opt',['70','35','70','35']], w:'<b>Omtrek</b>: alle zijden bij elkaar optellen.', s:'70 + 35 + 70 + 35'},
+'c-vt-rek-20':{an:['vh','pannenkoeken','ml',18,360,12], w:'Meer pannenkoeken, meer melk, steeds op dezelfde manier: een <b>verhouding</b>. Maak een tabel.', s:'18 = 360 ml, 12 = … ml'},
+'c-vt-rek-21':{an:[['ver',14,35], ['om','bp',[2,5]]], w:'<b>Hoeveel procent</b>: schrijf het als breuk, maak hem eenvoudiger en reken om naar procent.', s:'14/35 = … %'},
+'c-vt-rek-23':{an:['ha','3000',':','0,3'], w:'<b>Hoeveel keer past</b> 0,3 in 3 000? Dat is <b>delen</b>.', s:'3 000 : 0,3'},
+'c-vt-rek-25':{an:[['opt',['33,50','67,50']], ['af','101,00','87,75']], w:'Eerst samen tellen (<b>optellen</b>), dan wat er overblijft of tekortkomt (<b>aftrekken</b>).', s:'33,50 + 67,50 en daarna 101,00 − 87,75'},
+'c-vt-rek-27':{an:['vh','aantal','%',25000,100,2500], w:'<b>Hoeveel procent</b>: het hele aantal is 100%. Maak een tabel.', s:'25 000 = 100%, 2 500 = … %'},
+'c-vt-rek-28':{an:['opt',['1098','977']]},
+'c-vt-rek-30':{an:['ha','2,3','*','1000'], w:'1 kg = 1 000 g: <b>keer 1 000</b>.', s:'2,3 × 1 000'},
+};
+/* ---------- ANIMATIES "Laat zien hoe" ----------
+   Motor en recepten zijn overgenomen uit de demo app/animatie-optellen.html; verander ze in beide.
+   Alles zit in een eigen scope, zodat namen als fmt en gcd niet botsen met de rest van de app. */
+const ANIM = (() => {
+const CS = 44;
+const stepMs = html => {const n = html.replace(/<[^>]+>/g, '').length; return Math.max(2200, Math.min(9500, 1800 + 55 * n));};
+const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+const fr = (n, d) => `<span style="white-space:nowrap"><sup>${n}</sup>&frasl;<sub>${d}</sub></span>`;
+
+function renderModel(m, idx, animate){
+  const st = m.steps[idx];
+  let h = '';
+  for(let r = 0; r < m.rows; r++) for(let c = 0; c < m.cols; c++) h += `<rect class="cell" x="${c * CS}" y="${r * CS}" width="${CS}" height="${CS}"/>`;
+  (st.hl || []).forEach(b => {h += `<rect class="hl" x="${b.c * CS + 1}" y="${b.r * CS + 1}" width="${b.w * CS - 2}" height="${b.h * CS - 2}" rx="4"/>`;});
+  for(const it of m.items){
+    if(it.at > idx || (it.until !== undefined && idx > it.until)) continue;
+    const isNew = animate && it.at === idx, dl = isNew && it.d ? `animation-delay:${it.d}s;` : '';
+    const X = c => c * CS, cx = it.c !== undefined ? (it.c + (it.w || 1) / 2) * CS : 0, cy = it.r !== undefined ? (it.r + .5) * CS : 0;
+    if(it.k === 'txt'){
+      h += `<text class="d g ${it.cls || ''} ${it.s === ',' ? 'cm' : /^[+−×:%=()r]$/.test(it.s) ? 'op' : ''} ${isNew ? it.anim || 'pop' : ''}" style="${dl}" x="${cx}" y="${cy}">${it.s}</text>`;
+    } else if(it.k === 'circ'){
+      h += `<g class="g ${isNew ? 'pop' : ''}" style="${dl}"><circle class="carc" cx="${cx}" cy="${cy}" r="11"/><text class="d sm" x="${cx}" y="${cy + 1}">${it.s}</text></g>`;
+    } else if(it.k === 'line'){
+      const len = Math.hypot(it.x2 - it.x1, it.y2 - it.y1) * CS;
+      const dot = (it.cls || '').includes('dot');
+      h += `<line class="ln ${it.cls || ''} ${isNew ? (dot ? 'fade' : 'draw') : ''}" style="--len:${len};${dl}" x1="${X(it.x1)}" y1="${X(it.y1)}" x2="${X(it.x2)}" y2="${X(it.y2)}"/>`;
+    } else if(it.k === 'arc'){ // gebogen pijl tussen twee x-posities, boven (up) of onder
+      const x1 = X(it.x1), x2 = X(it.x2), y = X(it.y), dy = it.up ? -CS * .85 : CS * .85, mx = (x1 + x2) / 2;
+      const p = `M${x1},${y} Q${mx},${y + dy} ${x2},${y}`, len = Math.abs(x2 - x1) * 1.3 + 30;
+      const ay = y, ah = it.up ? `M${x2 - 7},${ay - 6} L${x2},${ay} L${x2 - 9},${ay + 2}` : `M${x2 - 7},${ay + 6} L${x2},${ay} L${x2 - 9},${ay - 2}`;
+      h += `<g class="${isNew ? 'fade' : ''}" style="${dl}"><path class="arc ${isNew ? 'draw' : ''}" style="--len:${len};${dl}" d="${p}"/><path class="arc" d="${ah}"/><text class="d lab" x="${mx}" y="${y + dy * .5 + (it.up ? -14 : 14)}">${it.s}</text></g>`;
+    } else if(it.k === 'qarc'){ // gebogen pijl van (x1,y1) naar (x2,y2) via controlepunt (cx,cy)
+      const x1 = X(it.x1), y1 = X(it.y1), x2 = X(it.x2), y2 = X(it.y2), qx = X(it.cx), qy = X(it.cy), a = Math.atan2(y2 - qy, x2 - qx), L = 9;
+      const ah = `M${x2 - L * Math.cos(a - .45)},${y2 - L * Math.sin(a - .45)} L${x2},${y2} L${x2 - L * Math.cos(a + .45)},${y2 - L * Math.sin(a + .45)}`;
+      const len = (Math.hypot(qx - x1, qy - y1) + Math.hypot(x2 - qx, y2 - qy)) * 1.05;
+      h += `<g class="${isNew ? 'fade' : ''}" style="${dl}"><path class="arc ${isNew ? 'draw' : ''}" style="--len:${len};${dl}" d="M${x1},${y1} Q${qx},${qy} ${x2},${y2}"/><path class="arc" d="${ah}"/><text class="d lab" x="${X(it.lx)}" y="${X(it.ly)}">${it.s}</text></g>`;
+    } else if(it.k === 'seg'){
+      h += `<rect class="seg ${it.on !== undefined && idx >= it.on ? 'on' : ''} ${isNew ? 'fade' : ''}" style="${dl}" x="${X(it.x)}" y="${X(it.y)}" width="${X(it.w)}" height="${X(it.h)}" rx="3"/>`;
+      if(it.s !== undefined && (it.sAt === undefined || idx >= it.sAt)) h += `<text class="d seglab g ${animate && it.sAt === idx ? 'pop' : ''}" style="${animate && it.sAt === idx ? `animation-delay:${(it.sd || 0)}s` : ''}" x="${X(it.x + it.w / 2)}" y="${X(it.y + it.h / 2)}">${it.s}</text>`;
+    } else if(it.k === 'box'){
+      h += `<rect class="barbox ${isNew ? 'fade' : ''}" x="${X(it.x)}" y="${X(it.y)}" width="${X(it.w)}" height="${X(it.h)}" rx="3"/>`;
+    }
+  }
+  return {svg:h, vb:`0 0 ${m.cols * CS} ${m.rows * CS}`, w:m.cols * CS};
+}
+
+/* ---------- hulpjes voor getallen ---------- */
+const PLACES = ['eenheden', 'tientallen', 'honderdtallen', 'duizendtallen', 'tienduizendtallen', 'honderdduizendtallen', 'miljoenen'];
+const DEC = ['tienden', 'honderdsten', 'duizendsten', 'tienduizendsten'];
+const placeName = (pos, D) => pos < D ? DEC[D - 1 - pos] : PLACES[pos - D];
+const decOf = s => (s.split(',')[1] || '').length;
+const toNum = s => Number(String(s).replace(',', '.'));
+const isInt = x => Math.abs(x - Math.round(x)) < 1e-9;
+const pow10 = e => e >= 0 ? 10 ** e : 1 / 10 ** -e;
+const fmtN = x => (Math.round(x * 1e6) / 1e6).toFixed(6).replace(/0+$/, '').replace(/\.$/, '').replace('.', ',');
+const normNum = s => {let [i, d] = String(s).split(','); i = i.replace(/^0+(?=\d)/, ''); return d !== undefined ? i + ',' + d : i;};
+const decStr = (v, D) => {const s = String(v).padStart(D + 1, '0'); return D ? s.slice(0, -D) + ',' + s.slice(-D) : s;};
+const trimDec = s => s.includes(',') ? s.replace(/0+$/, '').replace(/,$/, '') : s;
+const fmtD = s => {const [i, d] = String(s).split(','); return fmt(i) + (d !== undefined ? ',' + d : '');};
+const cijfers = n => n === 1 ? '1 cijfer' : `${n} cijfers`;
+/* Getal in hokjes vanaf kolom c0; een komma staat op de lijn tussen twee hokjes. Geeft het aantal hokjes terug. */
+function putNum(items, s, c0, r, at, o = {}){
+  s = String(s); const digs = s.replace(',', ''), ci = s.indexOf(',');
+  [...digs].forEach((ch, i) => items.push({k:'txt', s:ch, c:c0 + i, r, at, d:(o.d || 0) + i * (o.stag || 0), cls:o.cls, anim:o.anim, until:o.until}));
+  if(ci >= 0) items.push({k:'txt', s:',', c:c0 + ci - .5, r:r + .28, at, d:o.d, until:o.until});
+  return digs.length;
+}
+/* Rij van getallen en tekens; geeft de kolom na het laatste teken terug. */
+function putExpr(items, parts, c0, r, at, d = 0){
+  let c = c0;
+  parts.forEach((p, i) => {p = String(p); if(/^[\d,]+$/.test(p)) c += putNum(items, p, c, r, at, {d:d + i * .12}); else {items.push({k:'txt', s:p, c, r, at, d:d + i * .12}); c++;}});
+  return c;
+}
+function autoSize(m, padC = 1, padR = .6){
+  let c = 0, r = 0;
+  m.items.forEach(it => {
+    if(it.c !== undefined){c = Math.max(c, it.c + (it.w || 1)); r = Math.max(r, it.r + 1);}
+    if(it.x2 !== undefined){c = Math.max(c, it.x1, it.x2); r = Math.max(r, it.y1, it.y2);}
+    if(it.lx !== undefined) c = Math.max(c, it.lx + .8);
+    if(it.k === 'arc') r = Math.max(r, it.y + 1);
+    if(it.k === 'seg' || it.k === 'box'){c = Math.max(c, it.x + it.w); r = Math.max(r, it.y + it.h);}
+  });
+  m.cols = Math.ceil(c + padC); m.rows = Math.ceil(r + padR);
+  return m;
+}
+/* Getallen rechts uitlijnen met komma onder komma; nullen aanvullen achter de komma. */
+function alignNums(strs){
+  const P = strs.map(s => {const [i, d = ''] = normNum(s).split(','); return {i, d, src:s};});
+  const D = Math.max(0, ...P.map(p => p.d.length));
+  P.forEach(p => {p.pad = D - p.d.length; p.digs = p.i + p.d + '0'.repeat(p.pad); p.val = Number(p.digs);});
+  return {P, D};
+}
+function putAligned(items, p, D, E, r, at, o, padAt){
+  const real = p.i + p.d, c0 = E - p.digs.length + 1;
+  [...real].forEach((ch, i) => items.push({k:'txt', s:ch, c:c0 + i, r, at, anim:o.anim, d:o.d}));
+  for(let k = 0; k < p.pad; k++) items.push({k:'txt', s:'0', c:c0 + real.length + k, r, at:padAt, cls:'pad', d:.3});
+  if(D) items.push({k:'txt', s:',', c:E - D + .5, r:r + .28, at:p.d.length ? at : padAt, d:p.d.length ? o.d : .3});
+}
+
+/* ---------- 1. Optellen onder elkaar (ook kommagetallen) ---------- */
+function mOptellen(strs){
+  const {P, D} = alignNums(strs), R = P.length, total = P.reduce((a, p) => a + p.val, 0), ts = decStr(total, D);
+  const W = Math.max(ts.replace(',', '').length, ...P.map(p => p.digs.length)), E = W, col = pos => E - pos;
+  const items = [], steps = [], anyPad = P.some(p => p.pad);
+  steps.push({say:`Schrijf de getallen <b>onder elkaar</b>: ${D ? '<b>komma onder komma</b>, ' : ''}eenheden onder eenheden, tientallen onder tientallen.`});
+  P.forEach((p, r) => putAligned(items, p, D, E, r + 1, 0, {anim:'slide', d:r * .35}, 1));
+  if(anyPad) steps.push({say:`Maak de getallen achter de komma <b>even lang</b>: zet er nullen achter. Het getal blijft even groot.`});
+  const atPlus = steps.length;
+  steps.push({say:`Zet een <b>+</b> achter het laatste getal en trek er een streep onder.`});
+  items.push({k:'txt', s:'+', c:W + 1, r:R, at:atPlus}, {k:'line', x1:.4, y1:R + 1, x2:W + 1.9, y2:R + 1, at:atPlus});
+  let carry = 0;
+  for(let pos = 0; pos < W; pos++){
+    const ds = P.map(p => pos < p.digs.length ? Number(p.digs[p.digs.length - 1 - pos]) : null).filter(d => d !== null);
+    if(!ds.length && !carry) break;
+    const hl = [{c:col(pos), r:0, w:1, h:R + 2}], at = steps.length, nm = placeName(pos, D);
+    if(!ds.length){
+      steps.push({hl, say:`Bij de ${nm} staat alleen nog de onthouden <b>${carry}</b>. Schrijf die op.`});
+      items.push({k:'txt', s:carry, c:col(pos), r:R + 1, at, d:.4}); carry = 0; break;
+    }
+    const s = ds.reduce((a, b) => a + b, 0) + carry, w = s % 10, c = Math.floor(s / 10);
+    let say = `De <b>${nm}</b>: ${ds.join(' + ')}${carry ? ` + <b>${carry}</b> (onthouden)` : ''} = <b>${s}</b>. Schrijf <b>${w}</b> op.`;
+    if(c) say += ` De <b>${c}</b> onthoud je: zet hem in een rondje boven de ${placeName(pos + 1, D)}.`;
+    if(D && pos === D - 1){items.push({k:'txt', s:',', c:E - D + .5, r:R + 1.28, at, d:.9}); say += ` Zet de <b>komma</b> eronder, onder de andere komma's.`;}
+    steps.push({hl, say});
+    items.push({k:'txt', s:w, c:col(pos), r:R + 1, at, d:.5});
+    if(c) items.push({k:'circ', s:c, c:col(pos + 1), r:0, at, d:1.2});
+    carry = c;
+  }
+  const fin = trimDec(ts);
+  steps.push({say:`Klaar! ${strs.map(fmtD).join(' + ')} = <b>${fmtD(fin)}</b>.${fin !== ts ? ` (Een 0 achteraan, achter de komma, mag weg.)` : ''}`, hl:[{c:1, r:R + 1, w:W, h:1}]});
+  return {cols:W + 3, rows:R + 3, items, steps, check:total / 10 ** D};
+}
+
+/* ---------- 2. Aftrekken onder elkaar, met lenen ---------- */
+function mAftrekken(as, bs){
+  const {P, D} = alignNums([as, bs]), [A, B] = P, res = A.val - B.val;
+  const W = Math.max(A.digs.length, B.digs.length), E = W, col = pos => E - pos;
+  const items = [], steps = [], anyPad = P.some(p => p.pad);
+  steps.push({say:`Schrijf de getallen <b>onder elkaar</b>, het grootste bovenaan. ${D ? '<b>Komma onder komma</b>, ' : ''}eenheden onder eenheden.`});
+  P.forEach((p, r) => putAligned(items, p, D, E, r + 1, 0, {anim:'slide', d:r * .35}, 1));
+  if(anyPad) steps.push({say:`Maak de getallen achter de komma <b>even lang</b>: zet er nullen achter. Het getal blijft even groot.`});
+  const atMin = steps.length;
+  steps.push({say:`Zet een <b>−</b> achter het onderste getal en trek er een streep onder.`});
+  items.push({k:'txt', s:'−', c:W + 1, r:2, at:atMin}, {k:'line', x1:.4, y1:3, x2:W + 1.9, y2:3, at:atMin});
+  const cur = [], small = {};
+  for(let pos = 0; pos < W; pos++) cur[pos] = pos < A.digs.length ? Number(A.digs[A.digs.length - 1 - pos]) : 0;
+  const change = (pos, nv, at, d) => {
+    if(small[pos]) small[pos].until = at - 1;
+    else items.push({k:'line', x1:col(pos) + .25, y1:1.78, x2:col(pos) + .75, y2:1.22, at, cls:'strike', d});
+    const it = {k:'txt', s:nv, c:col(pos), r:.05, at, cls:'bor', d:d + .3}; items.push(it); small[pos] = it;
+  };
+  for(let pos = 0; pos < W; pos++){
+    const t = cur[pos], bd = pos < B.digs.length ? Number(B.digs[B.digs.length - 1 - pos]) : null, d = bd ?? 0, nm = placeName(pos, D);
+    if(t < d){
+      let q = pos + 1; while(cur[q] === 0) q++;
+      const at = steps.length, old = cur[q];
+      cur[q] -= 1; change(q, cur[q], at, 0);
+      for(let j = q - 1; j > pos; j--){cur[j] = 9; change(j, 9, at, .6 * (q - j));}
+      cur[pos] += 10; change(pos, cur[pos], at, .6 * (q - pos));
+      const say = q === pos + 1
+        ? `De <b>${nm}</b>: ${t} − ${d} kan niet. <b>Leen 1</b> bij de ${placeName(q, D)}: de ${old} wordt <b>${cur[q]}</b>. Bij de ${nm} komt er 10 bij: ${t} wordt <b>${t + 10}</b>.`
+        : `De <b>${nm}</b>: ${t} − ${d} kan niet. Bij de ${placeName(pos + 1, D)} staat een 0: daar kun je niet lenen. <b>Leen</b> dan bij de ${placeName(q, D)}: de ${old} wordt <b>${cur[q]}</b>. Een 0 daartussen wordt 10 en geeft er zelf weer 1 weg: hij wordt <b>9</b>. Bij de ${nm} komt er 10 bij: <b>${t + 10}</b>.`;
+      steps.push({hl:[{c:col(q), r:0, w:q - pos + 1, h:2}], say});
+    }
+    const tv = cur[pos], v = tv - d, at = steps.length;
+    items.push({k:'txt', s:v, c:col(pos), r:3, at, d:.5});
+    let say = bd === null ? `De <b>${nm}</b>: onderin staat niets. Schrijf <b>${tv}</b> op.` : `De <b>${nm}</b>: ${tv} − ${d} = <b>${v}</b>.`;
+    if(D && pos === D - 1){items.push({k:'txt', s:',', c:E - D + .5, r:3.28, at, d:.9}); say += ` Zet de <b>komma</b> eronder.`;}
+    steps.push({hl:[{c:col(pos), r:0, w:1, h:4}], say});
+  }
+  const written = decStr(String(res).padStart(W, '0'), D), nat = decStr(res, D), fin = trimDec(nat);
+  let note = '';
+  if(written !== nat) note += ' Een 0 vooraan schrijf je niet op.';
+  if(fin !== nat) note += ' Een 0 achteraan, achter de komma, mag weg.';
+  steps.push({say:`Klaar! ${fmtD(normNum(as))} − ${fmtD(normNum(bs))} = <b>${fmtD(fin)}</b>.${note}`, hl:[{c:1, r:3, w:W, h:1}]});
+  return {cols:W + 3, rows:4.6, items, steps, check:res / 10 ** D};
+}
+
+/* ---------- 3. Vermenigvuldigen onder elkaar ---------- */
+function mKeer(as, bs){
+  as = normNum(as); bs = normNum(bs);
+  const da = decOf(as), db = decOf(bs), nd = da + db;
+  const A = Number(as.replace(',', '')), B = Number(bs.replace(',', '')), Astr = String(A), Bstr = String(B), P = A * B;
+  const full = decStr(P, nd), W = Math.max(as.replace(',', '').length, bs.replace(',', '').length, full.replace(',', '').length, String(P).length);
+  const E = W, col = pos => E - pos, items = [], steps = [];
+  putNum(items, as, E - as.replace(',', '').length + 1, 1, 0, {anim:'slide'});
+  putNum(items, bs, E - bs.replace(',', '').length + 1, 2, 0, {anim:'slide', d:.35});
+  steps.push({say:`Schrijf de getallen <b>onder elkaar</b>, rechts tegen elkaar aan.${nd ? ' Je rekent eerst <b>zonder komma</b>; de komma komt op het eind.' : ''}`});
+  items.push({k:'txt', s:'×', c:W + 1, r:2, at:1}, {k:'line', x1:.4, y1:3, x2:W + 1.9, y2:3, at:1});
+  steps.push({say:`Zet een <b>×</b> achter het onderste getal en trek er een streep onder. Je begint rechts: met de eenheden van ${Bstr}.`});
+  const parts = []; let row = 3;
+  [...Bstr].reverse().forEach((ch, j) => {
+    const m = Number(ch);
+    if(m === 0){steps.push({hl:[{c:col(j), r:2, w:1, h:1}], say:`Bij de ${PLACES[j]} van ${Bstr} staat een <b>0</b>. 0 × ${A} = 0: die rij kun je overslaan.`}); return;}
+    const r = row; parts.push({r, val:A * m * 10 ** j}); row++;
+    if(j > 0){
+      const at = steps.length;
+      for(let z = 0; z < j; z++) items.push({k:'txt', s:'0', c:col(z), r, at, cls:'pad', d:.4 + z * .15});
+      steps.push({hl:[{c:col(j), r:2, w:1, h:1}], say:`Nu de <b>${m}</b> van ${Bstr}. Die staat bij de ${PLACES[j]}: je rekent eigenlijk × ${m * 10 ** j}. Zet daarom eerst ${j === 1 ? 'een <b>0</b>' : `<b>${j} nullen</b>`} rechts in een nieuwe rij.`});
+    }
+    if(m === 1){
+      const at = steps.length; putNum(items, Astr, col(j) - Astr.length + 1, r, at, {stag:.12, d:.3});
+      steps.push({hl:[{c:col(j), r:2, w:1, h:1}, {c:col(Astr.length - 1), r:1, w:Astr.length, h:1}], say:`1 × ${A} = ${A}: schrijf <b>${A}</b> zo over.`});
+      return;
+    }
+    let carry = 0; const circ = [];
+    for(let i = 0; i < Astr.length; i++){
+      const ad = Number(Astr[Astr.length - 1 - i]), v = ad * m + carry, last = i === Astr.length - 1, at = steps.length;
+      let say = `${m} × ${ad}${carry ? ` + <b>${carry}</b> (onthouden)` : ''} = <b>${v}</b>. `;
+      if(last){putNum(items, String(v), col(i + j) - String(v).length + 1, r, at, {d:.5, stag:.15}); say += v > 9 ? `Dit is het laatste cijfer: schrijf <b>${v}</b> helemaal op.` : `Schrijf <b>${v}</b> op.`;}
+      else {
+        const c = Math.floor(v / 10);
+        items.push({k:'txt', s:v % 10, c:col(i + j), r, at, d:.5}); say += `Schrijf <b>${v % 10}</b> op.`;
+        if(c){const it = {k:'circ', s:c, c:col(i + j + 1), r:0, at, d:1.1}; items.push(it); circ.push(it); say += ` Onthoud <b>${c}</b>: zet hem in een rondje.`;}
+        carry = c;
+      }
+      steps.push({hl:[{c:col(i), r:1, w:1, h:1}, {c:col(j), r:2, w:1, h:1}], say});
+    }
+    circ.forEach(it => {it.until = steps.length - 1;});
+  });
+  let finalRow = parts[0].r;
+  if(parts.length > 1){
+    const at = steps.length;
+    items.push({k:'txt', s:'+', c:W + 1, r:row - 1, at}, {k:'line', x1:.4, y1:row, x2:W + 1.9, y2:row, at});
+    steps.push({say:`Tel de rijen nu <b>op</b>. Zet een <b>+</b> achter de laatste rij en trek een streep.`});
+    let carry = 0; const sumS = String(P);
+    for(let pos = 0; pos < sumS.length; pos++){
+      const ds = parts.map(p => {const s = String(p.val); return pos < s.length ? Number(s[s.length - 1 - pos]) : null;}).filter(x => x !== null);
+      const at2 = steps.length, hl = [{c:col(pos), r:3, w:1, h:row - 2}];
+      if(!ds.length){items.push({k:'txt', s:carry, c:col(pos), r:row, at:at2, d:.4}); steps.push({hl, say:`Alleen de onthouden <b>${carry}</b> nog: schrijf die op.`}); break;}
+      const s = ds.reduce((x, y) => x + y, 0) + carry, w = s % 10, c = Math.floor(s / 10);
+      items.push({k:'txt', s:w, c:col(pos), r:row, at:at2, d:.5});
+      let say = `De <b>${PLACES[pos]}</b>: ${ds.join(' + ')}${carry ? ` + <b>${carry}</b> (onthouden)` : ''} = <b>${s}</b>. Schrijf <b>${w}</b> op.`;
+      if(c){items.push({k:'circ', s:c, c:col(pos + 1), r:0, at:at2, d:1.1, until:at2 + 1}); say += ` Onthoud <b>${c}</b>.`;}
+      carry = c; steps.push({hl, say});
+    }
+    finalRow = row;
+  }
+  if(nd){
+    const at = steps.length, have = String(P).length, need = full.replace(',', '').length;
+    for(let k = have; k < need; k++) items.push({k:'txt', s:'0', c:col(k), r:finalRow, at, cls:'pad', d:.3});
+    items.push({k:'txt', s:',', c:E - nd + .5, r:finalRow + .28, at, d:.6});
+    steps.push({hl:[{c:E - need + 1, r:finalRow, w:need, h:1}], say:`Nu de <b>komma</b>. ${as} heeft ${cijfers(da)} achter de komma${db ? ` en ${bs} heeft er ${db}` : ''}. ${db && da ? `Samen ${nd}. ` : ''}De uitkomst krijgt ook <b>${cijfers(nd)} achter de komma</b>: tel vanaf rechts ${nd} plaatsen.${need > have ? ' Vul vooraan aan met nullen.' : ''}`});
+  }
+  const fin = trimDec(full);
+  steps.push({say:`Klaar! ${fmtD(as)} × ${fmtD(bs)} = <b>${fmtD(fin)}</b>.${fin !== full ? ' (Een 0 achteraan, achter de komma, mag weg.)' : ''}`, hl:[{c:1, r:finalRow, w:W, h:1}]});
+  return autoSize({items, steps, check:P / 10 ** nd});
+}
+
+/* ---------- 4. Delen: staartdeling (met rest of met komma) ---------- */
+function mDelen(as, q, mode = 'rest'){
+  as = normNum(as); if(as.includes(',')) mode = 'komma';
+  const qs = String(q), L = qs.length, items = [], steps = [];
+  const [ip, dp = ''] = as.split(','), ds = [...(ip + dp)].map(Number), ci = ip.length, X0 = L + 1, col = i => X0 + i;
+  putNum(items, qs, 1, 1, 0);
+  items.push({k:'line', x1:X0, y1:1, x2:X0, y2:2, at:0});
+  ds.forEach((d, i) => items.push({k:'txt', s:d, c:col(i), r:1, at:0}));
+  let commaShown = dp.length > 0;
+  if(commaShown) items.push({k:'txt', s:',', c:col(ci) - .5, r:1.28, at:0});
+  steps.push({say:`Je rekent <b>${fmtD(as)} : ${q}</b> met een <b>staartdeling</b>. De ${q} staat links, ${fmtD(as)} rechts. De uitkomst schrijf je erboven.`});
+  let i = 0, cur = ds[0], row = 1, pre = '', rem = 0, added = 0; const qd = {};
+  while(cur < q && i < ci - 1){i++; cur = cur * 10 + ds[i];}
+  if(i > 0) pre = `${q} past niet in ${ds.slice(0, i).join('')}, dus neem je er een cijfer bij: <b>${cur}</b>. `;
+  while(true){
+    const k = Math.floor(cur / q), prod = k * q; rem = cur - prod; qd[i] = k;
+    const at = steps.length, curS = String(cur);
+    items.push({k:'txt', s:k, c:col(i), r:0, at, d:.5});
+    const hlCur = [{c:col(i) - curS.length + 1, r:row, w:curS.length, h:1}];
+    let si;
+    if(k === 0){
+      steps.push({hl:hlCur, say:pre + `Hoe vaak past ${q} in ${cur}? <b>0 keer</b>. Zet een <b>0</b> in de uitkomst.`}); si = at;
+    } else {
+      const hint = `${k} × ${q} = ${prod}` + ((k + 1) * q > cur ? `, en ${k + 1} × ${q} = ${(k + 1) * q} is te veel` : '');
+      const pr = row + 1, ps = String(prod), p0 = col(i) - ps.length + 1;
+      putNum(items, ps, p0, pr, at, {d:1.1, stag:.1});
+      steps.push({hl:hlCur, say:pre + `Hoe vaak past ${q} in <b>${cur}</b>? <b>${k} keer</b> (${hint}). Zet <b>${k}</b> in de uitkomst en schrijf <b>${prod}</b> onder ${cur}.`});
+      const at2 = steps.length, rs = String(rem);
+      items.push({k:'txt', s:'−', c:col(i) + 1, r:pr, at:at2}, {k:'line', x1:Math.min(p0, col(i) - curS.length + 1) + .05, y1:pr + 1, x2:col(i) + .95, y2:pr + 1, at:at2});
+      putNum(items, rs, col(i) - rs.length + 1, pr + 1, at2, {d:.6});
+      steps.push({hl:[{c:Math.min(p0, col(i) - curS.length + 1), r:row, w:Math.max(ps.length, curS.length), h:2}], say:`Trek af: ${cur} − ${prod} = <b>${rem}</b>.`});
+      row = pr + 1; si = at2;
+    }
+    pre = '';
+    let nextD = null, why = '';
+    if(i + 1 < ds.length) nextD = ds[i + 1];
+    else if(rem > 0 && mode === 'komma' && ds.length - ci < 4){
+      ds.push(0); added++; nextD = 0;
+      items.push({k:'txt', s:0, c:col(i + 1), r:1, at:si, cls:'pad', d:1});
+      if(!commaShown){items.push({k:'txt', s:',', c:col(ci) - .5, r:1.28, at:si, d:1}); commaShown = true; why = ` Er blijft ${rem} over. Ga verder achter de komma: zet een <b>komma en een 0</b> achter ${ip}.`;}
+      else why = ` Er blijft ${rem} over. Zet er nog een <b>0</b> achter.`;
+    }
+    if(nextD === null) break;
+    const st = steps[si];
+    st.say += why;
+    if(i + 1 === ci){items.push({k:'txt', s:',', c:col(ci) - .5, r:.28, at:si, d:1.3}); st.say += ` Je gaat voorbij de komma: zet ook een <b>komma</b> in de uitkomst.`;}
+    if(row > 1){
+      items.push({k:'line', x1:col(i + 1) + .5, y1:1.85, x2:col(i + 1) + .5, y2:row + .12, at:si, cls:'dot', d:1.4});
+      items.push({k:'txt', s:nextD, c:col(i + 1), r:row, at:si, d:1.9});
+      st.say += ` Haal de <b>${nextD}</b> naar beneden: <b>${rem * 10 + nextD}</b>.`;
+    } else st.say += ` Neem er het volgende cijfer bij: <b>${rem * 10 + nextD}</b>.`;
+    cur = rem * 10 + nextD; i++;
+  }
+  items.push({k:'line', x1:X0, y1:1, x2:col(ds.length), y2:1, at:0});
+  let qi = '', qdec = '';
+  Object.keys(qd).map(Number).sort((a, b) => a - b).forEach(x => {if(x < ci) qi += qd[x]; else qdec += qd[x];});
+  qi = (qi || '0').replace(/^0+(?=\d)/, '');
+  const quot = qdec ? qi + ',' + qdec : qi;
+  let check;
+  if(mode === 'rest' && rem > 0){
+    const at = steps.length, rc = col(ds.length) + .4;
+    items.push({k:'txt', s:'r', c:rc, r:0, at}); putNum(items, String(rem), rc + 1, 0, at, {d:.3});
+    steps.push({say:`Er zijn geen cijfers meer. Er blijft <b>${rem}</b> over: dat is de <b>rest</b>. Schrijf <b>r ${rem}</b> achter de uitkomst.`});
+    steps.push({say:`Klaar! ${fmtD(as)} : ${q} = <b>${fmtD(quot)} rest ${rem}</b>.`});
+    check = {q:toNum(quot), r:rem};
+  } else if(rem > 0){
+    steps.push({say:`Je zou nog verder kunnen rekenen, maar zo is het precies genoeg. ${fmtD(as)} : ${q} = ongeveer <b>${fmtD(quot)}</b>.`}); check = {q:toNum(quot), r:rem};
+  } else {
+    steps.push({say:`Er blijft niets over. Klaar! ${fmtD(as)} : ${q} = <b>${fmtD(quot)}</b>.`}); check = {q:toNum(quot), r:0};
+  }
+  return autoSize({items, steps, check}, 1.2);
+}
+
+/* ---------- 10. Deel van een aantal: a/b deel van n ----------
+   Regel: n : b (één stuk) × a. Met een strook van n, verdeeld in b gelijke stukken. */
+function mDeelVan(a, b, n){
+  const one = n / b, ans = one * a, items = [], steps = [];
+  // rij 1-2: de som, als  a/b deel van n = n : b × a = ans
+  let c = 1;
+  const frac = (num, den, at) => {
+    const w = Math.max(String(num).length, String(den).length);
+    items.push({k:'txt', s:num, c, w, r:.5, at}, {k:'txt', s:den, c, w, r:1.5, at}, {k:'line', x1:c + .15, y1:1.5, x2:c + w - .15, y2:1.5, at});
+    c += w;
+  };
+  let row = 1;
+  const num = (v, at, d) => {[...String(v)].forEach(ch => {items.push({k:'txt', s:ch, c, r:row, at, d}); c++;});};
+  const sym = (s, at, d) => {items.push({k:'txt', s, c, r:row, at, d}); c++;};
+  frac(a, b, 0); items.push({k:'txt', s:'deel van', c, w:2.4, r:1, at:0, cls:'wd'}); c += 2.4; num(n, 0);
+  const lineW = c;
+  // strook
+  const segW = Math.max(1, Math.min(2, 10 / b)), barX = 1, barY = 4, barW = segW * b;
+  steps.push({say:`Je rekent ${fr(a, b)} deel van <b>${n}</b> uit. De hele strook hieronder is ${n}.`});
+  items.push({k:'box', x:barX, y:barY, w:barW, h:1, at:0}, {k:'txt', s:`samen ${n}`, c:barX, w:barW, r:barY + 1, at:0, cls:'sm'});
+  // stap 1: verdeel in b stukken
+  const at1 = 1;
+  for(let i = 0; i < b; i++) items.push({k:'seg', x:barX + i * segW, y:barY, w:segW, h:1, at:at1, d:i * .08, on:3 + (i < a ? 0 : 99), s:one, sAt:2, sd:i * .1});
+  steps.push({say:`De <b>noemer</b> is ${b}: verdeel de ${n} in <b>${b} gelijke stukken</b>.`, hl:[{c:1, r:1.5, w:Math.max(String(a).length, String(b).length), h:1}]});
+  // stap 2: n : b
+  const at2 = 2; c = 1; row = 2.6; sym('=', at2); num(n, at2); sym(':', at2, .15); num(b, at2, .3);
+  steps.push({say:`Eén stuk is <b>${n} : ${b} = ${one}</b>.`, hl:[{c:barX, r:barY, w:barW, h:1}]});
+  // stap 3: × a
+  const at3 = 3;
+  sym('×', at3); num(a, at3, .15);
+  steps.push({say: a > 1 ? `De <b>teller</b> is ${a}: je neemt <b>${a} stukken</b>. Dus ${one} × ${a}.` : `De <b>teller</b> is 1: je neemt <b>1 stuk</b>. Dus ${one} × 1.`, hl:[{c:1, r:.5, w:Math.max(String(a).length, String(b).length), h:1}]});
+  // stap 4: = antwoord
+  const at4 = 4; sym('=', at4); num(ans, at4, .2);
+  steps.push({say:`Klaar! ${fr(a, b)} deel van ${n} = ${n} : ${b} × ${a} = <b>${ans}</b>.`});
+  // de som staat op rij 1; de breuk erboven/eronder op .5 en 1.5 → schuif alles 1 rij omlaag voor ruimte
+  items.forEach(it => {if(it.r !== undefined) it.r += 1; if(it.y1 !== undefined){it.y1 += 1; it.y2 += 1;} if(it.y !== undefined) it.y += 1;});
+  steps.forEach(s => (s.hl || []).forEach(b => {b.r += 1;}));
+  return {cols:Math.max(c, lineW, barX + barW) + 1, rows:7.4, items, steps, check:ans};
+}
+
+/* ---------- 11. Omrekenen: procent, breuk, kommagetal ----------
+   Een keten van tokens op één regel; breuken over twee rijen, pijlen (×k of :k) erboven en eronder. */
+function chain(){
+  const toks = [];
+  return {
+    toks,
+    num(s, at){toks.push({t:'num', s:String(s), at});},
+    sym(s, at){toks.push({t:'sym', s, at});},
+    frac(n, d, at){toks.push({t:'frac', n:String(n), d:String(d), at});},
+  };
+}
+function layoutChain(ch, arcs, steps, extraCols = 0){
+  const items = [];
+  let c = 1; const R = 2; // teller in rij 2, noemer in rij 3, pijlen in rij 1 en 4
+  ch.toks.forEach(tk => {
+    if(tk.t === 'frac'){
+      const w = Math.max(tk.n.length, tk.d.length); tk.c = c; tk.w = w;
+      [...tk.n].forEach((d, i) => items.push({k:'txt', s:d, c:c + (w - tk.n.length) / 2 + i, r:R - .5, at:tk.at, d:i * .08}));
+      [...tk.d].forEach((d, i) => items.push({k:'txt', s:d, c:c + (w - tk.d.length) / 2 + i, r:R + .5, at:tk.at, d:.2 + i * .08}));
+      items.push({k:'line', x1:c + .12, y1:R + .5, x2:c + w - .12, y2:R + .5, at:tk.at});
+      c += w;
+    } else {
+      const digs = tk.s.replace(',', ''), ci = tk.s.indexOf(',');
+      tk.c = c; tk.w = digs.length;
+      [...digs].forEach((d, i) => items.push({k:'txt', s:d, c:c + i, r:R, at:tk.at, d:i * .08, cls:''}));
+      if(ci >= 0) items.push({k:'txt', s:',', c:c + ci - .5, r:R + .28, at:tk.at});
+      c += digs.length;
+    }
+  });
+  arcs.forEach(a => {
+    const A = ch.toks[a.from], B = ch.toks[a.to], x1 = A.c + A.w / 2 + .15, x2 = B.c + B.w / 2 - .15;
+    items.push({k:'arc', x1, x2, y:R - .5, up:true, s:a.s, at:a.at}, {k:'arc', x1, x2, y:R + 1.5, up:false, s:a.s, at:a.at, d:.3});
+  });
+  return {cols:c + 1 + extraCols, rows:R + 3, items, steps};
+}
+/* Teller: tekstmidden op y = R·CS, noemer op (R+1)·CS, breukstreep ertussen op (R+.5)·CS. */
+
+function mOmrekenen(kind, v){
+  const ch = chain(), arcs = [], steps = [];
+  let at = 0, check;
+  if(kind === 'pb'){ // p% → breuk
+    const p = v, g = gcd(p, 100);
+    ch.num(p, 0); ch.sym('%', 0);
+    steps.push({say:`Je wilt <b>${p}%</b> schrijven als breuk.`});
+    ch.sym('=', 1); ch.frac(p, 100, 1);
+    steps.push({say:`Procent betekent <b>per honderd</b>: ${p}% is ${p} van de 100, dus ${fr(p, 100)}.`});
+    if(g > 1){
+      ch.sym('=', 2); ch.frac(p / g, 100 / g, 2); arcs.push({from:3, to:5, s:':' + g, at:2});
+      steps.push({say:`Maak de breuk zo eenvoudig mogelijk: deel teller én noemer door hetzelfde getal, <b>${g}</b>. ${p} : ${g} = ${p / g} en 100 : ${g} = ${100 / g}.`});
+    }
+    steps.push({say:`Klaar! ${p}% = ${g > 1 ? fr(p, 100) + ' = ' : ''}<b>${fr(p / g, 100 / g)}</b>.`});
+    check = [p / g, 100 / g];
+  }
+  if(kind === 'bp' || kind === 'bk'){ // a/b → procent of kommagetal, via honderdsten (of tienden/duizendsten)
+    const [a, b] = v;
+    const base = kind === 'bk' && [10, 100, 1000].includes(b) ? b : 100;
+    const k = base / b;
+    ch.frac(a, b, 0);
+    steps.push({say:`Je wilt ${fr(a, b)} schrijven als <b>${kind === 'bp' ? 'procent' : 'kommagetal'}</b>.`});
+    if(k !== 1){
+      ch.sym('=', 1); ch.frac(a * k, base, 1); arcs.push({from:0, to:2, s:'×' + k, at:1});
+      steps.push({say:`Maak er <b>honderdsten</b> van: welk getal keer ${b} is 100? Dat is <b>${k}</b>. Doe teller én noemer × ${k}: ${a} × ${k} = ${a * k}.`});
+    }
+    const hund = a * k;
+    if(kind === 'bp'){
+      ch.sym('=', 2); ch.num(hund, 2); ch.sym('%', 2);
+      steps.push({say:`${fr(hund, 100)} is ${hund} van de 100, dus <b>${hund}%</b>.`});
+      steps.push({say:`Klaar! ${fr(a, b)} = <b>${hund}%</b>.`}); check = hund;
+    } else {
+      const full = (hund / base).toFixed(Math.log10(base)).replace('.', ','), dec = full.replace(/0+$/, '').replace(/,$/, '');
+      const name = {10:'tienden', 100:'honderdsten', 1000:'duizendsten'}[base], digs = Math.log10(base);
+      ch.sym('=', 2); ch.num(dec, 2);
+      steps.push({say:`${fr(hund, base)} zijn ${hund} ${name}. Bij ${name} staan er <b>${digs} ${digs === 1 ? 'cijfer' : 'cijfers'}</b> achter de komma: ${full}${full !== dec ? `. Een 0 achteraan mag weg: <b>${dec}</b>` : ''}.`});
+      steps.push({say:`Klaar! ${fr(a, b)} = <b>${dec}</b>.`}); check = dec;
+    }
+  }
+  if(kind === 'kb'){ // kommagetal → breuk
+    const s = v, digs = s.split(',')[1].length, base = 10 ** digs, n = Number(s.replace(',', '')), g = gcd(n, base);
+    const name = {1:'tienden', 2:'honderdsten', 3:'duizendsten'}[digs];
+    ch.num(s, 0);
+    steps.push({say:`Je wilt <b>${s}</b> schrijven als breuk.`});
+    ch.sym('=', 1); ch.frac(n, base, 1);
+    steps.push({say:`Er ${digs === 1 ? 'staat <b>1 cijfer</b>' : `staan <b>${digs} cijfers</b>`} achter de komma: dat zijn <b>${name}</b>. ${s} = ${n} ${name} = ${fr(n, base)}.`});
+    if(g > 1){
+      ch.sym('=', 2); ch.frac(n / g, base / g, 2); arcs.push({from:2, to:4, s:':' + g, at:2});
+      steps.push({say:`Maak de breuk zo eenvoudig mogelijk: deel teller én noemer door <b>${g}</b>.`});
+    }
+    steps.push({say:`Klaar! ${s} = <b>${fr(n / g, base / g)}</b>.`}); check = [n / g, base / g];
+  }
+  if(kind === 'pk'){ // p% → kommagetal
+    const p = v, dec = (p / 100).toFixed(2).replace('.', ',');
+    ch.num(p, 0); ch.sym('%', 0);
+    steps.push({say:`Je wilt <b>${p}%</b> schrijven als kommagetal.`});
+    ch.sym('=', 1); ch.frac(p, 100, 1);
+    steps.push({say:`Procent betekent <b>per honderd</b>: ${p}% = ${fr(p, 100)}, dus ${p} honderdsten.`});
+    ch.sym('=', 2); ch.num(dec, 2);
+    steps.push({say:`Honderdsten: <b>2 cijfers</b> achter de komma. ${p} honderdsten = <b>${dec}</b>.`});
+    steps.push({say:`Klaar! ${p}% = <b>${dec}</b>.`}); check = dec;
+  }
+  const m = layoutChain(ch, arcs, steps);
+  m.check = check;
+  return m;
+}
+
+/* ---------- regels met breuken onder elkaar ----------
+   lines: [{toks, at}], tok: {t:'num'|'sym'|'frac'|'word'|'gap', ...}. Een breuk neemt twee rijen;
+   een factor (×9) komt tussen haakjes onder de breuk. */
+function flowLayout(lines, items, c0 = 1){
+  let r = 1;
+  lines.forEach(L => {
+    const hasFrac = L.toks.some(t => t.t === 'frac'), hasFac = L.toks.some(t => t.f);
+    const symR = hasFrac ? r + .5 : r;
+    let c = c0;
+    L.toks.forEach(t => {
+      const at = t.at ?? L.at, d = t.d || 0;
+      t.c = c; t.r = hasFrac && t.t === 'frac' ? r : symR; t.frac = t.t === 'frac';
+      if(t.t === 'frac'){
+        const n = String(t.n), dn = String(t.dn), w = Math.max(n.length, dn.length); t.w = w;
+        [...n].forEach((ch, i) => items.push({k:'txt', s:ch, c:c + (w - n.length) / 2 + i, r, at, d:d + i * .06, cls:t.cls}));
+        [...dn].forEach((ch, i) => items.push({k:'txt', s:ch, c:c + (w - dn.length) / 2 + i, r:r + 1, at, d:d + (t.dd ?? .15) + i * .06, cls:t.cls}));
+        items.push({k:'line', x1:c + .12, y1:r + 1, x2:c + w - .12, y2:r + 1, at, d});
+        if(t.f) items.push({k:'txt', s:`(${t.f})`, c:c - .3, w:w + .6, r:r + 2, at:t.fAt, cls:'fac', d:.4});
+        c += w;
+      } else if(t.t === 'num'){t.w = putNum(items, String(t.s), c, symR, at, {d, cls:t.cls, stag:.08}); c += t.w;}
+      else if(t.t === 'sym'){items.push({k:'txt', s:t.s, c, r:symR, at, d, cls:t.cls}); t.w = 1; c += 1;}
+      else if(t.t === 'word'){const w = Math.max(1, t.s.length * .25 + .3); items.push({k:'txt', s:t.s, c, w, r:symR, at, d, cls:'wd'}); t.w = w; c += w;}
+      else if(t.t === 'gap'){t.w = t.w || .3; c += t.w;}
+    });
+    L.r = r; L.symR = symR;
+    r += (hasFrac ? 2 : 1) + (hasFac ? 1 : 0) + 1;
+  });
+}
+const hlTok = (t, part = 'all') => t.frac
+  ? {c:t.c, r:part === 'd' ? t.r + 1 : t.r, w:t.w, h:part === 'all' ? 2 : 1}
+  : {c:t.c, r:t.r, w:t.w, h:1};
+function resolveHl(steps){steps.forEach(s => {if(s.hlT) s.hl = s.hlT.map(x => hlTok(x[0], x[1]));});}
+
+/* ---------- 5. Breuken: + − × : ---------- */
+function mBreuk(op, X, Y){
+  const steps = [], lines = [], items = [];
+  const opS = {'+':'+', '-':'−', '*':'×', ':':':'}[op];
+  const F = v => v.w !== undefined ? {t:'num', s:v.w} : {t:'frac', n:v.n, dn:v.d};
+  const Fr = (v, o = {}) => Object.assign({t:'frac', n:v.n, dn:v.d}, o);
+  const S = (s, o = {}) => Object.assign({t:'sym', s}, o);
+  const txt = v => v.w !== undefined ? String(v.w) : fr(v.n, v.d);
+  const show = (n, d) => d === 1 ? String(n) : fr(n, d);
+  let cur = {toks:[F(X), S(opS), F(Y), S('=')], at:0}; lines.push(cur);
+  steps.push({say:`Je rekent ${txt(X)} ${opS} ${txt(Y)} uit.`});
+  let a = X.w !== undefined ? {n:X.w, d:1} : {n:X.n, d:X.d}, b = Y.w !== undefined ? {n:Y.w, d:1} : {n:Y.n, d:Y.d};
+  if(X.w !== undefined || Y.w !== undefined){
+    const w = X.w !== undefined ? X.w : Y.w, at = steps.length;
+    cur = {toks:[Fr(a, {cls:X.w !== undefined ? 'nw' : ''}), S(opS), Fr(b, {cls:Y.w !== undefined ? 'nw' : ''}), S('=')], at}; lines.push(cur);
+    steps.push({say:`Maak van het hele getal ${w} eerst een breuk: <b>${w} = ${fr(w, 1)}</b>. Een heel getal heeft als noemer 1.`});
+  }
+  let rn, rd;
+  if(op === '+' || op === '-'){
+    if(a.d !== b.d){
+      let fa, fb;
+      if(b.d % a.d === 0){fa = b.d / a.d; fb = 1;} else if(a.d % b.d === 0){fa = 1; fb = a.d / b.d;} else {fa = b.d; fb = a.d;}
+      const N = a.d * fa, at = steps.length;
+      Object.assign(cur.toks[0], {f:'×' + fa, fAt:at}); Object.assign(cur.toks[2], {f:'×' + fb, fAt:at});
+      steps.push({hlT:[[cur.toks[0], 'd'], [cur.toks[2], 'd']], say:`De noemers ${a.d} en ${b.d} zijn niet gelijk. Maak ze <b>gelijknamig</b>: ${N} zit in de tafel van ${a.d} én in de tafel van ${b.d}. Bij ${show(a.n, a.d)} doe je <b>× ${fa}</b>, bij ${show(b.n, b.d)} doe je <b>× ${fb}</b>${fb === 1 || fa === 1 ? ' (× 1 verandert niets)' : ''}.`});
+      const at2 = steps.length, na = {n:a.n * fa, d:N}, nb = {n:b.n * fb, d:N};
+      cur = {toks:[Fr(na), S(opS), Fr(nb), S('=')], at:at2}; lines.push(cur);
+      steps.push({say:`Teller én noemer doe je keer hetzelfde getal. ${a.n} × ${fa} = ${na.n} en ${a.d} × ${fa} = ${N}. ${b.n} × ${fb} = ${nb.n} en ${b.d} × ${fb} = ${N}.`});
+      a = na; b = nb;
+    }
+    rn = op === '+' ? a.n + b.n : a.n - b.n; rd = a.d;
+    const at = steps.length, rt = {t:'frac', n:rn, dn:rd, at, dd:1.2}; cur.toks.push(rt);
+    steps.push({hlT:[[cur.toks[0], 'n'], [cur.toks[2], 'n']], say:`De noemers zijn gelijk. ${op === '+' ? 'Tel' : 'Trek'} de <b>tellers</b> ${op === '+' ? 'op' : 'af'}: ${a.n} ${opS} ${b.n} = <b>${rn}</b>. De noemer blijft <b>${rd}</b>.`});
+  } else {
+    if(op === ':'){
+      const at = steps.length, bi = {n:b.d, d:b.n};
+      cur = {toks:[Fr(a), S('×', {cls:'nw'}), Fr(bi, {cls:'nw'}), S('=')], at}; lines.push(cur);
+      steps.push({say:`Delen door een breuk is hetzelfde als <b>keer het omgekeerde</b>. Draai ${show(b.n, b.d)} om: ${show(b.n, b.d) === fr(b.n, b.d) ? '' : `(${b.n} = ${fr(b.n, b.d)}) `}teller en noemer wisselen, dus <b>${fr(bi.n, bi.d)}</b>. Van : maak je ×.`});
+      b = bi;
+    }
+    rn = a.n * b.n; rd = a.d * b.d;
+    const at = steps.length; cur.toks.push({t:'frac', n:rn, dn:rd, at, d:.3, dd:1.6});
+    steps.push({hlT:[[cur.toks[0], 'all'], [cur.toks[2], 'all']], say:`<b>Teller keer teller</b>: ${a.n} × ${b.n} = <b>${rn}</b>. <b>Noemer keer noemer</b>: ${a.d} × ${b.d} = <b>${rd}</b>.`});
+  }
+  const g = gcd(rn, rd);
+  let fin = show(rn, rd), check = [rn, rd];
+  if(rn === 0){fin = '0'; check = [0, 1];}
+  else {
+    let nl2 = null;
+    if(g > 1){
+      const at = steps.length; nl2 = {toks:[S('='), rd / g === 1 ? {t:'num', s:rn / g, d:.3} : {t:'frac', n:rn / g, dn:rd / g}], at}; lines.push(nl2);
+      steps.push({say:`Maak de breuk eenvoudiger: ${rn} en ${rd} kun je allebei delen door <b>${g}</b>. ${rn} : ${g} = ${rn / g} en ${rd} : ${g} = ${rd / g}.`});
+      rn /= g; rd /= g; fin = show(rn, rd); check = [rn, rd];
+    }
+    if(rd !== 1 && rn > rd || rd === 1 && g === 1){
+      const at = steps.length, whole = Math.floor(rn / rd), rest = rn % rd;
+      if(!nl2){nl2 = {toks:[], at}; lines.push(nl2);}
+      nl2.toks.push(S('=', {at}), {t:'num', s:whole, at, d:.4});
+      if(rest) nl2.toks.push({t:'gap', w:.15}, {t:'frac', n:rest, dn:rd, at, d:.8});
+      steps.push({say: rd === 1 ? `${fr(rn, 1)} is gewoon <b>${rn}</b>.` : `${fr(rn, rd)} is meer dan 1 geheel. In ${rn} past ${rd} <b>${whole} keer</b> (${whole} × ${rd} = ${whole * rd}); dan blijft er ${rest} over. Dus <b>${whole} ${rest ? fr(rest, rd) : ''}</b>.`});
+      fin = rest ? `${whole} ${fr(rest, rd)}` : String(whole);
+    }
+  }
+  steps.push({say:`Klaar! ${txt(X)} ${opS} ${txt(Y)} = <b>${fin}</b>.`});
+  flowLayout(lines, items); resolveHl(steps);
+  return autoSize({items, steps, check});
+}
+
+/* ---------- 6. Vereenvoudigen ---------- */
+function mVereenv(n0, d0){
+  const ch = chain(), arcs = [], steps = [];
+  let cn = n0, cd = d0, ti = 0;
+  ch.frac(n0, d0, 0);
+  steps.push({say:`Je maakt ${fr(n0, d0)} zo eenvoudig mogelijk. Deel teller én noemer door <b>hetzelfde getal</b>.`});
+  const go = (f, say) => {const at = steps.length; ch.sym('=', at); ch.frac(cn / f, cd / f, at); arcs.push({from:ti, to:ti + 2, s:':' + f, at}); ti += 2; steps.push({say}); cn /= f; cd /= f;};
+  let k = 0; while(cn % 10 ** (k + 1) === 0 && cd % 10 ** (k + 1) === 0) k++;
+  if(k) go(10 ** k, `Teller en noemer eindigen allebei op ${k === 1 ? 'een 0' : `${k} nullen`}. Deel allebei door <b>${10 ** k}</b>: streep ${k === 1 ? 'aan allebei een 0' : `aan allebei ${k} nullen`} weg.`);
+  let g;
+  while((g = gcd(cn, cd)) > 1){
+    let f = g;
+    if(g > 12){for(let x = 10; x > 1; x--) if(g % x === 0){f = x; break;}} // anders blijft f = g (bijv. 13)
+    go(f, `${cn} en ${cd} zitten allebei in de tafel van <b>${f}</b>. Deel allebei door ${f}: ${cn} : ${f} = ${cn / f} en ${cd} : ${f} = ${cd / f}.`);
+  }
+  steps.push({say: ti ? `Klaar! Er is geen getal meer waardoor allebei te delen zijn. ${fr(n0, d0)} = <b>${fr(cn, cd)}</b>.` : `${fr(n0, d0)} kun je niet eenvoudiger maken: er is geen getal waardoor teller en noemer allebei te delen zijn.`});
+  const m = layoutChain(ch, arcs, steps); m.check = [cn, cd];
+  return m;
+}
+
+/* ---------- 7. Verhoudingstabel en procenten ---------- */
+const nl = x => fmtN(Math.round(x * 1000) / 1000);
+const uv = (v, u) => u === '€' ? `€ ${nl(v)}` : u === '%' ? `${nl(v)}%` : u ? `${nl(v)} ${u}` : nl(v);
+function tablePath(a, c){
+  if(isInt(c / a) || isInt(a / c)) return [a, c];
+  let s = 1; while(!(isInt(a * s) && isInt(c * s)) && s < 1e4) s *= 10;
+  const g = gcd(Math.round(a * s), Math.round(c * s)) / s;
+  return [a, g, c];
+}
+function mTabel(top, bot, path, b, intro, why){
+  const items = [], steps = [], bots = [b], fs = [null];
+  for(let i = 1; i < path.length; i++){
+    const up = path[i] > path[i - 1], f = Math.round(up ? path[i] / path[i - 1] : path[i - 1] / path[i]);
+    fs.push({up, f}); bots.push(up ? bots[i - 1] * f : bots[i - 1] / f);
+  }
+  const last = path.length - 1;
+  const cols = path.map((v, i) => Math.max(nl(v).replace(',', '').length, nl(bots[i]).replace(',', '').length, 2));
+  let x = 1; const L = top.length > 3 || bot.length > 3 ? 2.6 : 1.6, X = [];
+  items.push({k:'txt', s:top, c:x, w:L, r:1, at:0, cls:'wd'}, {k:'txt', s:bot, c:x, w:L, r:2, at:0, cls:'wd'});
+  x += L; cols.forEach(w => {X.push(x); x += w;});
+  const vline = (xx, at) => items.push({k:'line', x1:xx, y1:1.1, x2:xx, y2:2.9, at});
+  const cell = (s, i, r, at, o = {}) => {s = nl(s); const n = s.replace(',', '').length; putNum(items, s, X[i] + (cols[i] - n) / 2, r, at, o);};
+  items.push({k:'line', x1:1, y1:2, x2:x, y2:2, at:0});
+  vline(X[0], 0);
+  cell(path[0], 0, 1, 0); cell(b, 0, 2, 0);
+  vline(X[last], 0); cell(path[last], last, 1, 0);
+  items.push({k:'txt', s:'?', c:X[last], w:cols[last], r:2, at:0, until:steps.length + 2 * last - 1});
+  steps.push({say:intro});
+  for(let i = 1; i < path.length; i++){
+    const {up, f} = fs[i], op = (up ? '×' : ':') + f;
+    const x1 = X[i - 1] + cols[i - 1] / 2 + .1, x2 = X[i] + cols[i] / 2 - .1, at = steps.length;
+    if(i < last){vline(X[i], at); vline(X[i] + cols[i], at); cell(path[i], i, 1, at, {d:.6});}
+    items.push({k:'arc', x1, x2, y:1, up:true, s:op, at});
+    steps.push({say:`${i < last ? why(i) : ''}Bovenin: ${nl(path[i - 1])} ${up ? '×' : ':'} ${f} = ${nl(path[i])}. Dat is <b>${op}</b>.`, hl:[{c:X[i - 1], r:1, w:X[i] + cols[i] - X[i - 1], h:1}]});
+    const at2 = steps.length;
+    items.push({k:'arc', x1, x2, y:3, up:false, s:op, at:at2}); cell(bots[i], i, 2, at2, {d:.7});
+    steps.push({say:`Onderin doe je <b>hetzelfde</b>: ${nl(bots[i - 1])} ${up ? '×' : ':'} ${f} = <b>${nl(bots[i])}</b>.`, hl:[{c:X[i - 1], r:2, w:X[i] + cols[i] - X[i - 1], h:1}]});
+  }
+  return {cols:x + 1, rows:4.5, items, steps, check:bots[last], hlAns:[{c:X[last], r:2, w:cols[last], h:1}]};
+}
+function mVerhouding(top, bot, a, b, c){
+  const path = tablePath(a, c);
+  const m = mTabel(top, bot, path, b, `${uv(a, top)} hoort bij ${uv(b, bot)}. Wat hoort er bij ${uv(c, top)}? Zet het in een <b>verhoudingstabel</b>.`,
+    i => `${nl(a)} en ${nl(c)} passen niet makkelijk in elkaar. Ga eerst naar <b>${nl(path[i])}</b>. `);
+  m.steps.push({say:`Klaar! ${uv(c, top)} hoort bij <b>${uv(m.check, bot)}</b>.`, hl:m.hlAns});
+  return m;
+}
+function mProcent(p, tot, mode = 'van'){
+  const path = 100 % p === 0 ? [100, p] : [100, 1, p];
+  const intro = mode === 'van'
+    ? `Je rekent <b>${p}% van ${nl(tot)}</b> uit. Maak een tabel. Het hele getal is altijd <b>100%</b>: 100% hoort bij ${nl(tot)}.`
+    : `${nl(tot)} neemt ${mode} met ${p}%. Reken eerst uit hoeveel <b>${p}% van ${nl(tot)}</b> is. Maak een tabel: 100% hoort bij ${nl(tot)}.`;
+  const m = mTabel('%', '', path, tot, intro, () => `Reken eerst <b>1%</b> uit. `);
+  const ans = m.check;
+  if(mode === 'van'){m.steps.push({say:`Klaar! ${p}% van ${nl(tot)} = <b>${nl(ans)}</b>.`, hl:m.hlAns}); return m;}
+  const res = mode === 'af' ? tot - ans : tot + ans, at = m.steps.length, sg = mode === 'af' ? '−' : '+';
+  const end = putExpr(m.items, [nl(tot), sg, nl(ans), '=', nl(res)], 1, 5, at);
+  m.cols = Math.max(m.cols, end + 1); m.rows = 6.4;
+  m.steps.push({say:`${p}% van ${nl(tot)} is ${nl(ans)}. Het neemt <b>${mode}</b>, dus dat moet er ${mode === 'af' ? '<b>af</b>' : '<b>bij</b>'}: ${nl(tot)} ${sg} ${nl(ans)} = <b>${nl(res)}</b>.`, hl:[{c:1, r:5, w:end - 1, h:1}]});
+  m.steps.push({say:`Klaar! ${nl(tot)} neemt ${mode} met ${p}%: dat wordt <b>${nl(res)}</b>.`});
+  m.check = res;
+  return m;
+}
+
+/* ---------- 8. Voorrangsregels ---------- */
+function tokExpr(s){
+  s = s.replace(/\s+/g, '').replace(/[x*]/gi, '×').replace(/\//g, ':').replace(/-/g, '−');
+  const toks = [], re = /(\d+)|([+−×:()])/g; let m, pos = 0;
+  while((m = re.exec(s))){if(m.index !== pos) return null; pos = re.lastIndex; toks.push(m[1] !== undefined ? {t:'n', v:Number(m[1])} : {t:m[2]});}
+  return pos === s.length && toks.length ? toks : null;
+}
+const exprStr = T => T.map(t => t.t === 'n' ? t.v : t.t).join(' ').replace(/\( /g, '(').replace(/ \)/g, ')');
+function mVoorrang(str){
+  let T = tokExpr(str); if(!T) throw 'Dat snap ik niet.';
+  const orig = exprStr(T);
+  let c = 1; T.forEach(t => {const w = t.t === 'n' ? String(t.v).length : 1; t.c0 = c; t.c1 = c + w; c += w;});
+  const eqC = c, items = [], steps = [];
+  const draw = (toks, r, at, base = 0) => {
+    toks.forEach(t => {
+      if(t.t === 'n'){const s = String(t.v), st = t.c0 + (t.c1 - t.c0 - s.length) / 2; [...s].forEach((ch, i) => items.push({k:'txt', s:ch, c:st + i, r, at, d:base + (t.isNew ? .6 : 0), cls:t.isNew ? 'nw' : ''}));}
+      else items.push({k:'txt', s:t.t, c:t.c0, r, at, d:base});
+    });
+    items.push({k:'txt', s:'=', c:eqC, r, at, d:base});
+  };
+  draw(T, 1, 0);
+  steps.push({say:`Je rekent <b>${orig}</b> uit. De volgorde: 1. <b>haakjes</b>, 2. <b>keer en delen</b>, 3. <b>plus en min</b>. Gelijke rang? Dan van links naar rechts.`});
+  let line = 1, v = null;
+  for(let guard = 0; T.length > 1 && guard < 20; guard++){
+    let lo = 0, hi = T.length, inP = false;
+    const close = T.findIndex(t => t.t === ')');
+    if(close >= 0){let open = close; while(open >= 0 && T[open].t !== '(') open--; if(open < 0) throw 'De haakjes kloppen niet.'; lo = open + 1; hi = close; inP = true;}
+    else if(T.some(t => t.t === '(')) throw 'De haakjes kloppen niet.';
+    if(inP && hi - lo === 1){T[lo].c0 = T[lo - 1].c0; T[lo].c1 = T[hi].c1; T.splice(hi, 1); T.splice(lo - 1, 1); continue;}
+    const isR1 = t => t.t === '×' || t.t === ':', isR2 = t => t.t === '+' || t.t === '−';
+    let j = -1; for(let x = lo; x < hi; x++) if(isR1(T[x])){j = x; break;}
+    const r1 = j >= 0;
+    if(j < 0) for(let x = lo; x < hi; x++) if(isR2(T[x])){j = x; break;}
+    const A = T[j - 1], B = T[j + 1], op = T[j] && T[j].t;
+    if(j < 1 || !A || !B || A.t !== 'n' || B.t !== 'n') throw 'Dat snap ik niet.';
+    v = op === '+' ? A.v + B.v : op === '−' ? A.v - B.v : op === '×' ? A.v * B.v : A.v / B.v;
+    if(v < 0) throw 'Er komt een getal onder 0 uit. Kies een andere som.';
+    if(!Number.isInteger(v)) throw `${A.v} : ${B.v} komt niet mooi uit. Kies een andere som.`;
+    const same = T.slice(lo, hi).filter(r1 ? isR1 : isR2).length > 1;
+    const why = inP ? `Eerst wat tussen de <b>haakjes</b> staat` : r1 ? `<b>Keer en delen</b> gaan voor plus en min` : `Nu nog <b>plus en min</b>`;
+    const say = `${why}${same ? ', van links naar rechts' : ''}: <b>${A.v} ${op} ${B.v} = ${v}</b>.`;
+    const hl = [{c:A.c0, r:line, w:B.c1 - A.c0, h:1}];
+    items.push({k:'line', x1:A.c0 + .08, y1:line + .9, x2:B.c1 - .08, y2:line + .9, at:steps.length, cls:'und'});
+    const nt = {t:'n', v, c0:A.c0, c1:B.c1, isNew:true}; let s0 = j - 1, s1 = j + 1;
+    if(inP && hi - lo === 3){s0 = lo - 1; s1 = hi; nt.c0 = T[lo - 1].c0; nt.c1 = T[hi].c1;}
+    T.forEach(t => {t.isNew = false;});
+    T = [...T.slice(0, s0), nt, ...T.slice(s1 + 1)];
+    const at = steps.length;
+    if(T.length > 1){line++; draw(T, line, at, 1); steps.push({hl, say:say + (inP && hi - lo === 3 ? ' De haakjes zijn nu weg.' : '') + ' De rest schrijf je over.'});}
+    else {putNum(items, String(v), eqC + 1, line, at, {d:1.2, stag:.12}); steps.push({hl, say:say + ' Dat is het antwoord.'});}
+  }
+  if(T.length !== 1 || T[0].t !== 'n') throw 'Dat snap ik niet.';
+  v = T[0].v;
+  steps.push({say:`Klaar! ${orig} = <b>${v}</b>.`, hl:[{c:eqC + 1, r:line, w:String(v).length, h:1}]});
+  return autoSize({items, steps, check:v});
+}
+
+/* ---------- 9. Handig rekenen: nullen en komma's ---------- */
+const UNIT = e => ({4:'tienduizendtallen', 3:'duizendtallen', 2:'honderdtallen', 1:'tientallen', 0:'', '-1':'tienden', '-2':'honderdsten', '-3':'duizendsten', '-4':'tienduizendsten', '-5':'honderdduizendsten'})[e];
+const tzOf = s => {if(s.includes(',')) return 0; let n = 0; for(let i = s.length - 1; i > 0 && s[i] === '0'; i--) n++; return n;};
+const unitOf = s => s.includes(',') ? {core:Number(s.replace(',', '')), e:-decOf(s)} : {core:Number(s.slice(0, s.length - tzOf(s))), e:tzOf(s)};
+function mHandig(as, op, bs){
+  as = normNum(as); bs = normNum(bs);
+  const items = [], steps = [], C0 = 3, opS = {'+':'+', '-':'−', '*':'×', ':':':'}[op];
+  const write = (a, b, r, at, d = 0) => {let c = C0; c += putNum(items, a, c, r, at, {stag:.06, d}); items.push({k:'txt', s:opS, c, r, at, d:d + .2}); c += 1; c += putNum(items, b, c, r, at, {stag:.06, d:d + .3}); return c;};
+  const end1 = write(as, bs, 1, 0); items.push({k:'txt', s:'=', c:end1, r:1, at:0});
+  const ansC = end1 + 1;
+  steps.push({say:`Je rekent <b>${fmtD(as)} ${opS} ${fmtD(bs)}</b> uit. Dat kan handig, uit je hoofd.`});
+  let row = 1, res;
+  const coreLine = (parts, word, at) => {row += 2; let c = putExpr(items, parts, C0, row, at, .2); if(word) items.push({k:'txt', s:word, c:c + .2, w:word.length * .25 + .3, r:row, at, d:1, cls:'wd'});};
+  if(op === '+' || op === '-'){
+    const ua = unitOf(as), ub = unitOf(bs), e = Math.min(ua.e, ub.e);
+    const A = Math.round(toNum(as) / pow10(e)), B = Math.round(toNum(bs) / pow10(e)), R = op === '+' ? A + B : A - B;
+    if(R < 0) throw 'Er komt een getal onder 0 uit.';
+    res = fmtN(R * pow10(e));
+    if(e !== 0){
+      const at = steps.length; coreLine([A, opS, B, '=', R], UNIT(e), at);
+      steps.push({say:`Reken in <b>${UNIT(e)}</b>. ${fmtD(as)} = ${A} ${UNIT(e)} en ${fmtD(bs)} = ${B} ${UNIT(e)}. ${A} ${opS} ${B} = <b>${R}</b>, dus ${R} ${UNIT(e)}.`});
+    }
+    const at = steps.length; putNum(items, res, ansC, 1, at, {d:.4, stag:.1});
+    steps.push({say:`${e !== 0 ? `${R} ${UNIT(e)} = ` : `${fmtD(as)} ${opS} ${fmtD(bs)} = `}<b>${fmtD(res)}</b>.`, hl:[{c:ansC, r:1, w:res.replace(',', '').length, h:1}]});
+  } else if(op === '*'){
+    if(!as.includes(',') && !bs.includes(',')){
+      const ua = unitOf(as), ub = unitOf(bs), z = ua.e + ub.e, Pc = ua.core * ub.core;
+      res = String(Pc) + '0'.repeat(z);
+      if(z){
+        const at = steps.length; coreLine([ua.core, '×', ub.core, '=', Pc], '', at);
+        const hl = []; if(ua.e) hl.push({c:C0 + as.length - ua.e, r:1, w:ua.e, h:1}); if(ub.e) hl.push({c:end1 - ub.e, r:1, w:ub.e, h:1});
+        steps.push({hl, say:`Haal de <b>nullen</b> even weg en reken: ${ua.core} × ${ub.core} = <b>${Pc}</b>.`});
+      }
+      const at = steps.length; putNum(items, String(Pc), ansC, 1, at, {d:.3, stag:.1});
+      for(let k = 0; k < z; k++) items.push({k:'txt', s:'0', c:ansC + String(Pc).length + k, r:1, at, cls:'pad', d:1 + k * .2});
+      steps.push({say: z ? `Je haalde ${ua.e && ub.e ? `${ua.e} + ${ub.e} = ` : ''}${z} ${z === 1 ? 'nul' : 'nullen'} weg. Zet ze er weer achter: <b>${fmt(res)}</b>.` : `${as} × ${bs} = <b>${res}</b>.`});
+    } else {
+      const da = decOf(as), db = decOf(bs), nd = da + db, A = Number(as.replace(',', '')), B = Number(bs.replace(',', '')), P = A * B, full = decStr(P, nd);
+      let at = steps.length; coreLine([A, '×', B, '=', P], '', at);
+      steps.push({say:`Reken eerst <b>zonder komma</b>: ${A} × ${B} = <b>${P}</b>.`});
+      at = steps.length; putNum(items, full, ansC, 1, at, {d:.3, stag:.1});
+      steps.push({say:`Tel de cijfers achter de komma: ${fmtD(as)} heeft er ${da}${db ? `, ${fmtD(bs)} heeft er ${db}` : ''}. ${da && db ? `Samen ${nd}. ` : ''}De uitkomst krijgt ook <b>${cijfers(nd)} achter de komma</b>: ${fmtD(full)}.${full.replace(',', '').length > String(P).length ? ' Vooraan vul je aan met nullen.' : ''}`});
+      res = trimDec(full);
+      if(res !== full){
+        at = steps.length; const n = full.replace(',', '').length, z = full.length - res.length - (res.includes(',') ? 0 : 1);
+        for(let k = 0; k < z; k++){const cc = ansC + n - 1 - k; items.push({k:'line', x1:cc + .2, y1:1.8, x2:cc + .8, y2:1.2, at, cls:'strike', d:k * .3});}
+        steps.push({say:`Nullen <b>achteraan, achter de komma</b>, mogen weg: <b>${fmtD(res)}</b>.`});
+      }
+    }
+  } else {
+    let a = as, b = bs, endPrev = end1;
+    const scaled = (na, nb, lab, say) => {
+      const nr = row + 2, at = steps.length, end = write(na, nb, nr, at, .5), mid = (row + nr) / 2 + .5, mx = Math.max(endPrev, end);
+      items.push({k:'qarc', x1:C0 - .15, y1:row + .5, x2:C0 - .15, y2:nr + .5, cx:C0 - 1.5, cy:mid, s:lab, lx:C0 - 1.85, ly:mid, at});
+      items.push({k:'qarc', x1:endPrev + .55, y1:row + .95, x2:end + .2, y2:nr + .5, cx:mx + 1.4, cy:mid, s:lab, lx:mx + 1.6, ly:mid, at, d:.2});
+      steps.push({say}); row = nr; endPrev = end; a = na; b = nb;
+    };
+    if(decOf(b)){
+      const f = 10 ** decOf(b), na = fmtN(toNum(a) * f), nb = fmtN(toNum(b) * f);
+      scaled(na, nb, '×' + f, `Delen door een kommagetal is lastig. Doe <b>allebei × ${f}</b>; de uitkomst blijft hetzelfde. ${fmtD(a)} × ${f} = ${fmtD(na)} en ${fmtD(b)} × ${f} = ${nb}.`);
+    }
+    const k = Math.min(tzOf(a), tzOf(b));
+    if(k > 0){const f = 10 ** k; scaled(String(Number(a) / f), String(Number(b) / f), ':' + f, `${b} eindigt op ${k === 1 ? 'een 0' : `${k} nullen`}. Haal bij <b>allebei</b> ${k === 1 ? 'een 0' : `${k} nullen`} weg (allebei : ${f}); de uitkomst blijft hetzelfde.`);}
+    const B = Number(b); if(!Number.isInteger(B) || B === 0) throw 'Deze deling kan ik niet handig maken.';
+    let {core, e} = unitOf(a), t = 0;
+    while(core % B !== 0 && t < 5){core *= 10; e--; t++;}
+    if(core % B !== 0) throw 'Deze deling komt niet mooi uit.';
+    const Q = core / B; res = fmtN(Q * pow10(e));
+    let at = steps.length; coreLine([core, ':', B, '=', Q], UNIT(e), at);
+    steps.push({say: e ? `${fmtD(a)} = <b>${core} ${UNIT(e)}</b>. ${core} : ${B} = ${Q}. Dus ${Q} ${UNIT(e)}.` : `${core} : ${B} = <b>${Q}</b>.`});
+    at = steps.length; putNum(items, res, ansC, 1, at, {d:.3, stag:.1});
+    steps.push({say:`${e ? `${Q} ${UNIT(e)} = ` : ''}<b>${fmtD(res)}</b>.`, hl:[{c:ansC, r:1, w:res.replace(',', '').length, h:1}]});
+  }
+  steps.push({say:`Klaar! ${fmtD(as)} ${opS} ${fmtD(bs)} = <b>${fmtD(res)}</b>.`});
+  return autoSize({items, steps, check:toNum(res)});
+}
+
+/* ---------- bouw een model uit een spec ---------- */
+const BUILD = {
+  opt:a => mOptellen(a[0]), af:a => mAftrekken(a[0], a[1]), keer:a => mKeer(a[0], a[1]), del:a => mDelen(a[0], a[1], a[2] || 'rest'),
+  br:a => mBreuk(a[0], a[1], a[2]), ver:a => mVereenv(a[0], a[1]), deel:a => mDeelVan(a[0], a[1], a[2]), vh:a => mVerhouding(a[0], a[1], a[2], a[3], a[4]),
+  pr:a => mProcent(a[0], a[1], a[2] || 'van'), om:a => mOmrekenen(a[0], a[1]), vr:a => mVoorrang(a[0]), ha:a => mHandig(a[0], a[1], a[2])
+};
+function buildList(an){
+  const list = Array.isArray(an[0]) ? an : [an];
+  return list.map(s => BUILD[s[0]](s.slice(1)));
+}
+
+/* ---------- spec herkennen uit de tekst van een kale som (eigen generators) ---------- */
+const NUMRE = '(\\d[\\d ]*(?:,\\d+)?)';
+const nn = s => s.replace(/ /g, '');
+const toN = s => Number(nn(s).replace(',', '.'));
+const isIntS = s => !nn(s).includes(',');
+function fracTok(s){
+  s = s.trim(); let m;
+  if((m = s.match(/^(\d+) (\d+)\/(\d+)$/))) return {n:+m[1] * +m[3] + +m[2], d:+m[3]};
+  if((m = s.match(/^(\d+)\/(\d+)$/))) return {n:+m[1], d:+m[2]};
+  if((m = s.match(/^(\d+)$/))) return {w:+m[1]};
+  return null;
+}
+function parseSpec(q){
+  const raw = String(q.q || '');
+  const t = raw.replace(/<sup>(\d+)<\/sup>\/<sub>(\d+)<\/sub>/g, '$1/$2').replace(/<span class="note">[^<]*<\/span>/g, '').replace(/<br>/g, ' ').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  let m;
+  const ans = String((q.a || [])[0] || '');
+  if((m = t.match(new RegExp('^' + NUMRE + ' : ' + NUMRE + ' =$')))){
+    if(isIntS(m[2]) && toN(m[2]) <= 999 && toN(m[2]) >= 2) return {an:['del', nn(m[1]), toN(m[2]), /,/.test(ans) ? 'komma' : 'rest']};
+    return {an:['ha', nn(m[1]), ':', nn(m[2])]};
+  }
+  if((m = t.match(new RegExp('^' + NUMRE + ' × ' + NUMRE + ' =$')))){
+    const a = nn(m[1]), b = nn(m[2]);
+    if(/^0,/.test(a) || /^0,/.test(b)) return {an:['ha', a, '*', b]};
+    return {an:['keer', a.length >= b.length ? a : b, a.length >= b.length ? b : a]};
+  }
+  if((m = t.match(new RegExp('^' + NUMRE + ' \\+ ' + NUMRE + ' =$')))) return {an:['opt', [nn(m[1]), nn(m[2])]]};
+  if((m = t.match(new RegExp('^' + NUMRE + ' − ' + NUMRE + ' =$'))) && toN(m[1]) >= toN(m[2])) return {an:['af', nn(m[1]), nn(m[2])]};
+  if((m = t.match(/^((?:\d+ )?\d+\/\d+|\d+) ([+−×:]) ((?:\d+ )?\d+\/\d+|\d+) =/))){
+    const X = fracTok(m[1]), Y = fracTok(m[3]);
+    if(X && Y && (m[1] + m[3]).includes('/')) return {an:['br', {'+':'+', '−':'-', '×':'*', ':':':'}[m[2]], X, Y]};
+  }
+  if((m = t.match(/^(\d+)\/(\d+) van (\d+) =$/))) return {an:['deel', +m[1], +m[2], +m[3]]};
+  if((m = t.match(new RegExp('^(\\d+)% van ' + NUMRE + ' =$')))) return {an:['pr', +m[1], toN(m[2])]};
+  if((m = t.match(/^(\d+) van de (\d+) = … %$/))) return {an:['vh', 'aantal', '%', +m[2], 100, +m[1]], w:'<b>Hoeveel procent</b>: het hele aantal is 100%. Maak een tabel.', s:`${m[2]} = 100%, ${m[1]} = … %`};
+  if((m = t.match(new RegExp('^' + NUMRE + ' : ' + NUMRE + ' = ' + NUMRE + ' : …$')))) return {an:['vh', '', '', toN(m[1]), toN(m[2]), toN(m[3])]};
+  if((m = t.match(/kost € (\d+)\. Je krijgt (\d+)% korting/))) return {an:['pr', +m[2], +m[1], 'af'], w:'<b>Korting</b> betekent: de prijs gaat omlaag. Reken uit hoeveel de korting is en haal dat eraf.', s:`${m[1]} neemt af met ${m[2]}%`};
+  if((m = t.match(/^(\d+) pakken kosten samen € ([\d,]+)\. Hoeveel kosten (\d+) pakken/))) return {an:['vh', 'pakken', '€', +m[1], toN(m[2]), +m[3]], w:'Meer pakken, meer geld, steeds op dezelfde manier: een <b>verhouding</b>. Maak een tabel.', s:`${m[1]} pakken = € ${m[2]}, ${m[3]} pakken = € …`};
+  if((m = t.match(/^(\d+) pakken sap kosten € ([\d,]+)\. Wat kost één pak/))) return {an:['del', m[2], +m[1], 'komma'], w:'De prijs van alle pakken samen <b>eerlijk verdelen</b> over de pakken: <b>delen</b>.', s:`${m[2]} : ${m[1]}`};
+  if((m = t.match(/^(\d+) ijsjes kosten € ([\d,]+) per stuk/))) return {an:['keer', m[2], m[1]], w:'Elk ijsje kost hetzelfde: <b>keer</b> het aantal ijsjes.', s:`${m[2]} × ${m[1]}`};
+  if((m = t.match(/iets van € ([\d,]+)\. Je betaalt met € (\d+)\./))) return {an:['af', m[2], m[1]], w:'<b>Wisselgeld</b> is wat er overblijft van wat je betaalt: <b>aftrekken</b>.', s:`${m[2]} − ${m[1]}`};
+  if((m = t.match(/^Hoeveel keer past ([\d,]+) in (\d+)\?$/))) return {an:['ha', m[2], ':', m[1]], w:'<b>Hoeveel keer past</b> het erin? Dat is <b>delen</b>.', s:`${m[2]} : ${m[1]}`};
+  if((m = t.match(/rechthoek is (\d+) cm lang en (\d+) cm breed\. Wat is de oppervlakte/))) return {an:['keer', m[1], m[2]], w:'Oppervlakte = <b>lengte × breedte</b>.', s:`${m[1]} × ${m[2]}`};
+  if((m = t.match(/tuin is (\d+) m lang en ([\d,]+) m breed/))) return {an:['keer', m[2], m[1]], w:'Oppervlakte = <b>lengte × breedte</b>.', s:`${m[2]} × ${m[1]}`};
+  if((m = t.match(/^Wat is het gemiddelde van deze getallen\? ([\d ]+)$/))){
+    const v = m[1].trim().split(/\s+/); if(v.length < 2 || v.length > 5) return null;
+    const sum = v.reduce((s, x) => s + +x, 0);
+    return {an:[['opt', v], ['del', String(sum), v.length, sum % v.length ? 'komma' : 'rest']], w:'<b>Gemiddelde</b>: tel alles op en <b>deel</b> door het aantal getallen.', s:`${v.join(' + ')} en daarna ${sum} : ${v.length}`};
+  }
+  if((m = t.match(/^\(?\d+ [+−×:] \(?\d+\)? [+−×:] \d+\)? =$/)) && /[×:]/.test(t)) return {an:['vr', t.replace(/ =$/, '')]};
+  const UN = {ml:1, cl:10, dl:100, liter:1000, mm:1, cm:10, dm:100, m:1000, km:1e6, g:1, kg:1000};
+  if((m = t.match(/^([\d ,]+) (ml|cl|dl|liter|mm|cm|dm|m|km|g|kg) = … (ml|cl|dl|liter|mm|cm|dm|m|km|g|kg)$/))){
+    const r = UN[m[2]] / UN[m[3]], v = nn(m[1]);
+    return r >= 1 ? {an:['ha', v, '*', String(r)], w:`1 ${m[2]} = ${fmt(r)} ${m[3]}: <b>keer ${fmt(r)}</b>.`, s:`${v} × ${fmt(r)}`}
+                  : {an:['ha', v, ':', String(1 / r)], w:`1 ${m[3]} = ${fmt(1 / r)} ${m[2]}: <b>gedeeld door ${fmt(1 / r)}</b>.`, s:`${v} : ${fmt(1 / r)}`};
+  }
+  return null;
+}
+
+/* ---------- welke animatie hoort bij een vraag? ---------- */
+const cache = {};
+function specFor(q){
+  if(!q || q.d !== 'rek') return null;
+  const key = q.id;
+  if(key in cache) return cache[key];
+  let spec = (typeof ANIM_MAP !== 'undefined' && ANIM_MAP[key]) || null;
+  if(!spec && (q.gen || q.f === 'kaal' || /^x-/.test(key))) spec = parseSpec(q);
+  let ok = null;
+  if(spec){
+    try{
+      const models = buildList(spec.an);
+      if(models.length && models.every(m => m && m.steps && m.steps.length)) ok = {spec, models};
+    }catch(e){ok = null;}
+  }
+  return (cache[key] = ok);
+}
+
+/* ---------- speler (eigen venster) ---------- */
+let P = null;
+const plain = html => html.replace(/<sup>(\d+)<\/sup>&frasl;<sub>(\d+)<\/sub>/g, '$1 op $2').replace(/<[^>]+>/g, '');
+function sayText(html){
+  return plain(html).replace(/×/g, ' keer ').replace(/−/g, ' min ').replace(/ : /g, ' gedeeld door ').replace(/\+/g, ' plus ').replace(/=/g, ' is ').replace(/%/g, ' procent').replace(/€/g, ' euro ');
+}
+function pSpeak(html, done){
+  const SYN = 'speechSynthesis' in window ? window.speechSynthesis : null;
+  if(!SYN){done(); return;}
+  try{
+    SYN.cancel();
+    const u = new SpeechSynthesisUtterance(sayText(html));
+    const v = typeof nlVoice !== 'undefined' ? nlVoice : null;
+    u.lang = v ? v.lang.replace('_', '-') : 'nl-NL'; if(v) u.voice = v; u.rate = .9;
+    let fired = false; const fin = () => {if(fired) return; fired = true; done();};
+    u.onend = fin; u.onerror = fin;
+    SYN.speak(u);
+  }catch(e){done();}
+}
+function stopSpeech(){try{if('speechSynthesis' in window) speechSynthesis.cancel();}catch(e){}}
+
+function open(q){
+  const f = specFor(q); if(!f) return;
+  close();
+  const ov = document.createElement('div');
+  ov.className = 'modal anmodal'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+  ov.innerHTML = `<div class="anbox"><div class="anhead"><b>Laat zien hoe</b><button class="anx" aria-label="Sluiten">✕</button></div><div class="anbody"></div></div>`;
+  document.body.appendChild(ov);
+  P = {ov, f, part:f.spec.w ? -1 : 0, idx:0, playing:false, timer:0, snd:!!window.__anSnd};
+  ov.addEventListener('click', e => {if(e.target === ov || e.target.closest('.anx')) close();});
+  document.addEventListener('keydown', onKey);
+  draw();
+}
+function onKey(e){if(e.key === 'Escape') close();}
+function close(){
+  if(!P) return;
+  clearTimeout(P.timer); stopSpeech();
+  P.ov.remove(); P = null;
+  document.removeEventListener('keydown', onKey);
+}
+function draw(){
+  const body = P.ov.querySelector('.anbody');
+  const sp = P.f.spec, n = P.f.models.length;
+  if(P.part === -1){
+    body.innerHTML = `<div class="anctx"><div class="anq">Welke som moet je maken?</div><p>${sp.w}</p>${sp.s ? `<div class="ansum">De som: <b>${esc(sp.s)}</b></div>` : ''}</div>
+    <div class="anctrl"><span></span><button class="pri" id="anGo">▶ Laat de som zien</button></div>`;
+    body.querySelector('#anGo').addEventListener('click', () => {P.part = 0; P.idx = 0; draw(); play();});
+    return;
+  }
+  body.innerHTML = `${n > 1 ? `<div class="anpart">Som ${P.part + 1} van ${n}</div>` : ''}
+    <div class="anstage"><svg class="anv" xmlns="http://www.w3.org/2000/svg"></svg></div>
+    <div class="ansay" aria-live="polite"></div>
+    <div class="anctrl">
+      <button id="anBack" aria-label="Stap terug">◀</button>
+      <button class="pri" id="anPlay">▶ Afspelen</button>
+      <button id="anFwd" aria-label="Volgende stap">▶▶</button>
+      <label class="ansnd"><input type="checkbox" id="anSnd" ${P.snd ? 'checked' : ''}> Voorlezen</label>
+      <div class="andots"></div>
+    </div>
+    <div class="annext"></div>`;
+  body.querySelector('#anPlay').addEventListener('click', play);
+  body.querySelector('#anFwd').addEventListener('click', () => {stop(); const m = cur(); if(P.idx < m.steps.length - 1){P.idx++; show(true);} else if(P.part < n - 1){P.part++; P.idx = 0; draw();}});
+  body.querySelector('#anBack').addEventListener('click', () => {stop(); if(P.idx > 0){P.idx--; show(false);}});
+  body.querySelector('#anSnd').addEventListener('change', e => {P.snd = window.__anSnd = e.target.checked; if(!P.snd) stopSpeech();});
+  show(true);
+}
+const cur = () => P.f.models[P.part];
+function show(animate){
+  const m = cur(), r = renderModel(m, P.idx, animate), svg = P.ov.querySelector('.anv');
+  svg.setAttribute('viewBox', r.vb); svg.setAttribute('width', r.w); svg.style.minWidth = Math.min(r.w, m.cols * 30) + 'px'; svg.innerHTML = r.svg;
+  const st = m.steps[P.idx];
+  P.ov.querySelector('.ansay').innerHTML = st.say;
+  P.ov.querySelector('.andots').innerHTML = m.steps.map((_, i) => `<i class="${i <= P.idx ? 'on' : ''}"></i>`).join('');
+  P.ov.querySelector('#anBack').disabled = P.idx === 0;
+  const last = P.idx === m.steps.length - 1, n = P.f.models.length;
+  P.ov.querySelector('#anFwd').disabled = last && P.part === n - 1;
+  P.ov.querySelector('.annext').innerHTML = last ? (P.part < n - 1 ? `<button class="pri" id="anNext">Volgende som →</button>` : `<button class="ghost" id="anDone">Sluiten</button>`) : '';
+  P.ov.querySelector('#anNext')?.addEventListener('click', () => {P.part++; P.idx = 0; draw(); play();});
+  P.ov.querySelector('#anDone')?.addEventListener('click', close);
+  if(P.playing){
+    if(P.snd){const me = P; pSpeak(st.say, () => {if(P === me && P.playing) schedule(Math.min(1600, 500 + 12 * plain(st.say).length));});}
+    else schedule(stepMs(st.say));
+  } else if(P.snd && animate) pSpeak(st.say, () => {});
+}
+function schedule(ms){
+  clearTimeout(P.timer);
+  P.timer = setTimeout(() => {
+    if(!P || !P.playing) return;
+    const m = cur();
+    if(P.idx >= m.steps.length - 1) return stop(false);
+    P.idx++; show(true);
+    if(P.idx >= m.steps.length - 1 && !P.snd) stop(false);
+  }, ms);
+}
+function stop(cancel = true){
+  if(!P) return;
+  P.playing = false; clearTimeout(P.timer); if(cancel) stopSpeech();
+  const b = P.ov.querySelector('#anPlay'); if(b) b.textContent = P.idx === cur().steps.length - 1 ? '⟲ Nog eens' : '▶ Afspelen';
+}
+function play(){
+  if(!P) return;
+  if(P.playing) return stop();
+  if(P.idx === cur().steps.length - 1) P.idx = 0;
+  P.playing = true; P.ov.querySelector('#anPlay').textContent = '⏸ Pauze'; show(true);
+}
+
+return {specFor, open, close, has:q => !!specFor(q), parseSpec, buildList};
+})();
+
+/* ---------- FOUTEN BIJHOUDEN ----------
+   S.err: elke fout (oefenen, instaptoets, metingen) met datum, vak, onderwerp, de vraag (id, of de tekst bij
+   een kale som die de app zelf maakte), Elifs antwoord en of ze hem later wel goed had (fix).
+   Bij de metingen bewaren we alleen het opgavenummer: de opgaven zelf staan niet in de app. */
+const ERRK = {
+  op:'verkeerde bewerking', f10:'komma of nullen verschoven (factor 10)', rest:'rest of afronden', eenh:'eenheden omrekenen',
+  tn:'tellers en noemers opgeteld', stap:'halverwege gestopt (tussenantwoord)', tijd:'met 100 gerekend in plaats van 60 minuten'
+};
+const ERRTIP = {
+  op:'Pip ziet dat je een andere som hebt gemaakt. Lees de vraag nog eens: welke som hoort erbij?',
+  f10:'Je cijfers kloppen, maar de komma of het aantal nullen niet. Schat eerst: hoe groot moet het antwoord ongeveer zijn?',
+  rest:'Let op de rest! Kijk wat de vraag wil: naar boven afronden, naar beneden, of met een komma verder rekenen?',
+  eenh:'Je cijfers kloppen, maar de maat niet. Van welke maat naar welke maat reken je om? Hoeveel keer zo groot is dat?',
+  tn:'Je hebt de tellers én de noemers opgeteld. Dat mag niet! Maak eerst de noemers gelijk en tel dan alleen de tellers op.',
+  stap:'Je bent halverwege gestopt: dit is een tussenantwoord. Lees nog eens wat de vraag precies wil weten.',
+  tijd:'Een uur heeft 60 minuten, niet 100!'
+};
+const valOf = s => {if(s == null) return null; const f = fracVal(String(s).replace(/[€\s]+/g, ' ').trim()); return f !== null ? f : numOf(s);};
+const near = (a, b) => a !== null && b !== null && isFinite(a) && isFinite(b) && Math.abs(a - b) < 1e-6 * Math.max(1, Math.abs(b));
+const chkVal = c => typeof c === 'number' ? c : Array.isArray(c) ? c[0] / c[1] : c && c.q !== undefined ? c.q : null;
+const specN = s => typeof s === 'number' ? s : numOf(s);
+function errKind(q, given){
+  if(q.d !== 'rek' || given == null || given === '') return null;
+  if(q.cito && q.k !== 'open') return null;
+  const ansS = q.cito ? q.o[0] : q.o ? q.o[q.a] : q.um ? null : (q.a || [])[0];
+  const gS = q.o && !q.cito ? q.o[Number(given)] : given;
+  const A = valOf(ansS), G = valOf(gS);
+  if(A === null || G === null || near(G, A)) return null;
+  const f = ANIM.specFor(q), specs = f ? (Array.isArray(f.spec.an[0]) ? f.spec.an : [f.spec.an]) : [];
+  for(const s of specs) if(s[0] === 'br' && (s[1] === '+' || s[1] === '-') && s[2].n !== undefined && s[3].n !== undefined){
+    const n = s[1] === '+' ? s[2].n + s[3].n : s[2].n - s[3].n, d = s[1] === '+' ? s[2].d + s[3].d : s[2].d - s[3].d;
+    if(d > 0 && near(G, n / d)) return 'tn';
+  }
+  if(f){
+    for(let i = 0; i < f.models.length - 1; i++) if(near(G, chkVal(f.models[i].check))) return 'stap';
+    for(const s of specs){
+      if(s[0] === 'pr' && s[3] && near(G, s[1] * s[2] / 100)) return 'stap';
+      if(s[0] === 'deel' && s[1] > 1 && near(G, s[3] / s[2])) return 'stap';
+    }
+  }
+  if(q.t === 'tijd' || q.u === 'minuten' || /uur|minuten/.test(String(q.q || ''))) if(near(G / A, 100 / 60) || near(A / G, 100 / 60) || near(G, Math.floor(A / 60) * 100 + A % 60)) return 'tijd';
+  for(const k of [1, 2, 3, 4, 5, 6]) if(near(G, A * 10 ** k) || near(G, A / 10 ** k)) return q.t === 'maat' || q.t === 'opp' ? 'eenh' : 'f10';
+  for(const s of specs) if(s[0] === 'del'){
+    const a = specN(s[1]), b = s[2], ex = a / b;
+    if(near(G, Math.floor(ex)) || near(G, Math.ceil(ex)) || near(G, Math.round(ex)) || near(G, a % b)) return 'rest';
+  }
+  for(const s of specs){
+    let a, b, op;
+    if(s[0] === 'del'){a = specN(s[1]); b = s[2]; op = ':';}
+    else if(s[0] === 'keer'){a = specN(s[1]); b = specN(s[2]); op = '*';}
+    else if(s[0] === 'af'){a = specN(s[1]); b = specN(s[2]); op = '-';}
+    else if(s[0] === 'opt' && s[1].length === 2){a = specN(s[1][0]); b = specN(s[1][1]); op = '+';}
+    else if(s[0] === 'ha'){a = specN(s[1]); b = specN(s[3]); op = s[2];}
+    else continue;
+    const C = {'+':a + b, '-':Math.abs(a - b), '*':a * b, ':':b ? a / b : NaN};
+    for(const [o, v] of Object.entries(C)) if(o !== op && near(G, v)) return 'op';
+    if(op === ':' && a && near(G, b / a)) return 'op';
+  }
+  return null;
+}
+const qPlain = q => String(q.q || (q.s ? 'Dictee: ' + q.s : '')).replace(/<table[\s\S]*?<\/table>/g, ' (tabel) ').replace(/<sup>(\d+)<\/sup>\/<sub>(\d+)<\/sub>/g, '$1/$2').replace(/<span class="note">[^<]*<\/span>/g, '').replace(/<br>/g, ' ').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+function givenText(q, g){
+  if(g == null) return '';
+  if(q.cito){if(q.k === 'uurmin' && Array.isArray(g)) return `${g[0]} uur en ${g[1]} minuten`; return String(g);}
+  if(q.um && Array.isArray(g)) return `${g[0]} uur en ${g[1]} minuten`;
+  if(q.o) return String(q.o[Number(g)] ?? g);
+  return String(g);
+}
+const citoRightText = c => c.k === 'mc' ? c.a : c.k === 'multi' ? c.o.filter((_, k) => c.a.includes('ABCDEF'[k])).join(' en ') : c.k === 'uurmin' ? `${c.o[0]} uur en ${c.o[1]} minuten` : c.o[0];
+function logErr(q, given, idk, src){
+  S.err = S.err || [];
+  const e = {t:Date.now(), d:q.d, tp:q.t, src};
+  if(q.gen){e.q = qPlain(q).slice(0, 160); e.r = plain(rightText(q));}
+  else e.id = q.id;
+  if(idk) e.idk = 1; else e.g = givenText(q, given).slice(0, 80);
+  const k = idk ? null : errKind(q, given); if(k) e.k = k;
+  S.err.push(e);
+  if(S.err.length > 800) S.err = S.err.slice(-800);
+  return e;
+}
+const dropErr = (id, src) => {S.err = (S.err || []).filter(e => !(e.id === id && e.src === src));};
+function markFixed(q){if(q.gen) return; for(const e of S.err || []) if(e.id === q.id && !e.fix && !/^cito/.test(e.src)) e.fix = Date.now();}
+const errQ = e => e.id ? (byId[e.id] || CQ.find(c => c.id === e.id)) : null;
+const errQText = e => {const q = errQ(e); if(!q) return e.q || ''; if(q.cito) return `${CITO_SETS[q.set].name}, opgave ${q.n}`; return qPlain(q);};
+const errRight = e => {const q = errQ(e); if(!q) return e.r || ''; return q.cito ? citoRightText(q) : plain(rightText(q));};
+const SRC = {oefen:'oefenen', dag:'oefenen', kaal:'kale sommen', dictee:'dictee', insta:'instaptoets', 'cito-vo':'meting 1', 'cito-vt':'eindmeting'};
+function errWeek(t = TODAY()){return (S.err || []).filter(e => dayNum(new Date(e.t)) > t - 7);}
+function errTopTopics(list, n = 3){
+  const m = {};
+  for(const e of list){const k = e.d + '.' + e.tp; m[k] = (m[k] || 0) + 1;}
+  return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, n).map(([k, c]) => {const [d, t] = k.split('.'); return {d, t, c, name:(TOPICS[d] || {})[t] || t};});
+}
+function errKinds(list){
+  const m = {};
+  for(const e of list) if(e.k) m[e.k] = (m[e.k] || 0) + 1;
+  return Object.entries(m).sort((a, b) => b[1] - a[1]).map(([k, c]) => ({k, c, name:ERRK[k]}));
+}
+
+/* ---------- METINGEN ANALYSEREN ----------
+   Na het nakijken van een meting tellen we per onderwerp de fouten. Twee of meer fouten in één onderwerp = zwak:
+   dat onderwerp krijgt extra gewicht in het oefenplan, tot de volgende meting is nagekeken. De meetscore per
+   onderwerp telt ook mee in de score (40%) naast de oefenresultaten (60%). Na de eindmeting gebeurt hetzelfde
+   met de eindmeting, voor de laatste dagen voor de toets. */
+const WEAK_MIN = 2;
+const lastSet = d => S.citoChecked['vt-' + d] ? 'vt' : S.citoChecked['vo-' + d] ? 'vo' : null;
+function citoTopic(d, t, set = lastSet(d)){
+  if(!set) return null;
+  const its = CQ.filter(c => c.set === set && c.d === d && c.t === t && S.ans[c.id]);
+  if(!its.length) return null;
+  const wrong = its.filter(c => !S.ans[c.id].ok).length;
+  return {set, n:its.length, wrong, pct:(its.length - wrong) / its.length, weak: wrong >= WEAK_MIN};
+}
+function citoWeak(set){
+  const out = [];
+  for(const d of Object.keys(DOMS)){
+    if(!S.citoChecked[set + '-' + d]) continue;
+    for(const t of Object.keys(TOPICS[d])){const c = citoTopic(d, t, set); if(c && c.wrong) out.push({d, t, name:TOPICS[d][t], ...c});}
+  }
+  return out.sort((a, b) => b.wrong - a.wrong || a.pct - b.pct);
+}
+const setDone = set => Object.keys(DOMS).every(d => S.citoChecked[set + '-' + d]);
+function citoErrs(set){return (S.err || []).filter(e => e.src === 'cito-' + set);}
+function citoScore(set, d){const it = CQ.filter(c => c.set === set && c.d === d); return {ok:it.filter(c => S.ans[c.id]?.ok).length, n:it.length};}
+
+/* Adviesscherm na een meting (voor Elif) */
+function citoadv(){
+  const set = view.set, C = CITO_SETS[set], weak = citoWeak(set), adv = advice(), extra = weak.filter(x => x.weak);
+  const pick3 = (extra.length ? extra : weak).slice(0, 4);
+  const kinds = errKinds(citoErrs(set));
+  const vo = set === 'vt' && setDone('vo');
+  S.citoAdvSeen = Object.assign(S.citoAdvSeen || {}, {[set]: Date.now()}); save();
+  app.innerHTML = hero() + `<div class="wrap"><section style="margin-top:6px"><h2>Pip heeft je ${set === 'vo' ? 'meting' : 'eindmeting'} bekeken</h2>
+  <div class="two"><div>${Object.entries(DOMS).map(([d, D]) => {const s = citoScore(set, d), p = set === 'vt' && vo ? citoScore('vo', d) : null;
+    return `<p style="font-size:19px"><b>${D.name}</b>: ${s.ok} van de ${s.n} goed${p ? ` <span class="note">(meting 1: ${p.ok} van de ${p.n})</span>` : ''}</p>`;}).join('')}</div>
+  <div class="focus"><h3>${set === 'vo' ? 'De komende twee weken extra oefenen met' : 'De laatste dagen extra oefenen met'}</h3>
+  ${pick3.length ? `<ol>${pick3.map(x => `<li><b>${x.name}</b> <span class="note">(${DOMS[x.d].name}, ${x.wrong} ${x.wrong === 1 ? 'fout' : 'fouten'})</span></li>`).join('')}</ol>` : '<p>Je had bijna alles goed. Knap! Je blijft gewoon oefenen zoals je deed.</p>'}
+  ${kinds.length ? `<p class="note">Pip zag bij rekenen vooral: <b>${kinds[0].name}</b>. ${ERRTIP[kinds[0].k] || ''}</p>` : ''}</div></div>
+  ${adv ? `<div class="adv big"><div class="advt">Je plan: <b>${adv.total} minuten per dag</b>, ${blocksText(adv.total)}. In je oefenrondes komen deze onderwerpen ${extra.length ? 'nu vaker' : 'af en toe'} terug.</div><div class="note">${adviceLine(adv)}</div></div>` : ''}
+  <p>${set === 'vo' ? `Over twee weken maak je de eindmeting. Dan zie je hoeveel beter het gaat!` : 'Nu nog even volhouden tot de toets. Je kunt het!'}</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">${nextBtn('pri')}<button class="ghost" data-go="home">Naar vandaag</button></div></section></div>`;
+}
+
+/* Ouderweergave: fouten per onderwerp en de analyse van de metingen */
+function errSection(){
+  const all = S.err || [], wk = errWeek();
+  if(!all.length) return `<h3 style="margin-top:24px">Fouten</h3><p class="note">Nog geen fouten bijgehouden.</p>`;
+  const m = {};
+  for(const e of all){const k = e.d + '.' + e.tp; const x = m[k] = m[k] || {d:e.d, t:e.tp, all:0, wk:0, fix:0}; x.all++; if(wk.includes(e)) x.wk++; if(e.fix) x.fix++;}
+  const rows = Object.values(m).sort((a, b) => b.wk - a.wk || b.all - a.all);
+  const kinds = errKinds(all), kw = errKinds(wk);
+  const recent = all.slice(-20).reverse();
+  return `<h3 style="margin-top:24px">Fouten</h3>
+  <p class="note">Elke fout wordt bewaard: bij het oefenen, de instaptoets en de metingen. ‘Later goed’ betekent dat Elif dezelfde vraag daarna wel goed had.</p>
+  <div class="scroll"><table class="ptable"><thead><tr><th>Vak</th><th>Onderwerp</th><th class="num">Deze week</th><th class="num">Totaal</th><th class="num">Later goed</th></tr></thead><tbody>
+  ${rows.map(x => `<tr><td>${DOMS[x.d].name}</td><td>${(TOPICS[x.d] || {})[x.t] || x.t}</td><td class="num">${x.wk}</td><td class="num">${x.all}</td><td class="num">${x.fix}</td></tr>`).join('')}</tbody></table></div>
+  ${kinds.length ? `<h3 style="margin-top:18px">Herkende denkfouten bij rekenen</h3><div class="scroll"><table class="ptable"><thead><tr><th>Soort fout</th><th class="num">Deze week</th><th class="num">Totaal</th></tr></thead><tbody>
+  ${kinds.map(x => `<tr><td>${x.name}</td><td class="num">${(kw.find(y => y.k === x.k) || {c:0}).c}</td><td class="num">${x.c}</td></tr>`).join('')}</tbody></table></div>
+  <p class="note">Pip herkent een denkfout als Elifs antwoord precies uitkomt op een veelgemaakte vergissing, zoals de verkeerde bewerking of een komma op de verkeerde plek. Niet elke fout is te herkennen.</p>` : ''}
+  <details style="margin-top:12px"><summary><b>Laatste ${recent.length} fouten bekijken</b></summary>
+  <div class="scroll"><table class="ptable errtab"><thead><tr><th>Datum</th><th>Waar</th><th>Vraag</th><th>Elif</th><th>Goed</th><th>Later goed?</th></tr></thead><tbody>
+  ${recent.map(e => `<tr><td>${shortDay(dayNum(new Date(e.t)))}</td><td>${SRC[e.src] || e.src}<span class="sub">${DOMS[e.d].name} · ${(TOPICS[e.d] || {})[e.tp] || e.tp}</span></td><td>${esc(errQText(e).slice(0, 140))}</td><td>${e.idk ? '<i>Weet ik niet</i>' : esc(e.g || '')}${e.k ? `<span class="sub">${ERRK[e.k]}</span>` : ''}</td><td>${esc(errRight(e))}</td><td>${e.fix ? '✓' : /^cito/.test(e.src) ? '' : '–'}</td></tr>`).join('')}</tbody></table></div></details>`;
+}
+function citoSection(){
+  const sets = Object.keys(CITO_SETS).filter(set => Object.keys(DOMS).some(d => S.citoChecked[set + '-' + d]));
+  if(!sets.length) return '';
+  return `<h3 style="margin-top:24px">Analyse van de metingen</h3>
+  ${sets.map(set => {
+    const C = CITO_SETS[set], weak = citoWeak(set), kinds = errKinds(citoErrs(set)), isLast = Object.keys(DOMS).some(d => lastSet(d) === set);
+    return `<h4>${C.name}</h4>${weak.length ? `<div class="scroll"><table class="ptable"><thead><tr><th>Vak</th><th>Onderwerp</th><th class="num">Fout</th><th class="num">Van</th><th>In het plan</th></tr></thead><tbody>
+    ${weak.map(x => `<tr><td>${DOMS[x.d].name}</td><td>${x.name}</td><td class="num">${x.wrong}</td><td class="num">${x.n}</td><td>${x.weak ? (isLast && lastSet(x.d) === set ? 'extra gewicht' : 'had extra gewicht') : '–'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="note">Geen fouten.</p>'}
+    ${kinds.length ? `<p class="note">Soort fout bij rekenen: ${kinds.map(k => `${k.name} (${k.c}×)`).join(', ')}.</p>` : ''}`;
+  }).join('')}
+  ${setDone('vo') && setDone('vt') ? `<h4>Vergelijking</h4><div class="scroll"><table class="ptable"><thead><tr><th>Vak</th><th class="num">Meting 1</th><th class="num">Eindmeting</th></tr></thead><tbody>${Object.entries(DOMS).map(([d, D]) => {const a = citoScore('vo', d), b = citoScore('vt', d); return `<tr><td>${D.name}</td><td class="num">${a.ok}/${a.n} (${pct(a.ok / a.n)})</td><td class="num">${b.ok}/${b.n} (${pct(b.ok / b.n)})</td></tr>`;}).join('')}</tbody></table></div>` : ''}
+  <p class="note">Twee of meer fouten in één onderwerp: dat onderwerp komt vaker terug in de oefenrondes, tot de volgende meting. De meetscore telt ook mee in de score per onderwerp (40%, naast 60% oefenresultaten).</p>`;
+}
+function errSummaryLines(){
+  const lines = [], wk = errWeek().filter(e => !/^cito/.test(e.src));
+  if(wk.length){
+    lines.push('', `Meeste fouten deze week bij het oefenen (${wk.length} fouten):`);
+    errTopTopics(wk).forEach(x => lines.push(`- ${x.name} (${DOMS[x.d].name}): ${x.c}×`));
+    const k = errKinds(wk);
+    if(k.length) lines.push(`- Meest herkende denkfout bij rekenen: ${k[0].name} (${k[0].c}×)`);
+    const fixed = wk.filter(e => e.fix).length;
+    if(fixed) lines.push(`- Daarvan later toch goed: ${fixed}`);
+  }
+  for(const set of Object.keys(CITO_SETS)){
+    if(!setDone(set)) continue;
+    const C = CITO_SETS[set], weak = citoWeak(set), kinds = errKinds(citoErrs(set));
+    lines.push('', `Analyse ${C.name}:`);
+    lines.push(`- Score: ${Object.entries(DOMS).map(([d, D]) => {const s = citoScore(set, d); return `${D.name} ${s.ok}/${s.n}`;}).join(', ')}`);
+    if(weak.length) lines.push(`- Meeste fouten: ${weak.slice(0, 3).map(x => `${x.name} (${DOMS[x.d].name}, ${x.wrong}×)`).join('; ')}`);
+    if(kinds.length) lines.push(`- Meest gemaakte soort fout bij rekenen: ${kinds[0].name} (${kinds[0].c}×)`);
+    const ex = weak.filter(x => x.weak && lastSet(x.d) === set);
+    lines.push(`- Wat er in het plan veranderd is: ${ex.length ? `extra oefenen met ${ex.map(x => x.name.toLowerCase()).join(', ')}${set === 'vo' ? ' tot de eindmeting' : ' tot de toets'}` : 'niets, geen onderwerp met 2 of meer fouten'}`);
+  }
+  if(setDone('vo') && setDone('vt')){
+    lines.push('', 'Meting 1 → eindmeting:');
+    for(const [d, D] of Object.entries(DOMS)){const a = citoScore('vo', d), b = citoScore('vt', d); lines.push(`- ${D.name}: ${pct(a.ok / a.n)} → ${pct(b.ok / b.n)}`);}
+  }
+  return lines;
+}
+
+
 /* ---------- DATUMS ---------- */
 const dayNum = d => Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5);
 const TODAY = () => dayNum(new Date());
 const TOETS = dayNum(new Date(2027, 0, 26));
 const INT = [0, 1, 2, 4, 8, 14];
 const dateNL = arr => new Date(arr[0], arr[1], arr[2]).toLocaleDateString('nl-NL', {day:'numeric', month:'long'});
+const dayDate = n => new Date(n * 864e5 + 12 * 3600e3).toLocaleDateString('nl-NL', {weekday:'long', day:'numeric', month:'long', timeZone:'UTC'});
 
 /* ---------- STATE ---------- */
 const KEY = 'doorstroomtrainer-v1';
 const fresh = () => ({v:3, seed:Math.floor(Math.random() * 1e9), name:'', route:'gt', kleur:'lavendel', ans:{}, pos:{rek:0,lez:0,taal:0}, done:{},
-  welcomed:false, pin:null, cito:{vo:{rek:{},lez:{},taal:{}}, vt:{rek:{},lez:{},taal:{}}}, citoChecked:{}, unlock:{}, box:{}, th:{}, top:{}, days:{}, sess:null, updated:0});
+  welcomed:false, pin:null, cito:{vo:{rek:{},lez:{},taal:{}}, vt:{rek:{},lez:{},taal:{}}}, citoChecked:{}, unlock:{}, box:{}, th:{}, top:{}, days:{}, sec:{}, tl:null, sess:null, updated:0});
 function fix(s){
   s = Object.assign(fresh(), s);
   if(!ROUTES[s.route]) s.route = 'gt';
@@ -1103,7 +2472,11 @@ function testScore(d, t, route){
 }
 function topicPct(d, t, route = S.route){
   const th = S.th[d + '.' + t] || [];
-  if(th.length >= 4){const last = th.slice(-10); return {pct: last.reduce((a, b) => a + b, 0) / last.length, made: th.length, src:'oefenen'};}
+  if(th.length >= 4){
+    const last = th.slice(-10), p = last.reduce((a, b) => a + b, 0) / last.length, c = citoTopic(d, t);
+    /* de laatste meting telt mee (40%) naast de laatste oefenvragen (60%) */
+    return c ? {pct: .6 * p + .4 * c.pct, made: th.length, src:'oefenen+meting'} : {pct: p, made: th.length, src:'oefenen'};
+  }
   const ts = testScore(d, t, route);
   return {pct: ts.pct, made: ts.made, src:'toets'};
 }
@@ -1139,6 +2512,103 @@ function focusList(rows){
   return out;
 }
 
+/* ---------- ADVIES: minuten per dag ----------
+   Per vak waarvan de instaptoets af is: hoe ver is Elif nog van haar doel (domMeter: 1 = doel gehaald)?
+   Afstand < 15%: 5 min onderhoud · 15–35%: 10 min · 35–60%: 15 min · meer: 20 min.
+   Samen minstens 30 en hoogstens 45 min per dag (keuze gebruiker, dec 2026: oefenapp-onderzoek laat winst zien
+   vanaf ~30–50 min per vak per week; Coopers 10-minutenregel geeft ~60 min huiswerk totaal als bovengrens).
+   Onder de 30 worden de minuten per vak naar verhouding opgehoogd, zodat de verdeling optelt tot het totaal.
+   domMeter gebruikt na het oefenen de laatste oefenresultaten, dus het advies loopt mee terug als ze beter wordt. */
+const ADV_STEPS = [[.15, 5], [.35, 10], [.6, 15], [Infinity, 20]];
+const ADV_MIN = 30, ADV_MAX = 45;
+function advice(){
+  const per = Object.keys(DOMS).filter(d => S.done[d]).map(d => {
+    const m = domMeter(d) ?? 0, gap = Math.max(0, 1 - m), base = ADV_STEPS.find(([g]) => gap < g)[1];
+    return {d, m, gap, base, min: base};
+  });
+  if(!per.length) return null;
+  const raw = per.reduce((a, x) => a + x.base, 0);
+  const total = Math.min(Math.max(raw, ADV_MIN), ADV_MAX);
+  if(raw < ADV_MIN){
+    per.forEach(x => {x.min = Math.max(5, Math.round(x.base * total / raw / 5) * 5);});
+    let diff = total - per.reduce((a, x) => a + x.min, 0);
+    const big = [...per].sort((a, b) => b.base - a.base);
+    for(let i = 0; diff !== 0 && i < 20; i++){
+      const x = big[i % big.length], step = diff > 0 ? 5 : -5;
+      if(x.min + step >= 5){x.min += step; diff -= step;}
+    }
+  }
+  return {per, raw, total, capped: raw > ADV_MAX, raised: raw < ADV_MIN, missing: Object.keys(DOMS).filter(d => !S.done[d])};
+}
+const blocksText = t => ({30:'2 rondes van 15 minuten', 35:'2 rondes van 15 minuten en 5 minuten extra', 40:'2 rondes van 15 minuten en 10 minuten extra', 45:'3 rondes van 15 minuten'})[t] || '2 of 3 rondes van 15 minuten';
+const minToday = () => Math.round((S.sec[TODAY()] || 0) / 60);
+/* Oefentijd: elke 15 seconden telt mee zolang Elif in een ronde, toets of uitleg zit, de app in beeld is
+   en ze in de laatste 5 minuten iets heeft gedaan (tikken, typen, scrollen). Pauzes tellen dus niet mee. */
+const TICK = 15, IDLE = 5 * 60e3, ACTIVE_VIEWS = ['practice', 'test', 'review', 'cito'];
+let lastAct = Date.now();
+['pointerdown', 'keydown', 'scroll', 'input', 'touchstart'].forEach(ev => window.addEventListener(ev, () => {lastAct = Date.now();}, {passive:true, capture:true}));
+setInterval(() => {
+  if(!ACTIVE_VIEWS.includes(view.v) || document.visibilityState !== 'visible' || Date.now() - lastAct > IDLE) return;
+  const t = TODAY(); S.sec[t] = (S.sec[t] || 0) + TICK;
+  if(Math.round(S.sec[t]) % 60 === 0) save();
+}, TICK * 1000);
+/* Daggeschiedenis: per dag het plan (onderdelen gepland/af) en het aantal opgaven. */
+const hday = (t = TODAY()) => {S.hist = S.hist || {}; return S.hist[t] = S.hist[t] || {pn:0, pd:0, q:0, insta:0};};
+const countQ = () => {hday().q++;};
+const adviceLine = a => a.per.map(x => `${DOMS[x.d].name} ${x.min} min`).join(' · ');
+
+/* ---------- DAGPLAN: het advies omgezet in een afvinklijstje voor vandaag ----------
+   Instaptoets: alle drie de delen op één dag (elk in één zitting, pauze ertussen), net als de echte toets
+   (26 en 27 januari, twee ochtenden van ~2 uur). Op een instaptoetsdag geen oefenrondes; oefenen begint de dag erna.
+   Daarna: zoveel rondes van ~15 min als in het advies passen; de rest (5 of 10 min) gaat naar
+   dictee en/of kale sommen. Wat Elif vandaag deed staat in S.tl (wordt elke dag opnieuw begonnen). */
+const RONDE_MIN = 15, EXTRA_MIN = 5;
+const tlog = () => {const t = TODAY(); if(!S.tl || S.tl.t !== t) S.tl = {t, dag:0, kaal:0, dictee:0, insta:[]}; return S.tl;};
+function kaalTopic(i = 0){
+  const ts = Object.keys(GEN).filter(t => TOPICS.rek[t]);
+  const kaal = ts.filter(t => stage(t).stage === 'kaal');
+  const pool = (kaal.length ? kaal : ts).map(t => ({t, p: topicPct('rek', t).pct ?? .5})).sort((a, b) => a.p - b.p || (a.t > b.t ? 1 : -1));
+  return pool[i % pool.length].t;
+}
+function dayPlan(){
+  return logPlan(dayPlan0());
+}
+function logPlan(items){
+  const h = hday(), pr = items.filter(x => x.k !== 'insta');
+  h.pn = pr.length; h.pd = pr.filter(x => x.done).length; h.insta = items.filter(x => x.k === 'insta' && x.done).length;
+  const L = tlog(); h.ex = {}; ['dag', 'dictee', 'kaal'].forEach(k => {const e = (L[k] || 0) - pr.filter(x => x.k === k).length; if(e > 0) h.ex[k] = e;});
+  return items;
+}
+function dayPlan0(){
+  const L = tlog(), adv = advice(), items = [];
+  const left = Object.keys(DOMS).filter(d => !S.done[d]);
+  if(L.insta.length || left.length){
+    L.insta.forEach(d => items.push({k:'insta', d, done:true, min:DOMS[d].min}));
+    left.forEach(d => items.push({k:'insta', d, done:false, min:DOMS[d].min, cont:byDom(d).some(q => S.ans[q.id])}));
+    return items;
+  }
+  if(adv){
+    const rounds = Math.max(1, Math.floor(adv.total / RONDE_MIN));
+    let extra = adv.total - rounds * RONDE_MIN;
+    for(let i = 0; i < rounds; i++) items.push({k:'dag', n:i + 1, done:L.dag > i, min:RONDE_MIN});
+    const ex = S.done.rek && S.done.taal ? (L.t % 2 ? ['dictee', 'kaal'] : ['kaal', 'dictee']) : S.done.rek ? ['kaal', 'kaal'] : S.done.taal ? ['dictee', 'dictee'] : [];
+    let ki = 0, di = 0;
+    for(const x of ex){
+      if(extra < EXTRA_MIN) break; extra -= EXTRA_MIN;
+      if(x === 'kaal'){items.push({k:'kaal', t:kaalTopic(ki), done:L.kaal > ki, min:EXTRA_MIN}); ki++;}
+      else {items.push({k:'dictee', done:L.dictee > di, min:EXTRA_MIN}); di++;}
+    }
+  }
+  return items;
+}
+const planLabel = it => it.k === 'insta' ? `Instaptoets ${DOMS[it.d].name}${it.cont && !it.done ? ' (ga verder)' : ''}`
+  : it.k === 'dag' ? `Oefenronde ${it.n}${S.sess && !it.done ? ' (ga verder)' : ''}` : it.k === 'kaal' ? `Kale sommen: ${TOPICS.rek[it.t]}` : 'Dictee';
+const planAttr = it => it.k === 'insta' ? `data-start="${it.d}"` : it.k === 'dag' ? 'data-practice="1"' : it.k === 'kaal' ? `data-kaal="${it.t}"` : 'data-dictee="1"';
+function nextBtn(cls = 'pri'){
+  const it = dayPlan().find(x => !x.done);
+  return it ? `<button class="${cls}" ${planAttr(it)}>Volgende: ${planLabel(it)} →</button>` : `<button class="${cls}" data-go="home">Klaar voor vandaag! 🎉</button>`;
+}
+
 /* ---------- OEFENEN: bakjes en kale-sommenladder ---------- */
 function stage(t){
   if(!S.top[t]){
@@ -1152,7 +2622,7 @@ function weightedTopic(d, skip){
   const W = {r:4, o:2.5, g:1, '':1.5};
   const ts = Object.keys(TOPICS[d]).filter(t => !skip?.(t));
   if(!ts.length) return null;
-  const ws = ts.map(t => W[status(topicPct(d, t).pct)]);
+  const ws = ts.map(t => W[status(topicPct(d, t).pct)] * (citoTopic(d, t)?.weak ? 1.6 : 1));
   let r = Math.random() * ws.reduce((a, b) => a + b, 0);
   for(let i = 0; i < ts.length; i++){r -= ws[i]; if(r <= 0) return ts[i];}
   return ts[ts.length - 1];
@@ -1172,23 +2642,26 @@ function buildSession(mode){
     return {mode:'kaal', topic:mode.kaal, items:Array.from({length:10}, () => ({g:makeGen('rek', mode.kaal, lvl)})), i:0, ok:0, n:0, fb:null, msgs:[]};
   }
   const used = new Set();
-  const due = POOL.filter(q => S.box[q.id] && S.box[q.id].due <= today).sort((a, b) => S.box[a.id].due - S.box[b.id].due || S.box[a.id].b - S.box[b.id].b).slice(0, 10);
+  const due = POOL.filter(q => S.done[q.d] && S.box[q.id] && S.box[q.id].due <= today).sort((a, b) => S.box[a.id].due - S.box[b.id].due || S.box[a.id].b - S.box[b.id].b).slice(0, 10);
   due.forEach(q => used.add(q.id));
   const fresh = q => !S.box[q.id] && !used.has(q.id);
   const out = due.filter(q => q.d !== 'lez').map(q => ({ref:q.id}));
   const lezDue = due.filter(q => q.d === 'lez').map(q => ({ref:q.id}));
   /* lezen: één tekst per sessie, met de nog niet geoefende vragen erbij */
   let lezNew = [];
-  const unseenLez = POOL.filter(q => q.d === 'lez' && fresh(q));
+  const unseenLez = S.done.lez ? POOL.filter(q => q.d === 'lez' && fresh(q)) : [];
+  const adv = advice(), share = d => S.done[d] ? Math.max(1, Math.round((adv?.per.find(x => x.d === d)?.min || 10) / 5)) : 0;
+  const nR = share('rek'), nT = share('taal'), cycle = [];
+  for(let k = 0; k < Math.max(nR, nT); k++){if(k < nR) cycle.push('rek'); if(k < nT) cycle.push('taal');}
   if(unseenLez.length && lezDue.length < 3){
     const W = {r:4, o:2.5, g:1, '':1.5};
     const texts = [...new Set(unseenLez.map(q => q.x))];
     texts.sort((a, b) => unseenLez.filter(q => q.x === b).reduce((s, q) => s + W[status(topicPct('lez', q.t).pct)], 0) - unseenLez.filter(q => q.x === a).reduce((s, q) => s + W[status(topicPct('lez', q.t).pct)], 0));
     lezNew = unseenLez.filter(q => q.x === texts[0]).slice(0, 6);
+    if(!cycle.length && texts[1]) lezNew = lezNew.concat(unseenLez.filter(q => q.x === texts[1]).slice(0, 6));
     lezNew.forEach(q => used.add(q.id));
   }
-  let slots = Math.max(8, 18 - due.length - lezNew.length);
-  const cycle = ['rek', 'taal', 'rek', 'taal', 'rek'];
+  let slots = cycle.length ? Math.max(8, 18 - due.length - lezNew.length) : 0;
   let c = 0, guard = 0;
   while(slots > 0 && guard++ < 80){
     const d = cycle[c++ % cycle.length];
@@ -1225,6 +2698,7 @@ const curSess = () => view.side ? side : S.sess;
 function afterAnswer(e, ok, sess = S.sess){
   const q = itemOf(e), today = TODAY();
   if(!e.retry){
+    countQ();
     sess.n++; if(ok) sess.ok++;
     const k = q.d + '.' + q.t;
     S.th[k] = (S.th[k] || []).concat(ok ? 1 : 0).slice(-12);
@@ -1250,8 +2724,11 @@ function afterAnswer(e, ok, sess = S.sess){
       }
     }
   }
-  if(!ok){
-    const copy = Object.assign({}, e, {retry:true});
+  /* Fout: de vraag komt later in de ronde terug, maar hoogstens 2 keer; daarna komt hij op een
+     volgende dag terug via het herhalen (anders kan een ronde nooit eindigen). */
+  if(!ok && (e.tries || 0) >= 2) sess.left = (sess.left || 0) + 1;
+  if(!ok && (e.tries || 0) < 2){
+    const copy = Object.assign({}, e, {retry:true, tries:(e.tries || 0) + 1});
     sess.items.splice(Math.min(sess.i + 4, sess.items.length), 0, copy);
   }
 }
@@ -1274,7 +2751,7 @@ const cat = (cls = 'buddy') => `<svg class="${cls}" viewBox="0 0 160 170" aria-h
 </svg>`;
 const hi = () => S.name ? `Hoi ${esc(S.name)}!` : 'Hoi!';
 const daysLeft = () => TOETS - TODAY();
-const practicedDays = () => Object.keys(S.days).length;
+const practicedDays = () => new Set([...Object.keys(S.days), ...Object.entries(S.hist || {}).filter(([, h]) => h.q > 0).map(([n]) => n)]).size;
 function buddyText(){
   const left = Object.keys(DOMS).filter(d => !S.done[d]);
   if(view.v === 'practice'){
@@ -1292,9 +2769,11 @@ function buddyText(){
   if(view.v === 'results') return `Kijk eens wat je al kunt! De onderwerpen met <b>één ster</b> komen vaker terug bij het oefenen.`;
   if(view.v === 'cito') return `Dit is een <b>meting</b>: maak hem in één keer, net als de echte toets. Daarna zie je hoe ver je bent.`;
   if(!anyDone() && !Object.keys(S.ans).length) return `${hi()} Ik ben Pip. Begin met <b>deel 1</b> van de instaptoets. Gokken hoeft niet: zeg gerust <b>Weet ik niet</b>.`;
-  if(left.length) return `${hi()} Nog ${left.length === 1 ? 'één deel' : left.length + ' delen'} van de instaptoets. Daarna gaan we elke dag een beetje oefenen!`;
+  if(left.length) return anyDone() ? `${hi()} Goed bezig! Nog ${left.length === 1 ? 'één deel' : left.length + ' delen'} van de instaptoets. Neem eerst even pauze.` : `${hi()} Vandaag maak je de instaptoets: drie delen, met een pauze ertussen. Zeg gerust <b>Weet ik niet</b> als je iets niet weet.`;
   const dl = daysLeft();
-  if(S.days[TODAY()]) return `${hi()} Je hebt vandaag al geoefend. Nog ${dl} dagen tot de toets. Morgen weer?`;
+  const pl = dayPlan();
+  if(pl.length && pl.every(x => x.done)) return `${hi()} Je plan voor vandaag is af! Nog ${dl} dagen tot de toets. Morgen weer?`;
+  if(pl.some(x => x.done)) return `${hi()} Goed bezig! Neem even pauze en doe dan de rest van je plan.`;
   return `${hi()} Nog <b>${dl} dagen</b> tot de doorstroomtoets. Klaar voor je oefening van vandaag?`;
 }
 
@@ -1332,7 +2811,14 @@ function tabbar(){
   const t = (go, ic, lab) => `<button data-go="${go}" class="${cur === go ? 'on' : ''}" ${cur === go ? 'aria-current="page"' : ''}>${ICON[ic]}<span>${lab}</span></button>`;
   return `<nav class="tabbar" aria-label="Menu">${t('home', 'home', 'Vandaag')}${t('results', 'star', 'Overzicht')}${t('profile', 'user', 'Ik')}</nav>`;
 }
-const isOpen = set => TODAY() >= dayNum(new Date(...CITO_SETS[set].open)) || !!S.unlock[set];
+/* Meting 1 gaat open op een vaste datum. De eindmeting gaat pas open 14 dagen nadat meting 1 helemaal af is
+   (alle drie de vakken nagekeken), zodat er twee weken oefenen tussen zit; uiterlijk 2 dagen voor de toets. */
+const MEET_GAP = 14;
+const voDoneDay = () => {const ts = Object.keys(DOMS).map(d => S.citoChecked['vo-' + d]); return ts.every(Boolean) ? Math.max(...ts.map(t => typeof t === 'number' ? dayNum(new Date(t)) : TODAY())) : null;};
+const openDay = set => {if(set !== 'vt') return dayNum(new Date(...CITO_SETS[set].open)); const v = voDoneDay(); return v === null ? null : Math.min(v + MEET_GAP, TOETS - 2);};
+const isOpen = set => {const o = openDay(set); return (o !== null && TODAY() >= o) || !!S.unlock[set];};
+const openText = set => {const o = openDay(set); return o === null ? `gaat open 2 weken na ${CITO_SETS.vo.name}` : `gaat open op <b>${dayDate(o)}</b>`;};
+const VO_DEADLINE = TOETS - 2 - MEET_GAP;
 function textBlock(q){
   const T = TEXTS[q.x];
   return `<div class="seg" role="tablist"><button data-rt="tekst" role="tab">Tekst</button><button data-rt="vraag" role="tab">Vraag</button></div>
@@ -1367,34 +2853,47 @@ function wireInputs(q, onEnter){
 
 /* ---------- VIEWS ---------- */
 function home(){
-  const done = allDone();
+  const done = allDone(), ready = anyDone(), adv = advice();
   const parts = Object.entries(DOMS).map(([d, D], k) => {
     const n = byDom(d).length, m = byDom(d).filter(q => S.ans[q.id]).length, ok = S.done[d];
     return `<div class="part ${ok ? 'done' : ''}" style="--c:${D.c}"><div class="ic" aria-hidden="true">${D.ic}</div><h3>Deel ${k + 1} · ${D.name}</h3>
     <div class="meta">${n} vragen · ongeveer ${D.min} minuten${d === 'taal' ? ' · begint met een dictee' : ''}</div>
     <div class="bar" aria-hidden="true"><i style="width:${m / n * 100}%"></i></div>
     ${ok ? `<div class="sticker">★ Sticker: ${D.badge}</div>` : ''}
-    <div class="btns">${ok ? `<button class="ghost" data-review="${d}">Antwoorden en uitleg</button>` : `<button class="pri" data-start="${d}">${m ? `Ga verder (${m}/${n})` : 'Start'}</button>`}</div></div>`;
+    <div class="btns">${ok && m < n ? `<button class="pri" data-start="${d}">Nog ${n - m} nieuwe ${n - m === 1 ? 'vraag' : 'vragen'}</button>` : ''}${ok ? `<button class="ghost" data-review="${d}">Antwoorden en uitleg</button>` : `<button class="pri" data-start="${d}">${m ? `Ga verder (${m}/${n})` : 'Start'}</button>`}</div></div>`;
   }).join('');
   const today = TODAY();
   const dueN = POOL.filter(q => S.box[q.id] && S.box[q.id].due <= today).length;
   const dueD = DQ.filter(q => S.box[q.id] && S.box[q.id].due <= today).length;
-  const practice = done ? `<div class="todo"><div><h2>Oefenen</h2>
-    <p>${S.sess ? `Je bent bezig: vraag ${Math.min(S.sess.i + 1, S.sess.items.length)} van ${S.sess.items.length}.` : `Ongeveer 15 minuten.${dueN ? ` Er staan <b>${dueN} herhaalvragen</b> klaar, plus nieuwe vragen.` : ' Nieuwe vragen, vooral over wat je nog lastig vindt.'}`}</p>
-    <div class="chips"><span class="chip">Nog ${daysLeft()} dagen tot de toets</span><span class="chip">${practicedDays()} ${practicedDays() === 1 ? 'dag' : 'dagen'} geoefend</span>${S.days[today] ? '<span class="chip ok">Vandaag ✓</span>' : ''}</div></div>
-    <div class="btns"><button class="pri big" data-practice="1">${S.sess ? 'Ga verder' : S.days[today] ? 'Nog een ronde' : 'Start oefenen'}</button></div></div>
-    <div class="dcard"><div class="dic" aria-hidden="true">${ICON_SPEAK}</div><div><h3>Dictee</h3><p class="note">5 zinnen: luister en schrijf het woord op.${dueD ? ` ${dueD} ${dueD === 1 ? 'woord' : 'woorden'} om te herhalen.` : ''}</p></div><button class="pri" data-dictee="1">Start</button></div>` : '';
+  const mt = minToday();
+  const plan = dayPlan(), nxt = plan.find(x => !x.done), pk = plan.filter(x => x.done).length, wk = weekRows().filter(w => w.ok).length;
+  const advHTML = adv ? `<div class="adv"><div class="advt">Pip’s advies: <b>${adv.total} minuten per dag</b>, minstens 5 dagen per week. Dat is ${blocksText(adv.total)}, met een pauze ertussen.</div>
+    <div class="bar" role="img" aria-label="Vandaag ${pk} van ${plan.length} onderdelen af"><i style="width:${plan.length ? pk / plan.length * 100 : 0}%"></i></div>
+    <div class="note">Vandaag: ${pk} van ${plan.length} onderdelen af${!nxt ? ' ✓ Super!' : ''} · ongeveer ${mt} minuten · deze week ${wk} ${wk === 1 ? 'dag' : 'dagen'} je plan gehaald</div></div>` : '';
+  const planHTML = `<div class="plan"><h2>Jouw plan voor vandaag</h2>
+    <ol class="plist">${plan.map(it => {
+      const inner = `<span class="ck" aria-hidden="true">${it.done ? '✓' : ''}</span><span class="pl">${planLabel(it)}${!it.done && plan.indexOf(it) > 0 && it.k !== 'kaal' && it.k !== 'dictee' ? ' <small>na een pauze</small>' : ''}</span><span class="pm">${it.min} min</span>`;
+      return `<li class="${it.done ? 'done' : it === nxt ? 'next' : ''}">${it.done ? `<div class="pitem">${inner}<span class="sr">klaar</span></div>` : `<button class="pitem" ${planAttr(it)}>${inner}</button>`}</li>`;
+    }).join('')}</ol>
+    ${plan[0]?.k === 'insta' ? `<p class="note">${nxt ? 'Vandaag maak je de instaptoets: de drie delen na elkaar, met een pauze van ongeveer 10 minuten ertussen. Morgen begint het oefenen.' : 'Je hebt de hele instaptoets gemaakt. Morgen begint het oefenen.'}</p>` : ''}
+    ${nxt ? `<button class="pri big" ${planAttr(nxt)}>${plan.indexOf(nxt) === 0 && !nxt.cont && !(nxt.k === 'dag' && S.sess) ? 'Start' : 'Volgende'}: ${planLabel(nxt)} →</button>`
+      : `<p class="pdone">Klaar voor vandaag! 🎉 ${adv ? 'Morgen weer.' : ''}</p>${ready && plan[0]?.k !== 'insta' ? '<button class="ghost" data-practice="1">Nog een extra ronde</button>' : ''}`}
+    ${adv && plan[0]?.k !== 'insta' ? `${advHTML}${dueN && nxt && nxt.k === 'dag' ? `<p class="note">Er staan ${dueN} herhaalvragen klaar.</p>` : ''}` : ''}
+    <div class="chips"><span class="chip">Nog ${daysLeft()} dagen tot de toets</span>${ready ? `<span class="chip">${practicedDays()} ${practicedDays() === 1 ? 'dag' : 'dagen'} geoefend</span>` : ''}</div></div>`;
+  const practice = ready ? `
+    ${S.done.taal ? `<div class="dcard extra"><div class="dic" aria-hidden="true">${ICON_SPEAK}</div><div><h3>Dictee</h3><p class="note">5 zinnen: luister en schrijf het woord op.${dueD ? ` ${dueD} ${dueD === 1 ? 'woord' : 'woorden'} om te herhalen.` : ''}</p></div><button class="pri" data-dictee="1">Start</button></div>` : ''}` : '';
   const metingen = `<div class="metingen">${Object.entries(CITO_SETS).map(([set, C]) => {
     const open = isOpen(set), checked = Object.keys(DOMS).filter(d => S.citoChecked[set + '-' + d]).length;
-    return `<div class="meting ${open ? '' : 'locked'}"><div><h3>${C.name}${checked === 3 ? ' ✓' : ''}</h3><p class="note">${C.sub}${open ? '' : ` · gaat open op <b>${dateNL(C.open)}</b>`}</p></div>
+    return `<div class="meting ${open ? '' : 'locked'}"><div><h3>${C.name}${checked === 3 ? ' ✓' : ''}</h3>${checked === 3 ? `<button class="link" data-citoadv="${set}">Advies van Pip</button>` : ''}<p class="note">${C.sub}${open ? '' : ` · ${openText(set)}`}${set === 'vo' && checked < 3 && TODAY() <= VO_DEADLINE ? `<br>Maak meting 1 uiterlijk <b>${dayDate(VO_DEADLINE)}</b>: dan heb je daarna nog twee weken om te oefenen voor de eindmeting.` : ''}</p></div>
     <div class="btns">${open && done ? Object.entries(DOMS).map(([d, D]) => `<button class="${S.citoChecked[set + '-' + d] ? 'ghost' : 'pri'}" data-cito="${set}:${d}">${D.name}${S.citoChecked[set + '-' + d] ? ' ✓' : ''}</button>`).join('') : `<span class="lockico" aria-label="op slot">🔒</span>`}</div></div>`;
   }).join('')}<p class="note">Eerst oefenen, dan meten. De metingen zijn echte Cito-voorbeeldtoetsen: maak ze in één keer, op papier, net als de echte toets.</p></div>`;
   const insta = `<section${done ? '' : ' style="margin-top:6px"'}><h2>Instaptoets${done ? ' ✓' : ''}</h2>
-    ${done ? '<p class="note">Hier kun je je antwoorden en de uitleg nog eens bekijken.</p>' : '<p>Maak de drie delen in je eigen tempo, ook op verschillende dagen. Alles wordt bewaard. Na elk deel zie je je antwoorden met uitleg.</p>'}
+    ${done ? '<p class="note">Hier kun je je antwoorden en de uitleg nog eens bekijken.</p>' : ready ? `<p>Maak ook ${Object.keys(DOMS).filter(d => !S.done[d]).length === 1 ? 'het laatste deel' : 'de andere delen'} af, na een korte pauze. Daarna begint het oefenen.</p>` : '<p>Je maakt de drie delen op één dag: elk deel in één keer (ongeveer een half uur), met een pauze ertussen. Na elk deel zie je je antwoorden met uitleg.</p>'}
     <div class="parts">${parts}</div></section>`;
   app.innerHTML = hero() + `<div class="wrap">
-  ${done ? `<section style="margin-top:6px">${practice}</section>
-  <section><h2>Op weg naar ${ROUTES[S.route].name}</h2>${meters()}<p class="note">Hoe voller de balk, hoe dichter je bij je doel bent.</p></section>` : insta}
+  <section style="margin-top:6px">${planHTML}${practice.trim() ? `<div style="margin-top:12px">${practice}</div>` : ''}</section>
+  ${done ? '' : insta}
+  ${ready ? `<section><h2>Op weg naar ${ROUTES[S.route].name}</h2>${meters()}<p class="note">Hoe voller de balk, hoe dichter je bij je doel bent.</p></section>` : ''}
   <section><h2>Metingen</h2>${done ? '' : '<p>Na de instaptoets en een paar weken oefenen meet je met de echte Cito-voorbeeldtoetsen hoe ver je bent.</p>'}${metingen}</section>
   ${done ? insta : ''}</div>`;
 }
@@ -1410,8 +2909,8 @@ function welcome(){
   else if(st === 2) body = `<h2>Welk advies wil je halen?</h2><p>Kies je doel. Je kunt het later altijd nog veranderen.</p>${stairsHTML()}
     <div class="navrow" style="margin-top:22px"><button class="ghost" data-step="1">← Terug</button><button class="pri big" data-step="3">Volgende →</button></div>`;
   else body = `<h2>Eerst een instaptoets</h2>
-    <p>Om te zien wat je al kunt, maak je één keer een instaptoets. Die heeft drie delen: <b>rekenen</b>, <b>lezen</b> en <b>taalverzorging</b>. Je mag de delen op verschillende dagen maken.</p>
-    <ul class="wlist"><li>Weet je iets niet? Klik gerust op <b>Weet ik niet</b>. Gokken hoeft niet.</li><li>Na elk deel zie je je antwoorden met uitleg.</li><li>Daarna oefen je elke dag een kwartiertje, vooral met wat je nog lastig vindt.</li></ul>
+    <p>Om te zien wat je al kunt, maak je één keer een instaptoets. Die heeft drie delen: <b>rekenen</b>, <b>lezen</b> en <b>taalverzorging</b>. Elk deel maak je <b>in één keer</b> af, in ongeveer een half uur. Je maakt de drie delen op één dag, met een pauze ertussen. Dat is goed oefenen: de echte doorstroomtoets duurt twee ochtenden van ongeveer 2 uur.</p>
+    <ul class="wlist"><li>Weet je iets niet? Klik gerust op <b>Weet ik niet</b>. Gokken hoeft niet.</li><li>Na elk deel zie je je antwoorden met uitleg.</li><li>Daarna oefen je elke dag 30 tot 45 minuten, in rondes van een kwartier met een pauze ertussen. Je oefent vooral wat je nog lastig vindt.</li></ul>
     <div class="navrow" style="margin-top:22px"><button class="ghost" data-step="2">← Terug</button><div class="r"><button class="ghost" data-welcome="later">Later beginnen</button><button class="pri big" data-welcome="rek">Start deel 1: Rekenen</button></div></div>`;
   app.innerHTML = `<div class="welcome"><div class="wrap wgrid">${cat()}<div class="wcard">${dots}<div class="bubble">${buddyText()}</div>${body}</div></div></div>`;
   if(st === 1) document.getElementById('nm')?.focus();
@@ -1430,16 +2929,18 @@ function test(){
   const first = q.x && list.findIndex(x => x.x === q.x) === i;
   const cheer = i === Math.floor(list.length / 2) ? 'Halverwege, ga zo door!' : i === list.length - 1 ? 'Laatste vraag!' : '';
   const dictStart = q.s && i === 0;
+  const resumed = i > 0 && !S.done[d] && list.some(x => S.ans[x.id] && dayNum(new Date(S.ans[x.id].t)) < TODAY());
   app.innerHTML = hero('qv') + `<div class="wrap">${tqOpen(q, first, D)}${q.x ? textBlock(q) : ''}
   <div class="qbox">
     <div class="qhead">${cat('mini mcat')}<span class="qnum">${D.name} · ${i + 1} van ${list.length}</span><div class="bar" aria-hidden="true"><i style="width:${i / list.length * 100}%"></i></div>${cheer ? `<b style="color:var(--deep)">${cheer}</b>` : ''}</div>
+    ${resumed ? '<div class="intro"><b>Welkom terug!</b> Maak dit deel nu wel in één keer af.</div>' : ''}
     ${dictStart ? '<div class="intro"><b>Dit deel begint met een dictee.</b> Tik op de luidspreker: je hoort een zin en daarna het woord. Schrijf het woord op dat op de streepjes hoort.</div>' : ''}
     ${dictHTML(q)}
     ${q.q ? `<div class="qtext">${q.q}</div>` : '<div class="qtext">Schrijf het woord dat je hoort:</div>'}
     ${inputFor(q, prev && !prev.idk ? prev.a : null)}
     <div class="navrow act"><button class="ghost" id="back" ${i === 0 ? 'disabled' : ''} aria-label="Vorige vraag">←<span class="wide"> Vorige</span></button>
     <div class="r"><button class="ghost" id="idk">Weet ik niet</button><button class="pri" id="next">${i === list.length - 1 ? 'Klaar!' : 'Volgende →'}</button></div></div>
-    <p class="note">Kladpapier mag. Stoppen mag ook altijd: je antwoorden zijn bewaard.</p>
+    <p class="note">Kladpapier mag. Maak dit deel in één keer af.</p>
   </div></div></div>`;
   const go = (delta, idk) => {
     let given = null;
@@ -1451,8 +2952,11 @@ function test(){
         return;
       }
     }
+    if(!S.ans[q.id]) countQ();
     S.ans[q.id] = {a: idk ? null : given, ok: idk ? false : check(q, given), idk: !!idk, t: Date.now()};
-    if(delta > 0 && i === list.length - 1){S.done[d] = Date.now(); save(); view = {v:'partdone', d}; render(); confetti(); return;}
+    dropErr(q.id, 'insta'); if(!S.ans[q.id].ok) logErr(q, given, idk, 'insta');
+    if(delta > 0 && S.done[d]){const k = list.findIndex(x => !S.ans[x.id]); if(k < 0){save(); view = {v:'partdone', d}; render(); return;} S.pos[d] = k; save(); render(); window.scrollTo(0, 0); return;}
+    if(delta > 0 && i === list.length - 1){S.done[d] = Date.now(); tlog().insta.push(d); save(); view = {v:'partdone', d}; render(); confetti(); return;}
     S.pos[d] = i + delta; save(); render(); window.scrollTo(0, 0);
   };
   wireInputs(q, () => document.getElementById('next').click());
@@ -1463,12 +2967,14 @@ function test(){
 }
 
 function partdone(){
-  const d = view.d, D = DOMS[d], list = byDom(d), ok = list.filter(q => S.ans[q.id]?.ok).length;
+  const d = view.d, D = DOMS[d], list = byDom(d), ok = list.filter(q => S.ans[q.id]?.ok).length, adv = advice();
   const left = Object.keys(DOMS).filter(k => !S.done[k]);
   app.innerHTML = hero() + `<div class="wrap"><section style="margin-top:10px;--c:${D.c}"><h2>Deel ${D.name} is klaar!</h2>
   <p style="font-size:22px">Je hebt de sticker <b class="sticker">★ ${D.badge}</b> verdiend. Je had <b>${ok} van de ${list.length}</b> vragen goed.</p>
-  <p>${left.length ? `Bekijk de uitleg bij je antwoorden en neem dan even pauze. Nog te doen: ${left.map(k => DOMS[k].name).join(' en ')}.` : 'Je hebt de hele instaptoets gemaakt! Vanaf nu ga je elke dag een beetje oefenen.'}</p>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="pri" data-review="${d}">Antwoorden en uitleg</button><button class="ghost" data-go="${left.length ? 'home' : 'results'}">${left.length ? 'Naar het begin' : 'Mijn overzicht'}</button></div></section></div>`;
+  <p>${left.length ? `Neem nu even pauze, ongeveer 10 minuten: drink wat en loop even rond. Daarna maak je deel ${DOMS[left[0]].name}.` : 'Je hebt de hele instaptoets gemaakt! Knap, dat was een lange toets. Morgen begin je met oefenen, elke dag een beetje.'}</p>
+  ${adv && !left.length ? `<div class="adv big"><div class="advt">Pip’s advies: oefen <b>${adv.total} minuten per dag</b>, minstens 5 dagen per week. Dan heb je de beste kans op je doel: <b>${ROUTES[S.route].name}</b>.</div>
+  <div class="note">${adviceLine(adv)}${left.length ? `. Als je ${left.map(k => DOMS[k].name.toLowerCase()).join(' en ')} ook hebt gemaakt, past Pip het advies aan.` : '.'} Verdeel het over de dag, ${blocksText(adv.total)}: elke dag een beetje werkt beter dan één keer heel lang.</div></div>` : ''}
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">${nextBtn('pri')}<button class="ghost" data-review="${d}">Antwoorden en uitleg</button></div></section></div>`;
 }
 
 function practice(){
@@ -1484,7 +2990,7 @@ function practice(){
     ${dictHTML(q)}
     ${q.q ? `<div class="qtext">${q.q}</div>` : '<div class="qtext">Schrijf het woord dat je hoort:</div>'}
     ${inputFor(q, fb ? fb.given : null, !!fb)}
-    ${fb ? `<div class="fb ${fb.ok ? 'ok' : 'no'}"><b>${fb.ok ? '✓ Goed!' : fb.idk ? 'Geen probleem, hier is de uitleg:' : '✗ Nog niet goed.'}</b>${fb.ok ? '' : ` Het goede antwoord is: <b>${rightText(q)}</b>.`}${q.e ? `<div class="ex">${q.e}</div>` : ''}${fb.msgs.map(m => `<div class="lvlup">${m}</div>`).join('')}</div>` : ''}
+    ${fb ? `<div class="fb ${fb.ok ? 'ok' : 'no'}"><b>${fb.ok ? '✓ Goed!' : fb.idk ? 'Geen probleem, hier is de uitleg:' : '✗ Nog niet goed.'}</b>${fb.ok ? '' : ` Het goede antwoord is: <b>${rightText(q)}</b>.`}${q.e ? `<div class="ex">${q.e}</div>` : ''}${!fb.ok && fb.k && ERRTIP[fb.k] ? `<div class="errtip">💡 ${ERRTIP[fb.k]}</div>` : ''}${!fb.ok && ANIM.has(q) ? `<button class="ghost anbtn" id="anb">▶ Laat zien hoe</button>` : ''}${fb.msgs.map(m => `<div class="lvlup">${m}</div>`).join('')}</div>` : ''}
     <div class="navrow act"><span class="wide"></span>
     <div class="r">${fb ? `<button class="pri" id="next">${sess.i === sess.items.length - 1 ? 'Klaar!' : 'Volgende →'}</button>` : '<button class="ghost" id="idk">Weet ik niet</button><button class="pri" id="chk">Nakijken</button>'}</div></div>
     <p><button class="link" id="stop">${view.side ? 'Stoppen' : 'Stoppen en later verder'}</button></p>
@@ -1495,18 +3001,24 @@ function practice(){
     const ok = !idk && check(q, given);
     sess.msgs = [];
     afterAnswer(e, ok, sess);
-    sess.fb = {ok, idk, given, msgs:sess.msgs.slice()};
+    let k = null;
+    if(ok) markFixed(q);
+    else if(!e.retry) k = logErr(q, given, idk, sess.mode).k || null;
+    else k = idk ? null : errKind(q, given);
+    sess.fb = {ok, idk, given, k, msgs:sess.msgs.slice()};
     save(); render();
     if(ok && !e.retry && Math.random() < .15) confetti();
   };
   wireInputs(q, () => (document.getElementById('chk') || document.getElementById('next'))?.click());
+  document.getElementById('anb')?.addEventListener('click', () => ANIM.open(q));
   document.getElementById('chk')?.addEventListener('click', () => submit(false));
   document.getElementById('idk')?.addEventListener('click', () => submit(true));
   document.getElementById('next')?.addEventListener('click', () => {
     sess.fb = null; sess.i++;
     if(sess.i >= sess.items.length){
       const t = TODAY(); if(sess.mode !== 'dictee') S.days[t] = (S.days[t] || 0) + 1;
-      view = {v:'practicedone', ok:sess.ok, n:sess.n, mode:sess.mode}; if(sess === side) side = null; else S.sess = null; save(); render(); confetti(); return;
+      const L = tlog(); if(L[sess.mode] !== undefined) L[sess.mode]++;
+      view = {v:'practicedone', ok:sess.ok, n:sess.n, mode:sess.mode, left:sess.left || 0}; if(sess === side) side = null; else S.sess = null; save(); render(); confetti(); return;
     }
     save(); render(); window.scrollTo(0, 0);
   });
@@ -1519,9 +3031,11 @@ function practicedone(){
   const tomorrow = TODAY() + 1;
   const dueN = POOL.filter(q => S.box[q.id] && S.box[q.id].due <= tomorrow).length;
   app.innerHTML = hero() + `<div class="wrap"><section style="margin-top:10px"><h2>Oefening klaar!</h2>
-  <p style="font-size:22px">Je had <b>${view.ok} van de ${view.n}</b> in één keer goed. En alles wat fout ging, heb je daarna toch nog goed gedaan.</p>
+  <p style="font-size:22px">Je had <b>${view.ok} van de ${view.n}</b> in één keer goed.${view.left ? ` ${view.left === 1 ? 'Eén vraag was' : view.left + ' vragen waren'} nog te lastig; ${view.left === 1 ? 'die komt' : 'die komen'} een andere dag terug.` : view.ok < view.n ? ' En alles wat fout ging, heb je daarna toch nog goed gedaan.' : ''}</p>
   <p>${view.mode === 'kaal' ? 'Goed bezig met de kale sommen!' : view.mode === 'dictee' ? 'Goed bezig met het dictee! De woorden die je fout had, komen morgen terug.' : `Morgen staan er ${dueN ? `<b>${dueN} herhaalvragen</b>` : 'weer nieuwe vragen'} voor je klaar. Je hebt nu <b>${practicedDays()} ${practicedDays() === 1 ? 'dag' : 'dagen'}</b> geoefend.`}</p>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="pri" data-go="results">Mijn overzicht</button><button class="ghost" data-go="home">Naar het begin</button></div></section></div>`;
+  ${(() => {const a = advice(), mt = minToday(), pl = dayPlan(), k = pl.filter(x => x.done).length, nx = pl.find(x => !x.done);
+    return a ? `<p>Je plan voor vandaag: <b>${k} van de ${pl.length}</b> klaar · ongeveer ${mt} minuten geoefend.${nx ? (nx.k === 'dag' && nx.n > 1 ? ' Neem eerst even pauze, dan de volgende ronde.' : '') : ' Je plan voor vandaag is af!'}</p>` : '';})()}
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">${nextBtn('pri')}<button class="ghost" data-go="results">Mijn overzicht</button></div></section></div>`;
 }
 
 function cito(){
@@ -1538,7 +3052,7 @@ function cito(){
     if(checked){
       const good = citoRight(c, v);
       const right = c.k === 'mc' ? c.a : c.k === 'multi' ? c.o.filter((_, k) => c.a.includes('ABCDEF'[k])).join(' en ') : c.k === 'uurmin' ? `${c.o[0]} uur en ${c.o[1]} minuten` : c.o[0];
-      res = `<div class="res ${good ? 'ok' : 'no'}">${good ? '✓ Goed' : '✗ Goed antwoord: ' + esc(right)}</div>${good ? '' : `<div class="ex">${c.e}</div>`}`;
+      res = `<div class="res ${good ? 'ok' : 'no'}">${good ? '✓ Goed' : '✗ Goed antwoord: ' + esc(right)}</div>${good ? '' : `<div class="ex">${c.e}</div>${ANIM.has(c) ? `<button class="ghost anbtn small" data-anim="${c.id}">▶ Laat zien hoe</button>` : ''}`}`;
     }
     return `<div class="srow"><span class="n">${c.n}</span>${field}${res}</div>`;
   };
@@ -1547,7 +3061,7 @@ function cito(){
   <p>Open het ${links} van Cito (${C.sub}, taak ${C.taak[d]}: ${D.name}). Maak alle opgaven in één keer op papier en vul daarna hier per nummer je antwoord in.${C.pdf.voorlees && d === 'taal' ? ` Voor opgave 1 tot en met 5 leest een volwassene de zinnen voor van het <a href="${C.pdf.voorlees}">voorleesblad</a>. Niet zelf bekijken, want daar staan ook de antwoorden op!` : ''}</p>
   ${checked ? `<p style="font-size:22px">Je had <b>${ok} van de ${items.length}</b> goed! Bij de foute antwoorden staat uitleg.</p>` : ''}
   <div class="sheet">${items.map(rowHTML).join('')}</div>
-  <div class="navrow" style="margin-top:16px">${checked ? '<span></span><button class="pri" data-go="results">Mijn overzicht</button>' : '<span class="note">Je antwoorden worden bewaard terwijl je invult.</span><button class="pri" id="ccheck">Nakijken</button>'}</div>
+  <div class="navrow" style="margin-top:16px">${checked ? `<span></span>${setDone(set) ? `<button class="pri" data-citoadv="${set}">Advies van Pip →</button>` : '<button class="pri" data-go="results">Mijn overzicht</button>'}` : '<span class="note">Je antwoorden worden bewaard terwijl je invult.</span><button class="pri" id="ccheck">Nakijken</button>'}</div>
   </section></div>`;
   app.querySelectorAll('input[data-cn]').forEach(inp => inp.addEventListener('input', () => {
     const n = Number(inp.dataset.cn);
@@ -1558,7 +3072,10 @@ function cito(){
   document.getElementById('ccheck')?.addEventListener('click', () => {
     const empty = items.filter(c => {const v = ans[c.n]; return v == null || v === '' || (Array.isArray(v) && v.some(x => x === ''));}).length;
     const doCheck = () => {
-      for(const c of items) S.ans[c.id] = {a: ans[c.n] ?? null, ok: citoRight(c, ans[c.n]), idk: false, t: Date.now()};
+      for(const c of items){
+        S.ans[c.id] = {a: ans[c.n] ?? null, ok: citoRight(c, ans[c.n]), idk: false, t: Date.now()};
+        dropErr(c.id, 'cito-' + set); if(!S.ans[c.id].ok) logErr(c, ans[c.n], ans[c.n] == null || ans[c.n] === '', 'cito-' + set);
+      }
       S.citoChecked[key] = Date.now(); save(); modalEl.innerHTML = ''; render(); window.scrollTo(0, 0); confetti();
     };
     if(empty){modal(`<h3>Nog ${empty} ${empty === 1 ? 'vraag' : 'vragen'} leeg</h3><p>Lege vragen tellen als fout. Toch nakijken?</p><div class="r"><button class="ghost" data-close>Verder invullen</button><button class="pri" id="mcheck">Nakijken</button></div>`); document.getElementById('mcheck').addEventListener('click', doCheck);}
@@ -1572,15 +3089,15 @@ function results(){
     const rs = rows.filter(x => x.d === d);
     if(!rs.length) return `<div class="dom" style="--c:${D.c}"><h2>${D.name}</h2><p class="note">Nog niet gemaakt.</p></div>`;
     return `<div class="dom" style="--c:${D.c}"><h2>${D.name}</h2>${rs.map(x => {
-      const st = d === 'rek' && done ? stage(x.t) : null;
+      const st = d === 'rek' && S.done.rek ? stage(x.t) : null;
       const sub = st && st.stage === 'kaal' ? `Eerst kale sommen: niveau ${st.lvl} van 3` : x.st === 'g' ? 'Kan ik al!' : x.st === 'o' ? 'Bijna! Nog even oefenen.' : 'Hier ga ik mee oefenen.';
-      return `<div class="trow"><span>${x.name}<span class="sub">${sub}</span></span><span class="tr-r">${d === 'rek' && done ? `<button class="ghost small" data-kaal="${x.t}">Kale sommen</button>` : ''}${starsHTML(x.st)}</span></div>`;
+      return `<div class="trow"><span>${x.name}<span class="sub">${sub}</span></span><span class="tr-r">${d === 'rek' && S.done.rek ? `<button class="ghost small" data-kaal="${x.t}">Kale sommen</button>` : ''}${starsHTML(x.st)}</span></div>`;
     }).join('')}</div>`;
   }).join('');
   app.innerHTML = hero() + `<div class="wrap"><section style="margin-top:6px"><h2>Mijn overzicht · op weg naar ${R0.name}</h2>
   ${meters()}
   <div class="two"><div class="focus"><h3>Hier oefen ik vooral mee</h3>${focus.length ? `<ol>${focus.map(x => `<li><b>${x.name}</b> <span class="note">(${DOMS[x.d].name})</span></li>`).join('')}</ol>` : '<p>Je kunt alles al wat je nodig hebt voor dit doel. Knap! Durf je een stap hoger?</p>'}</div>
-  <div><h3>Wat betekenen de sterren?</h3><p><span class="stars"><span class="on">★★★</span></span> kan ik al<br><span class="stars"><span class="on">★★</span><span class="off">★</span></span> bijna<br><span class="stars"><span class="on">★</span><span class="off">★★</span></span> hier ga ik mee oefenen</p>${done ? '<p class="note">Met <b>Kale sommen</b> oefen je een rekenonderwerp zonder verhaaltje, met steeds nieuwe getallen.</p>' : ''}</div></div>
+  <div><h3>Wat betekenen de sterren?</h3><p><span class="stars"><span class="on">★★★</span></span> kan ik al<br><span class="stars"><span class="on">★★</span><span class="off">★</span></span> bijna<br><span class="stars"><span class="on">★</span><span class="off">★★</span></span> hier ga ik mee oefenen</p>${S.done.rek ? '<p class="note">Met <b>Kale sommen</b> oefen je een rekenonderwerp zonder verhaaltje, met steeds nieuwe getallen.</p>' : ''}</div></div>
   ${domHTML}</section></div>`;
 }
 
@@ -1600,37 +3117,57 @@ function parent(){
     const ok = items.filter(c => S.ans[c.id]?.ok).length;
     const nw = items.filter(c => !c.seen), nwOk = nw.filter(c => S.ans[c.id]?.ok).length;
     return `<td class="num">${ok}/${items.length}${C.seen && nw.length < items.length ? `<span class="sub">nieuw: ${nwOk}/${nw.length}</span>` : ''}</td>`;
-  }).join('')}<td>${isOpen(set) ? (S.unlock[set] && TODAY() < dayNum(new Date(...C.open)) ? '<button class="link" data-lock="' + set + '">weer op slot</button>' : 'open') : `op slot tot ${dateNL(C.open)} <button class="link" data-unlock="${set}">nu openen</button>`}</td></tr>`).join('');
+  }).join('')}<td>${isOpen(set) ? (S.unlock[set] && TODAY() < (openDay(set) ?? Infinity) ? '<button class="link" data-lock="' + set + '">weer op slot</button>' : 'open') : `${openText(set)} <button class="link" data-unlock="${set}">nu openen</button>`}</td></tr>`).join('');
   const boxes = Object.entries(DOMS).map(([d, D]) => {
     const its = POOL.filter(q => q.d === d && S.box[q.id]);
     const hiB = its.filter(q => S.box[q.id].b >= 4).length;
     return `<tr><td>${D.name}</td><td class="num">${its.length}</td><td class="num">${hiB}</td><td class="num">${POOL.filter(q => q.d === d).length}</td></tr>`;
   }).join('');
-  const ladder = allDone() ? Object.keys(GEN).map(t => {const st = stage(t); return `<tr><td>${TOPICS.rek[t]}</td><td>${st.stage === 'kaal' ? `kale sommen, niveau ${st.lvl} van 3` : 'verhaaltjessommen'}</td></tr>`;}).join('') : '';
+  const ladder = S.done.rek ? Object.keys(GEN).map(t => {const st = stage(t); return `<tr><td>${TOPICS.rek[t]}</td><td>${st.stage === 'kaal' ? `kale sommen, niveau ${st.lvl} van 3` : 'verhaaltjessommen'}</td></tr>`;}).join('') : '';
   app.innerHTML = hero() + `<div class="wrap"><section style="margin-top:6px"><h2>Voor ouders en begeleiders · doel ${R0.name}</h2>
   <p>Hier staan de referentieniveaus en details. Elif ziet in haar eigen overzicht alleen sterren en voortgangsbalken.</p>
+  ${S.pinReset ? `<p class="note">De pincode is op <b>${dayDate(dayNum(new Date(S.pinReset)))}</b> opnieuw ingesteld via ‘Pincode vergeten?’. Was dat niet door jullie zelf? Kies dan hieronder een nieuwe pincode.</p>` : ''}
   <h3 style="margin-top:20px">Geschat niveau per vak (instaptoets)</h3>
   <div class="rulers">${rulers}</div>
   <p class="note">De rode streep is het doel voor ${R0.name}: lezen en taalverzorging 2F${r === 'gt' ? ', rekenen stevig 1F met een deel van 1S' : ', rekenen 1S'}. Het is een schatting op 20 tot 35 vragen per vak; het toetsadvies volgt uit de combinatie van de drie vakken.</p>
+  ${(() => {const sp = Object.keys(DOMS).filter(d => S.done[d]).map(d => ({d, n: new Set(byDom(d).filter(q => S.ans[q.id]).map(q => dayNum(new Date(S.ans[q.id].t)))).size})).filter(x => x.n > 1);
+    return sp.length ? `<p class="note">Let op: ${sp.map(x => `${DOMS[x.d].name.toLowerCase()} is over ${x.n} dagen verspreid gemaakt`).join(', ')}. Die schatting is daardoor iets minder betrouwbaar.</p>` : '';})()}
   <h3 style="margin-top:24px">Metingen (Cito-voorbeeldmateriaal)</h3>
   <div class="scroll"><table class="ptable"><thead><tr><th>Meting</th>${Object.values(DOMS).map(D => `<th class="num">${D.name}</th>`).join('')}<th>Status</th></tr></thead><tbody>${citoRows}</tbody></table></div>
   <p class="note">De eindmeting deelt een deel van de opgaven met meting 1. Onder ‘nieuw’ staat de score op alleen de opgaven die Elif nog niet eerder zag; dat is de eerlijkste maat.</p>
+  <h3 style="margin-top:24px">Advies oefentijd</h3>
+  ${(() => {const a = advice(); if(!a) return '<p class="note">Komt na het eerste deel van de instaptoets.</p>';
+    return `<p>Advies voor Elif: <b>${a.total} minuten per dag</b>, minstens 5 dagen per week, ${blocksText(a.total)}.${a.raised ? ` (Opgeteld kwam de vuistregel op ${a.raw} minuten; opgehoogd naar de ondergrens van ${ADV_MIN}, naar verhouding verdeeld over de vakken.)` : ''}${a.capped ? ` (Opgeteld ${a.raw} minuten; begrensd op ${ADV_MAX}. Langer dan 45 minuten per dag houdt een kind van groep 8 meestal niet vol. Er is veel in te halen, dus bespreek extra hulp met de leerkracht.)` : ''}${a.missing.length ? ` Nog zonder ${a.missing.map(d => DOMS[d].name.toLowerCase()).join(' en ')}: dat komt erbij zodra dat deel af is.` : ''}</p>
+    <div class="scroll"><table class="ptable"><thead><tr><th>Vak</th><th class="num">Al bereikt van doel</th><th class="num">Minuten per dag</th></tr></thead><tbody>${a.per.map(x => `<tr><td>${DOMS[x.d].name}</td><td class="num">${pct(x.m)}</td><td class="num">${x.min}</td></tr>`).join('')}</tbody></table></div>
+    <p class="note">Vuistregel: minder dan 15% van het doel af → 5 minuten onderhoud; 15–35% → 10; 35–60% → 15; meer → 20. Samen altijd minstens ${ADV_MIN} en hoogstens ${ADV_MAX} minuten per dag. Waarom: in onderzoek naar oefenapps (Khan Academy, i-Ready) zie je winst vanaf ongeveer 30–50 minuten per vak per week, en vaak oefenen telt zwaarder dan lang oefenen. Korte blokjes verspreid over de dag blijven beter hangen dan één lange sessie. Na de instaptoets telt de score per onderwerp; zodra Elif een onderwerp oefent, tellen haar laatste oefenvragen. Het advies daalt dus vanzelf als ze beter wordt. Het is een richtlijn, geen exacte berekening. De dagronde verdeelt rekenen en taal in dezelfde verhouding; vandaag geoefend: ongeveer ${minToday()} minuten.</p>`;})()}
   <h3 style="margin-top:24px">Oefenen</h3>
-  <p>${practicedDays()} dagen geoefend · nog ${daysLeft()} dagen tot de toets (26 januari).</p>
+  <p>${practicedDays()} dagen geoefend · nog ${daysLeft()} dagen tot de toets (26 en 27 januari, 's ochtends).</p>
+  <div class="scroll"><table class="ptable"><thead><tr><th>Dag</th><th>Plan</th><th class="num">Opgaven</th><th class="num">Minuten (±)</th></tr></thead><tbody>${weekRows().map(w => `<tr><td>${shortDay(w.n)}${w.today ? ' (vandaag)' : ''}</td><td>${!w.used ? '–' : w.isInsta ? `instaptoets ${w.insta}/3` : `${w.pd}/${w.pn} af${w.ok ? ' ✓' : ''}${exText(w) ? ' ' + exText(w) : ''}`}</td><td class="num">${w.used ? w.q : '–'}</td><td class="num">${w.used ? w.min : '–'}</td></tr>`).join('')}</tbody></table></div>
+  <p class="note">Hoofdmaat is ‘plan gehaald’: alle onderdelen van het plan van die dag af (✓). Een ronde is ongeveer ${OPG_PER_RONDE} opgaven. De minuten tellen de tijd in rondes, toetsen en uitleg; pauzes van meer dan 5 minuten en tijd in andere apps tellen niet mee.</p>
   <div class="scroll"><table class="ptable"><thead><tr><th>Vak</th><th class="num">Vragen geoefend</th><th class="num">Goed vastgezet (bakje 4–5)</th><th class="num">Vragen beschikbaar</th></tr></thead><tbody>${boxes}</tbody></table></div>
   <p class="note">Naast deze vragen maakt de app eindeloos veel kale sommen en werkwoordvragen.</p>
   ${ladder ? `<h3 style="margin-top:24px">Rekenen: kale sommen of verhaaltjes</h3><div class="scroll"><table class="ptable"><thead><tr><th>Onderwerp</th><th>Fase</th></tr></thead><tbody>${ladder}</tbody></table></div>` : ''}
+  ${citoSection()}
+  ${errSection()}
   <h3 style="margin-top:24px">Onderwerpen</h3>
   <div class="scroll"><table class="ptable"><thead><tr><th>Vak</th><th>Onderwerp</th><th>Status</th><th class="num">Score</th><th>Bron</th></tr></thead><tbody>
-  ${rows.map(x => `<tr><td>${DOMS[x.d].name}</td><td>${x.name}</td><td><span class="dot ${x.st}"></span>${x.st === 'g' ? 'beheerst' : x.st === 'o' ? 'wankel' : 'oefenen'}</td><td class="num">${pct(x.pct)}</td><td>${x.src === 'oefenen' ? 'laatste oefenvragen' : 'toetsen'}</td></tr>`).join('') || '<tr><td colspan="5">Nog geen gegevens.</td></tr>'}
+  ${rows.map(x => `<tr><td>${DOMS[x.d].name}</td><td>${x.name}</td><td><span class="dot ${x.st}"></span>${x.st === 'g' ? 'beheerst' : x.st === 'o' ? 'wankel' : 'oefenen'}</td><td class="num">${pct(x.pct)}</td><td>${x.src === 'oefenen' ? 'laatste oefenvragen' : x.src === 'oefenen+meting' ? 'oefenvragen + laatste meting' : 'toetsen'}</td></tr>`).join('') || '<tr><td colspan="5">Nog geen gegevens.</td></tr>'}
   </tbody></table></div>
   ${pairInfo.length ? `<h3 style="margin-top:24px">Instaptoets: kale som of verhaaltjessom?</h3><div class="scroll"><table class="ptable"><thead><tr><th>Onderwerp</th><th>Kaal</th><th>Verhaal</th><th>Wat betekent dit?</th></tr></thead><tbody>${pairInfo.map(p => `<tr><td>${p.name}</td><td>${p.k ? '✅' : '❌'}</td><td>${p.c ? '✅' : '❌'}</td><td>${p.advice}</td></tr>`).join('')}</tbody></table></div>` : ''}
-  <p style="margin-top:20px"><button class="pri" id="copy">Kopieer samenvatting</button></p>
+  <h3 style="margin-top:24px">Samenvatting delen</h3>
+  <p class="note">Stuur eens per week een samenvatting naar wie meekijkt op afstand: of Elif haar plan haalde (met opgaven en minuten), de stand per vak en wat er sinds de vorige keer veranderd is.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">${navigator.share ? '<button class="pri" id="share">Stuur samenvatting</button>' : ''}<button class="${navigator.share ? 'ghost' : 'pri'}" id="copy">Kopieer samenvatting</button></div>
   <h3 style="margin-top:28px">Beheer</h3>
   <p class="note">Deze knoppen staan alleen hier, achter de pincode.</p>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button class="ghost" data-pinchange="1">Pincode wijzigen</button><button class="ghost" data-reset="1">Opnieuw beginnen (alles wissen)</button></div></section></div>`;
-  document.getElementById('copy').addEventListener('click', async () => {
+  const sh = document.getElementById('share');
+  if(sh) sh.addEventListener('click', async () => {
     const txt = summaryText(rows, focus);
+    try{await navigator.share({title:'Doorstroomtrainer', text:txt}); markShared();}
+    catch(e){if(e && e.name !== 'AbortError') modal(`<h3>Kopieer deze tekst</h3><textarea readonly>${esc(txt)}</textarea><div class="r"><button class="pri" data-close>Sluiten</button></div>`);}
+  });
+  document.getElementById('copy').addEventListener('click', async () => {
+    const txt = summaryText(rows, focus); markShared();
     try{await navigator.clipboard.writeText(txt); modal('<h3>Gekopieerd</h3><p>Plak de samenvatting in een bericht of mail.</p><div class="r"><button class="pri" data-close>OK</button></div>');}
     catch(e){modal(`<h3>Kopieer deze tekst</h3><textarea readonly>${esc(txt)}</textarea><div class="r"><button class="pri" data-close>Sluiten</button></div>`);}
   });
@@ -1647,19 +3184,66 @@ function pairs(){
   }
   return out;
 }
+/* Weekoverzicht: per dag plan gehaald?, onderdelen af, opgaven en (ongeveer) minuten. */
+const OPG_PER_RONDE = 20;
+function weekRows(t = TODAY()){
+  return Array.from({length:7}, (_, i) => t - 6 + i).map(n => {
+    const h = (S.hist || {})[n] || {pn:0, pd:0, q:0, insta:0}, min = Math.round((S.sec[n] || 0) / 60);
+    const isInsta = h.pn === 0 && h.insta > 0;
+    const ok = h.pn > 0 ? h.pd >= h.pn : isInsta;
+    const used = h.q > 0 || min > 0 || h.pd > 0 || h.insta > 0;
+    return {n, ...h, min, ok, used, isInsta, today: n === t};
+  });
+}
+const EXN = {dag:['ronde', 'rondes'], dictee:['dictee', 'dictees'], kaal:['rijtje kale sommen', 'rijtjes kale sommen']};
+const exText = w => Object.entries(w.ex || {}).map(([k, n]) => `+ ${n} extra${k === 'dag' ? (n === 1 ? ' ronde' : ' rondes') : ' ' + EXN[k][n === 1 ? 0 : 1]}`).join(' ');
+const weekLine = w => !w.used ? '–' : `${w.isInsta ? `instaptoets (${w.insta} van 3 delen)` : `${w.pd}/${w.pn} onderdelen${w.ok ? ' ✓' : ''}${exText(w) ? ' ' + exText(w) : ''}`} · ${w.q} ${w.q === 1 ? 'opgave' : 'opgaven'} · ±${w.min} min`;
+/* Samenvatting voor wie op afstand meekijkt. S.sumHist bewaart per deeldag de doelbalken,
+   zodat de volgende samenvatting kan laten zien wat er veranderd is. */
+const plain = h => h.replace(/<[^>]+>/g, '');
+const shortDay = n => new Date(n * 864e5 + 12 * 3600e3).toLocaleDateString('nl-NL', {weekday:'short', day:'numeric', month:'short', timeZone:'UTC'});
+function markShared(){
+  const t = TODAY(), m = {};
+  for(const d of Object.keys(DOMS)){const v = domMeter(d); if(v !== null) m[d] = v;}
+  S.sumHist = (S.sumHist || []).filter(x => x.t !== t).concat([{t, m}]).slice(-20); save();
+}
 function summaryText(rows, focus){
-  const lines = [`Doorstroomtrainer${S.name ? ' · ' + S.name : ''}`, `Doel: ${ROUTES[S.route].name}`, `Dagen geoefend: ${practicedDays()} · nog ${daysLeft()} dagen tot de toets`, ''];
+  const t = TODAY(), adv = advice();
+  const prev = (S.sumHist || []).filter(x => x.t < t).pop();
+  const lines = [`Doorstroomtrainer${S.name ? ' · ' + S.name : ''} · ${dayDate(t)}`, `Doel: ${ROUTES[S.route].name} · nog ${daysLeft()} dagen tot de toets (26 en 27 januari)`, ''];
+  const week = weekRows(t), act = week.filter(w => w.used), hit = week.filter(w => w.ok).length;
+  lines.push(`Afgelopen 7 dagen: plan gehaald op ${hit} van 7 dagen (doel: minstens 5), geoefend op ${act.length} dagen.`);
+  if(adv) lines.push(`Advies: ${blocksText(adv.total)} per dag, ongeveer ${Math.round(adv.total / 15 * OPG_PER_RONDE / 5) * 5} opgaven.`);
+  week.forEach(w => lines.push(`${shortDay(w.n)}${w.today ? ' (vandaag)' : ''}: ${weekLine(w)}`));
+  lines.push(`Totaal: ${practicedDays()} dagen geoefend sinds de start.`, '');
+  if(adv) lines.push(`Advies oefentijd nu: ${adv.total} minuten per dag (${adviceLine(adv)})`, '');
+  lines.push(`Op weg naar ${ROUTES[S.route].name} (100% = doel gehaald):`);
+  for(const [d, D] of Object.entries(DOMS)){
+    const m = domMeter(d), was = prev && prev.m[d] !== undefined ? prev.m[d] : null;
+    const diff = m !== null && was !== null ? Math.round((m - was) * 100) : null;
+    lines.push(`- ${D.name}: ${m === null ? 'instaptoets nog niet af' : pct(m) + (diff !== null ? ` (${diff >= 0 ? '+' : ''}${diff} sinds ${shortDay(prev.t)})` : '')}`);
+  }
+  lines.push('', 'Instaptoets:');
   for(const [d, D] of Object.entries(DOMS)){
     const est = domEstimate(d), n = byDom(d).length, ok = byDom(d).filter(q => S.ans[q.id]?.ok).length;
-    lines.push(`${D.name}: ${est ? est.label + ` (instaptoets ${ok}/${n})` : 'instaptoets nog niet af'}`);
+    lines.push(`- ${D.name}: ${est ? est.label + ` (${ok}/${n} goed)` : 'nog niet af'}`);
   }
+  lines.push('', 'Metingen:');
   for(const [set, C] of Object.entries(CITO_SETS)){
     const parts = Object.entries(DOMS).filter(([d]) => S.citoChecked[set + '-' + d]).map(([d, D]) => {const it = CQ.filter(c => c.set === set && c.d === d); return `${D.name} ${it.filter(c => S.ans[c.id]?.ok).length}/${it.length}`;});
-    if(parts.length) lines.push(`${C.name}: ${parts.join(', ')}`);
+    const todo = 3 - parts.length;
+    let st = parts.join(', ');
+    if(todo) st += `${st ? '; ' : ''}${todo === 3 ? 'nog niet gemaakt' : `nog ${todo} ${todo === 1 ? 'vak' : 'vakken'} te gaan`}${set === 'vo' && t <= VO_DEADLINE ? `, uiterlijk ${dayDate(VO_DEADLINE)}` : !isOpen(set) ? ', ' + plain(openText(set)) : ''}`;
+    lines.push(`- ${C.name}: ${st}`);
   }
-  lines.push('', 'Aandachtspunten:');
+  lines.push(...errSummaryLines());
+  lines.push('', 'Aandachtspunten (zwakste onderwerpen):');
   focus.forEach(x => lines.push(`- ${x.name} (${DOMS[x.d].name}, ${pct(x.pct)})`));
   if(!focus.length) lines.push('- geen zwakke onderwerpen voor dit doel');
+  const notes = [];
+  if(S.pinReset && (!prev || dayNum(new Date(S.pinReset)) >= prev.t)) notes.push(`De pincode is op ${dayDate(dayNum(new Date(S.pinReset)))} opnieuw ingesteld.`);
+  if(adv && hit < 5 && Object.keys(DOMS).every(d => S.done[d])) notes.push(`Plan maar ${hit} van de 7 dagen gehaald.`);
+  if(notes.length) lines.push('', 'Let op:', ...notes.map(x => '- ' + x));
   return lines.join('\n');
 }
 function review(){
@@ -1672,7 +3256,7 @@ function review(){
     const qt = q.q ? q.q.replace(/<table[\s\S]*?<\/table>/g, ' (tabel) ') : 'Dictee: ' + esc(q.s);
     return `<div class="rv"><div class="note">${TOPICS[d][q.t]}${q.x ? ' · ' + esc(TEXTS[q.x].title.split(' · ')[0]) : ''}</div><div>${qt}</div>
     <div class="res ${a.ok ? 'ok' : 'no'}">${a.ok ? '✓ Goed' : '✗ ' + (a.idk ? 'Weet ik niet' : 'Jouw antwoord: ' + esc(yours))}</div>
-    ${a.ok ? '' : `<div>Goed antwoord: <b>${rightText(q)}</b></div>`}<div class="ex">${q.e}</div></div>`;
+    ${a.ok ? '' : `<div>Goed antwoord: <b>${rightText(q)}</b></div>`}<div class="ex">${q.e}</div>${!a.ok && ANIM.has(q) ? `<button class="ghost anbtn" data-anim="${q.id}">▶ Laat zien hoe</button>` : ''}</div>`;
   }).join('') || '<p>Nog geen antwoorden.</p>'}</section></div>`;
 }
 
@@ -1707,17 +3291,33 @@ function askParent(){
   document.getElementById('pinok').addEventListener('click', go);
   inp.addEventListener('keydown', e => {if(e.key === 'Enter') go();});
   inp.addEventListener('input', () => {if(inp.value.length === 4) go();});
-  document.getElementById('pinforgot').addEventListener('click', () => modal(`<h3>Pincode vergeten?</h3><p>De pincode kan alleen weg door de app helemaal opnieuw te beginnen. Dan worden <b>alle antwoorden en oefenresultaten gewist</b>. Dit kun je niet ongedaan maken.</p><div class="r"><button class="ghost" data-close>Annuleren</button><button class="pri" data-confirm-reset="nopin">Alles wissen</button></div>`));
+  document.getElementById('pinforgot').addEventListener('click', () => {
+    modal(`<h3>Pincode vergeten?</h3><p>Je kunt een nieuwe pincode instellen. <b>Elifs antwoorden en oefenresultaten blijven gewoon bewaard.</b></p><p class="note">In de ouderweergave staat daarna op welke dag de pincode opnieuw is ingesteld. Zo zien jullie of iemand anders dat heeft gedaan.</p><div class="r"><button class="ghost" data-close>Annuleren</button><button class="pri" id="pinnew">Nieuwe pincode instellen</button></div>`);
+    document.getElementById('pinnew').addEventListener('click', () => {S.pin = null; S.pinReset = Date.now(); save(); setPinModal(false);});
+  });
 }
+document.addEventListener('click', e => {
+  const anb = e.target.closest('[data-anim]');
+  if(anb){const aq = byId[anb.dataset.anim] || CQ.find(c => c.id === anb.dataset.anim); if(aq) ANIM.open(aq);}
+});
 modalEl.addEventListener('click', e => {
   if(e.target.closest('[data-close]') || e.target.classList.contains('modal')) modalEl.innerHTML = '';
   const cr = e.target.closest('[data-confirm-reset]');
   if(cr){const k = S.kleur, n = S.name, pin = cr.dataset.confirmReset === 'nopin' ? null : S.pin; S = fresh(); S.kleur = k; S.name = n; S.pin = pin; save(); modalEl.innerHTML = ''; view = {v:'home'}; render();}
 });
+function startPart(d){
+  const D = DOMS[d], go = () => {modalEl.innerHTML = ''; view = {v:'test', d}; render(); window.scrollTo(0, 0);};
+  if(S.done[d] || byDom(d).some(q => S.ans[q.id])) return go();
+  modal(`<h3>Deel ${D.name}</h3><p>Dit deel duurt ongeveer <b>${D.min} minuten</b>. Maak het <b>in één keer af</b>, net als een echte toets.</p>
+  <ul><li>Zoek een rustig plekje.</li><li>Pak kladpapier en een pen.</li><li>Gokken hoeft niet: kies gerust <b>Weet ik niet</b>.</li></ul>
+  <div class="r"><button class="ghost" data-close>Nu niet</button><button class="pri" id="gopart">Ik ben er klaar voor</button></div>`);
+  document.getElementById('gopart').addEventListener('click', go);
+  document.getElementById('gopart').focus();
+}
 function render(){
   document.documentElement.dataset.kleur = S.kleur;
   if(!S.welcomed && view.v !== 'welcome') view = {v:'welcome', step:1};
-  ({welcome, profile, home, test, partdone, practice, practicedone, results, review, cito, parent})[view.v]();
+  ({welcome, profile, home, test, partdone, practice, practicedone, results, review, cito, citoadv, parent})[view.v]();
   document.body.classList.toggle('tabs', view.v !== 'welcome');
   if(view.v !== 'welcome') app.insertAdjacentHTML('beforeend', tabbar());
 }
@@ -1725,20 +3325,28 @@ app.addEventListener('click', e => {
   const b = e.target.closest('button');
   if(!b) return;
   const top = () => window.scrollTo(0, 0);
+  if(b.dataset.go && view.v === 'test' && !S.done[view.d]){
+    const to = b.dataset.go;
+    modal(`<h3>Je bent nog bezig</h3><p>Probeer deel ${DOMS[view.d].name} in één keer af te maken. Dan weet Pip het best wat je al kunt.</p>
+    <div class="r"><button class="ghost" id="stopnow">Toch stoppen</button><button class="pri" data-close>Verder maken</button></div>`);
+    document.getElementById('stopnow').addEventListener('click', () => {modalEl.innerHTML = ''; if(to === 'parent') askParent(); else {view = {v:to}; render(); top();}});
+    return;
+  }
   if(b.dataset.go === 'parent') askParent();
   else if(b.dataset.pinchange) setPinModal(true);
   else if(b.dataset.go){view = {v:b.dataset.go}; render(); top();}
   else if(b.dataset.step){view = {v:'welcome', step:Number(b.dataset.step)}; render(); top();}
-  else if(b.dataset.welcome){S.welcomed = true; save(); view = b.dataset.welcome === 'later' ? {v:'home'} : {v:'test', d:b.dataset.welcome}; render(); top();}
+  else if(b.dataset.welcome){S.welcomed = true; save(); view = {v:'home'}; render(); top(); if(b.dataset.welcome !== 'later') startPart(b.dataset.welcome);}
   else if(b.dataset.route){S.route = b.dataset.route; save(); render();}
   else if(b.dataset.kleur){S.kleur = b.dataset.kleur; save(); render();}
-  else if(b.dataset.start){view = {v:'test', d:b.dataset.start}; render(); top();}
+  else if(b.dataset.start){const d = b.dataset.start; if(S.done[d]){const k = byDom(d).findIndex(q => !S.ans[q.id]); if(k >= 0) S.pos[d] = k;} startPart(d);}
   else if(b.dataset.review){view = {v:'review', d:b.dataset.review}; render(); top();}
   else if(b.dataset.practice){if(!S.sess) S.sess = buildSession(); save(); view = {v:'practice'}; render(); top();}
   else if(b.dataset.kaal){side = buildSession({kaal:b.dataset.kaal}); view = {v:'practice', side:true}; render(); top();}
   else if(b.dataset.dictee){side = buildSession({dictee:true}); view = {v:'practice', side:true}; render(); top();}
   else if(b.dataset.rt){const tq = app.querySelector('.tq'); if(tq){tq.dataset.rt = b.dataset.rt; syncTabs(); top(); if(b.dataset.rt === 'vraag' && !isNarrow()) document.getElementById('open')?.focus();}}
   else if(b.dataset.cito){const [set, d] = b.dataset.cito.split(':'); view = {v:'cito', set, d}; render(); top();}
+  else if(b.dataset.citoadv){view = {v:'citoadv', set:b.dataset.citoadv}; render(); top();}
   else if(b.dataset.unlock){S.unlock[b.dataset.unlock] = true; save(); render();}
   else if(b.dataset.lock){delete S.unlock[b.dataset.lock]; save(); render();}
   else if(b.dataset.cn && b.dataset.val){S.cito[view.set][view.d][b.dataset.cn] = b.dataset.val; save(); b.parentElement.querySelectorAll('.bub-btn').forEach(x => {const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on);});}
