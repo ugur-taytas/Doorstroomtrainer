@@ -374,6 +374,35 @@ svg.anv .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation
 .errtab .sub{display:block;font-size:12px;color:var(--soft)}
 section h4{margin:16px 0 6px}
 .meting .link{padding:0 0 4px;min-height:0;font-size:14px}
+/* ouderweergave: tabbladen */
+.ptabs{display:flex;gap:6px;overflow-x:auto;padding:4px;margin:14px 0 4px;background:var(--panel);border-radius:999px;position:sticky;top:0;z-index:3;scrollbar-width:none}
+.ptabs::-webkit-scrollbar{display:none}
+.ptabs button{flex:1 0 auto;border:0;min-height:40px;padding:6px 14px;background:none;color:var(--soft);white-space:nowrap}
+.ptabs button.on{background:var(--bg);color:var(--deep);box-shadow:0 0 0 2.5px var(--acc)}
+.pv .ptab{display:none}
+.pv.pt-stand .ptab[data-pt=stand],.pv.pt-oefenen .ptab[data-pt=oefenen],.pv.pt-fouten .ptab[data-pt=fouten],.pv.pt-metingen .ptab[data-pt=metingen],.pv.pt-beheer .ptab[data-pt=beheer]{display:block}
+/* fouten: kaartjes */
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.kpi{background:var(--tint);border-radius:16px;padding:12px 14px}
+.kpi b{display:block;font-size:26px;color:var(--deep);line-height:1.1}
+.kpi b.sm{font-size:16px;line-height:1.3}
+.kpi span{font-size:13px;color:var(--soft)}
+.etop{list-style:none;padding:0;margin:8px 0}
+.etop li{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:4px 10px;align-items:center;margin:8px 0}
+.etop .nm{font-weight:700}.etop .nm small{font-weight:400;color:var(--soft)}
+.etop .cnt{text-align:right;font-weight:700;color:var(--deep)}
+.etop .bar{grid-column:1/-1;height:8px;margin:0}
+.efil{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.efil button{min-height:34px;padding:4px 12px;font-size:14px;border-width:2px;border-color:var(--line);color:var(--ink)}
+.efil button.on{border-color:var(--acc);color:var(--deep);background:var(--tint)}
+.ecards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.ecard{border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px}
+.ecard .meta{font-size:12px;color:var(--soft);margin-bottom:4px}
+.ecard .vq{margin-bottom:6px}
+.ecard .an{display:flex;gap:6px 12px;flex-wrap:wrap}
+.ecard .no{color:var(--bad)}.ecard .yes{color:var(--ok)}
+.ecard .dk{display:inline-block;margin-top:6px;font-size:12px;background:light-dark(#fff6db,#2b2410);border-radius:999px;padding:2px 9px}
+@media(max-width:520px){.kpis{grid-template-columns:minmax(0,1fr)}.kpi{display:flex;align-items:baseline;gap:10px}.kpi b{font-size:22px}}
 </style>
 </head>
 <body>
@@ -2248,25 +2277,37 @@ function citoadv(){
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">${nextBtn('pri')}<button class="ghost" data-go="home">Naar vandaag</button></div></section></div>`;
 }
 
-/* Ouderweergave: fouten per onderwerp en de analyse van de metingen */
+/* Ouderweergave, tabblad Fouten: drie kerngetallen, top 5 onderwerpen, denkfouten en de laatste fouten als kaartjes */
+const topicName = (d, t) => (TOPICS[d] || {})[t] || t;
 function errSection(){
-  const all = S.err || [], wk = errWeek();
-  if(!all.length) return `<h3 style="margin-top:24px">Fouten</h3><p class="note">Nog geen fouten bijgehouden.</p>`;
+  const all = S.err || [], prac = all.filter(e => !/^cito/.test(e.src)), wk = errWeek().filter(e => !/^cito/.test(e.src));
+  if(!all.length) return `<h3 style="margin-top:20px">Fouten</h3><p class="note">Nog geen fouten bijgehouden.</p>`;
+  const fixPct = prac.length ? Math.round(prac.filter(e => e.fix).length / prac.length * 100) : null;
+  const kw = errKinds(wk), ka = errKinds(all), topK = kw[0] || ka[0];
+  const useWk = wk.length > 0, top = errTopTopics(useWk ? wk : prac.length ? prac : all, 5), max = Math.max(1, ...top.map(x => x.c));
   const m = {};
   for(const e of all){const k = e.d + '.' + e.tp; const x = m[k] = m[k] || {d:e.d, t:e.tp, all:0, wk:0, fix:0}; x.all++; if(wk.includes(e)) x.wk++; if(e.fix) x.fix++;}
   const rows = Object.values(m).sort((a, b) => b.wk - a.wk || b.all - a.all);
-  const kinds = errKinds(all), kw = errKinds(wk);
-  const recent = all.slice(-20).reverse();
-  return `<h3 style="margin-top:24px">Fouten</h3>
-  <p class="note">Elke fout wordt bewaard: bij het oefenen, de instaptoets en de metingen. ‘Later goed’ betekent dat Elif dezelfde vraag daarna wel goed had.</p>
-  <div class="scroll"><table class="ptable"><thead><tr><th>Vak</th><th>Onderwerp</th><th class="num">Deze week</th><th class="num">Totaal</th><th class="num">Later goed</th></tr></thead><tbody>
-  ${rows.map(x => `<tr><td>${DOMS[x.d].name}</td><td>${(TOPICS[x.d] || {})[x.t] || x.t}</td><td class="num">${x.wk}</td><td class="num">${x.all}</td><td class="num">${x.fix}</td></tr>`).join('')}</tbody></table></div>
-  ${kinds.length ? `<h3 style="margin-top:18px">Herkende denkfouten bij rekenen</h3><div class="scroll"><table class="ptable"><thead><tr><th>Soort fout</th><th class="num">Deze week</th><th class="num">Totaal</th></tr></thead><tbody>
-  ${kinds.map(x => `<tr><td>${x.name}</td><td class="num">${(kw.find(y => y.k === x.k) || {c:0}).c}</td><td class="num">${x.c}</td></tr>`).join('')}</tbody></table></div>
-  <p class="note">Pip herkent een denkfout als Elifs antwoord precies uitkomt op een veelgemaakte vergissing, zoals de verkeerde bewerking of een komma op de verkeerde plek. Niet elke fout is te herkennen.</p>` : ''}
-  <details style="margin-top:12px"><summary><b>Laatste ${recent.length} fouten bekijken</b></summary>
-  <div class="scroll"><table class="ptable errtab"><thead><tr><th>Datum</th><th>Waar</th><th>Vraag</th><th>Elif</th><th>Goed</th><th>Later goed?</th></tr></thead><tbody>
-  ${recent.map(e => `<tr><td>${shortDay(dayNum(new Date(e.t)))}</td><td>${SRC[e.src] || e.src}<span class="sub">${DOMS[e.d].name} · ${(TOPICS[e.d] || {})[e.tp] || e.tp}</span></td><td>${esc(errQText(e).slice(0, 140))}</td><td>${e.idk ? '<i>Weet ik niet</i>' : esc(e.g || '')}${e.k ? `<span class="sub">${ERRK[e.k]}</span>` : ''}</td><td>${esc(errRight(e))}</td><td>${e.fix ? '✓' : /^cito/.test(e.src) ? '' : '–'}</td></tr>`).join('')}</tbody></table></div></details>`;
+  const recent = all.slice(-24).reverse();
+  const doms = [...new Set(recent.map(e => e.d))];
+  return `<div class="kpis">
+    <div class="kpi"><b>${wk.length}</b><span>fouten deze week bij het oefenen</span></div>
+    <div class="kpi"><b>${fixPct === null ? '–' : fixPct + '%'}</b><span>later toch goed</span></div>
+    <div class="kpi"><b class="sm">${topK ? topK.name : '–'}</b><span>meest herkende denkfout${topK ? ` (${topK.c}×)` : ''}</span></div></div>
+  <h3>Meeste fouten ${useWk ? 'deze week' : '(totaal)'}</h3>
+  <ul class="etop">${top.map(x => `<li><span class="nm">${x.name} <small>${DOMS[x.d].name}</small></span><span class="cnt">${x.c}</span><div class="bar" aria-hidden="true" style="--c:${DOMS[x.d].c}"><i style="width:${x.c / max * 100}%"></i></div></li>`).join('')}</ul>
+  <details><summary>Alle onderwerpen (${rows.length})</summary>
+  <div class="scroll"><table class="ptable"><thead><tr><th>Onderwerp</th><th class="num">Week</th><th class="num">Totaal</th><th class="num">Later goed</th></tr></thead><tbody>
+  ${rows.map(x => `<tr><td>${topicName(x.d, x.t)}<span class="sub">${DOMS[x.d].name}</span></td><td class="num">${x.wk}</td><td class="num">${x.all}</td><td class="num">${x.fix}</td></tr>`).join('')}</tbody></table></div></details>
+  ${ka.length ? `<details><summary>Herkende denkfouten bij rekenen</summary><div class="chips">${ka.map(x => `<span class="chip">${x.name}: ${x.c}×${(kw.find(y => y.k === x.k) || {}).c ? ` (week ${(kw.find(y => y.k === x.k)).c})` : ''}</span>`).join('')}</div>
+  <p class="note">Pip herkent een denkfout als Elifs antwoord precies uitkomt op een veelgemaakte vergissing. Niet elke fout is te herkennen.</p></details>` : ''}
+  <h3 style="margin-top:20px">Laatste fouten</h3>
+  <div class="efouten">${doms.length > 1 ? `<div class="efil"><button class="on" data-ef="all">Alle</button>${doms.map(d => `<button data-ef="${d}">${DOMS[d].name}</button>`).join('')}</div>` : ''}
+  <div class="ecards">${recent.map(e => `<div class="ecard" data-d="${e.d}"><div class="meta">${shortDay(dayNum(new Date(e.t)))} · ${SRC[e.src] || e.src} · ${topicName(e.d, e.tp)}</div>
+    <div class="vq">${esc(errQText(e).slice(0, 150))}</div>
+    <div class="an"><span class="no">✗ ${e.idk ? 'Weet ik niet' : esc(e.g || '')}</span><span>Goed: <b>${esc(errRight(e))}</b></span>${e.fix ? '<span class="yes">✓ later goed</span>' : ''}</div>
+    ${e.k ? `<span class="dk">${ERRK[e.k]}</span>` : ''}</div>`).join('')}</div></div>
+  <p class="note">Elke fout wordt bewaard: bij het oefenen, de instaptoets en de metingen. ‘Later goed’: Elif had dezelfde vraag daarna wel goed.</p>`;
 }
 function citoSection(){
   const sets = Object.keys(CITO_SETS).filter(set => Object.keys(DOMS).some(d => S.citoChecked[set + '-' + d]));
@@ -2306,6 +2347,161 @@ function errSummaryLines(){
     for(const [d, D] of Object.entries(DOMS)){const a = citoScore('vo', d), b = citoScore('vt', d); lines.push(`- ${D.name}: ${pct(a.ok / a.n)} → ${pct(b.ok / b.n)}`);}
   }
   return lines;
+}
+
+/* ---------- SAMENVATTING ALS PDF ----------
+   De samenvatting wordt op A4-pagina's getekend (canvas, 150 dpi) en als PDF met één afbeelding per pagina
+   verpakt. Zo werkt het zonder internet en zonder extra bibliotheek, en ziet het er op elk apparaat hetzelfde uit. */
+const PDF_W = 1240, PDF_H = 1754, PDF_M = 84;
+const DOMC = {rek:'#1f6fd6', lez:'#178a48', taal:'#d97a00'};
+function drawSummary(rows, focus){
+  const acc = THEMES[S.kleur] || '#7048e8', ink = '#1e1b2e', soft = '#625d76', line = '#e4e0ef', tint = '#f3efff';
+  const FONT = 'system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+  const pages = []; let c, x, y = 0;
+  const newPage = () => {c = document.createElement('canvas'); c.width = PDF_W; c.height = PDF_H; x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, PDF_W, PDF_H); x.textBaseline = 'alphabetic'; pages.push(c); y = PDF_M;};
+  const need = h => {if(y + h > PDF_H - PDF_M - 30) newPage();};
+  const font = (s, w = 400) => {x.font = `${w} ${s}px ${FONT}`;};
+  const rr = (X, Y, w, h, r, fill, stroke) => {
+    x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath();
+    if(fill){x.fillStyle = fill; x.fill();} if(stroke){x.strokeStyle = stroke; x.lineWidth = 3; x.stroke();}
+  };
+  const wrap = (t, maxW) => {const out = []; for(const para of String(t).split('\n')){let ln = ''; for(const w of para.split(' ')){const tl = ln ? ln + ' ' + w : w; if(x.measureText(tl).width > maxW && ln){out.push(ln); ln = w;} else ln = tl;} out.push(ln);} return out;};
+  const text = (t, o = {}) => {
+    const size = o.size || 25, lh = size * (o.lh || 1.42), ind = o.ind || 0;
+    font(size, o.w || 400); const ls = wrap(t, PDF_W - 2 * PDF_M - ind);
+    for(const l of ls){need(lh); font(size, o.w || 400); x.fillStyle = o.color || ink; x.fillText(l, PDF_M + ind, y + size); y += lh;}
+  };
+  const bullet = (t, o = {}) => {need(36); x.fillStyle = o.dot || acc; x.beginPath(); x.arc(PDF_M + 10, y + 17, 6, 0, 7); x.fill(); text(t, {...o, ind:30});};
+  const h2 = t => {need(110); y += 26; font(33, 800); x.fillStyle = acc; x.fillText(t, PDF_M, y + 33); y += 46; x.fillStyle = line; x.fillRect(PDF_M, y, PDF_W - 2 * PDF_M, 3); y += 20;};
+  const t = TODAY(), adv = advice(), week = weekRows(t), hit = week.filter(w => w.ok).length;
+  const prev = (S.sumHist || []).filter(h => h.t < t).pop();
+  newPage();
+  /* kop */
+  x.fillStyle = acc; x.fillRect(0, 0, PDF_W, 230);
+  x.fillStyle = 'rgba(255,255,255,.14)'; x.beginPath(); x.arc(PDF_W - 120, 40, 170, 0, 7); x.fill(); x.beginPath(); x.arc(PDF_W - 330, 230, 90, 0, 7); x.fill();
+  font(30, 600); x.fillStyle = 'rgba(255,255,255,.85)'; x.fillText('Doorstroomtrainer · weekoverzicht', PDF_M, 82);
+  font(58, 800); x.fillStyle = '#fff'; x.fillText(S.name || 'Elif', PDF_M, 150);
+  font(27, 400); x.fillText(`${dayDate(t)} · doel ${ROUTES[S.route].name} · nog ${daysLeft()} dagen tot de toets`, PDF_M, 198);
+  y = 270;
+  /* kerngetallen */
+  const wq = week.reduce((a, w) => a + (w.q || 0), 0), wm = week.reduce((a, w) => a + (w.min || 0), 0);
+  const kp = [[`${hit} van 7`, 'dagen plan gehaald (doel: 5)'], [String(wq), 'opgaven deze week'], [`± ${wm}`, 'minuten deze week'], [String(practicedDays()), 'dagen geoefend in totaal']];
+  const kw = (PDF_W - 2 * PDF_M - 3 * 18) / 4;
+  kp.forEach(([v, l], i) => {const X = PDF_M + i * (kw + 18); rr(X, y, kw, 150, 22, tint); font(46, 800); x.fillStyle = acc; x.fillText(v, X + 22, y + 66); font(21, 400); x.fillStyle = soft; wrap(l, kw - 40).forEach((s, k) => x.fillText(s, X + 22, y + 102 + k * 26));});
+  y += 172;
+  /* week-strip */
+  h2('Afgelopen 7 dagen');
+  const cw = (PDF_W - 2 * PDF_M - 6 * 12) / 7; need(190);
+  week.forEach((w, i) => {
+    const X = PDF_M + i * (cw + 12);
+    rr(X, y, cw, 180, 18, w.today ? tint : '#fff', w.ok ? '#178a48' : line);
+    font(21, 700); x.fillStyle = soft; x.textAlign = 'center'; x.fillText(shortDay(w.n).replace(/\s\S+$/, ''), X + cw / 2, y + 34);
+    x.beginPath(); x.arc(X + cw / 2, y + 82, 28, 0, 7); x.fillStyle = w.ok ? '#178a48' : w.used ? '#ffe2b8' : '#eeeaf6'; x.fill();
+    font(32, 800); x.fillStyle = w.ok ? '#fff' : w.used ? '#9a5c00' : '#b9b3c9'; x.fillText(w.ok ? '✓' : w.used ? (w.isInsta ? 'T' : `${w.pd}/${w.pn}`) : '–', X + cw / 2, y + 93);
+    font(19, 400); x.fillStyle = ink; x.fillText(w.used ? `${w.q} opg.` : '', X + cw / 2, y + 140); x.fillStyle = soft; x.fillText(w.used ? `± ${w.min} min` : '', X + cw / 2, y + 164);
+    x.textAlign = 'left';
+  });
+  y += 196;
+  text('✓ = alle onderdelen van het plan van die dag af · 2/3 = 2 van de 3 onderdelen af · T = instaptoets', {size:20, color:soft});
+  const extras = week.filter(w => exText(w)).map(w => `${shortDay(w.n)}: ${exText(w).replace(/^\+ /, '').replace(/ \+ /g, ', ')}`);
+  if(extras.length) text('Extra gedaan: ' + extras.join(' · '), {size:20, color:soft});
+  if(adv) text(`Advies nu: ${adv.total} minuten per dag, ${blocksText(adv.total)} (${adviceLine(adv)}).`, {size:23});
+  /* voortgang per vak */
+  h2(`Op weg naar ${ROUTES[S.route].name}`);
+  for(const [d, D] of Object.entries(DOMS)){
+    const m = domMeter(d), was = prev && prev.m[d] !== undefined ? prev.m[d] : null, diff = m !== null && was !== null ? Math.round((m - was) * 100) : null;
+    need(78); font(26, 700); x.fillStyle = ink; x.fillText(D.name, PDF_M, y + 30);
+    const bx = PDF_M + 260, bw = PDF_W - 2 * PDF_M - 260 - 230;
+    rr(bx, y + 8, bw, 28, 14, '#eeeaf6'); if(m) rr(bx, y + 8, Math.max(28, bw * Math.min(1, m)), 28, 14, DOMC[d] || acc);
+    font(26, 800); x.fillStyle = ink; x.fillText(m === null ? '–' : pct(m), bx + bw + 20, y + 32);
+    if(diff !== null){font(22, 700); x.fillStyle = diff >= 0 ? '#178a48' : '#d6336c'; x.fillText(`${diff >= 0 ? '+' : ''}${diff}`, bx + bw + 120, y + 32);}
+    y += 64;
+  }
+  text(`100% = doel gehaald.${prev ? ` Groen/rood getal: verschil met de vorige samenvatting (${shortDay(prev.t)}).` : ''}`, {size:20, color:soft});
+  /* instaptoets en metingen */
+  h2('Instaptoets en metingen');
+  for(const [d, D] of Object.entries(DOMS)){const est = domEstimate(d), n = byDom(d).length, ok = byDom(d).filter(q => S.ans[q.id]?.ok).length; bullet(`Instaptoets ${D.name.toLowerCase()}: ${est ? `${ok} van de ${n} goed (geschat niveau ${est.label})` : 'nog niet af'}`, {dot:DOMC[d]});}
+  for(const [set, C] of Object.entries(CITO_SETS)){
+    const parts = Object.entries(DOMS).filter(([d]) => S.citoChecked[set + '-' + d]).map(([d, D]) => {const s = citoScore(set, d); return `${D.name} ${s.ok}/${s.n}`;});
+    const todo = 3 - parts.length;
+    let st = parts.join(', ');
+    if(todo) st += `${st ? '; ' : ''}${todo === 3 ? 'nog niet gemaakt' : `nog ${todo} ${todo === 1 ? 'vak' : 'vakken'} te gaan`}${set === 'vo' && t <= VO_DEADLINE ? `, uiterlijk ${dayDate(VO_DEADLINE)}` : !isOpen(set) ? ', ' + plain(openText(set)) : ''}`;
+    bullet(`${C.name}: ${st}`);
+    if(setDone(set)){
+      const weak = citoWeak(set), kinds = errKinds(citoErrs(set)), ex = weak.filter(w => w.weak && lastSet(w.d) === set);
+      if(weak.length) text(`Meeste fouten: ${weak.slice(0, 3).map(w => `${w.name} (${w.wrong}×)`).join(', ')}.`, {ind:30, size:22, color:soft});
+      if(kinds.length) text(`Meest gemaakte soort fout bij rekenen: ${kinds[0].name} (${kinds[0].c}×).`, {ind:30, size:22, color:soft});
+      text(`In het plan: ${ex.length ? `extra oefenen met ${ex.map(w => w.name.toLowerCase()).join(', ')}${set === 'vo' ? ' tot de eindmeting' : ' tot de toets'}` : 'geen wijziging (geen onderwerp met 2 of meer fouten)'}.`, {ind:30, size:22, color:soft});
+    }
+  }
+  if(setDone('vo') && setDone('vt')){
+    text('Meting 1 → eindmeting: ' + Object.entries(DOMS).map(([d, D]) => {const a = citoScore('vo', d), b = citoScore('vt', d); return `${D.name} ${pct(a.ok / a.n)} → ${pct(b.ok / b.n)}`;}).join(' · '), {w:700, size:23});
+  }
+  /* fouten */
+  const wk = errWeek(t).filter(e => !/^cito/.test(e.src));
+  h2('Fouten deze week');
+  if(!wk.length) text('Geen fouten bij het oefenen deze week.', {color:soft});
+  else {
+    const top = errTopTopics(wk, 3), k = errKinds(wk), fixed = wk.filter(e => e.fix).length;
+    text(`${wk.length} fouten bij het oefenen, daarvan ${fixed} later toch goed.`);
+    top.forEach(e => bullet(`${e.name} (${DOMS[e.d].name}): ${e.c}×`, {dot:DOMC[e.d]}));
+    if(k.length) text(`Meest herkende denkfout bij rekenen: ${k[0].name} (${k[0].c}×).`, {size:23, color:soft});
+  }
+  /* aandachtspunten */
+  h2('Aandachtspunten');
+  if(focus.length) focus.forEach(f => bullet(`${f.name} (${DOMS[f.d].name}, ${pct(f.pct)})`, {dot:DOMC[f.d]}));
+  else text('Geen zwakke onderwerpen voor dit doel.', {color:soft});
+  const notes = [];
+  if(S.pinReset && (!prev || dayNum(new Date(S.pinReset)) >= prev.t)) notes.push(`De pincode is op ${dayDate(dayNum(new Date(S.pinReset)))} opnieuw ingesteld.`);
+  if(adv && hit < 5 && Object.keys(DOMS).every(d => S.done[d])) notes.push(`Plan maar ${hit} van de 7 dagen gehaald.`);
+  if(notes.length){h2('Let op'); notes.forEach(n => bullet(n, {dot:'#d6336c'}));}
+  /* voettekst */
+  pages.forEach((p, i) => {const g = p.getContext('2d'); g.font = `400 19px ${FONT}`; g.fillStyle = soft; g.fillText(`Doorstroomtrainer · ${S.name || 'Elif'} · ${dayDate(t)}`, PDF_M, PDF_H - 46); g.textAlign = 'right'; g.fillText(`pagina ${i + 1} van ${pages.length}`, PDF_W - PDF_M, PDF_H - 46); g.textAlign = 'left';});
+  return pages;
+}
+function pagesToPDF(pages){
+  const enc = s => new TextEncoder().encode(s);
+  const parts = [], offs = [];
+  let len = 0;
+  const add = b => {if(typeof b === 'string') b = enc(b); parts.push(b); len += b.length;};
+  const obj = (n, body) => {offs[n] = len; add(`${n} 0 obj\n`); body(); add('\nendobj\n');};
+  add('%PDF-1.4\n'); add(new Uint8Array([37, 226, 227, 207, 211, 10]));
+  const n = pages.length, kids = pages.map((_, i) => `${3 + i * 3} 0 R`).join(' ');
+  obj(1, () => add('<< /Type /Catalog /Pages 2 0 R >>'));
+  obj(2, () => add(`<< /Type /Pages /Kids [${kids}] /Count ${n} >>`));
+  const W = 595.28, H = 841.89;
+  pages.forEach((p, i) => {
+    const pg = 3 + i * 3, im = pg + 1, ct = pg + 2;
+    const b64 = p.toDataURL('image/jpeg', .9).split(',')[1], bin = atob(b64), jpg = new Uint8Array(bin.length);
+    for(let k = 0; k < bin.length; k++) jpg[k] = bin.charCodeAt(k);
+    obj(pg, () => add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im${i} ${im} 0 R >> >> /Contents ${ct} 0 R >>`));
+    obj(im, () => {add(`<< /Type /XObject /Subtype /Image /Width ${p.width} /Height ${p.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`); add(jpg); add('\nendstream');});
+    const cs = `q ${W} 0 0 ${H} 0 0 cm /Im${i} Do Q`;
+    obj(ct, () => add(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`));
+  });
+  const total = 3 + n * 3, xref = len;
+  let xr = `xref\n0 ${total}\n0000000000 65535 f \n`;
+  for(let k = 1; k < total; k++) xr += String(offs[k]).padStart(10, '0') + ' 00000 n \n';
+  add(xr + `trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  return new Blob(parts, {type:'application/pdf'});
+}
+const pdfName = () => {const d = new Date(); return `Samenvatting ${S.name || 'Elif'} ${d.getDate()}-${d.getMonth() + 1}-${d.getFullYear()}.pdf`;};
+async function sendSummaryPDF(rows, focus, share){
+  let blob;
+  try{blob = pagesToPDF(drawSummary(rows, focus));}
+  catch(e){modal(`<h3>PDF maken lukt niet</h3><p>Gebruik <b>Kopieer als tekst</b>.</p><div class="r"><button class="pri" data-close>OK</button></div>`); return;}
+  const name = pdfName(), file = new File([blob], name, {type:'application/pdf'});
+  if(share && navigator.canShare && navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file], title:'Doorstroomtrainer'}); markShared(); return;}
+    catch(e){if(e && e.name === 'AbortError') return;}
+  }
+  let framed = false; try{framed = window.self !== window.top;}catch(e){framed = true;}
+  if(framed){modal(`<h3>Open de app via GitHub Pages</h3><p>In deze weergave kan de app geen bestanden opslaan of delen. Open de Doorstroomtrainer via de GitHub Pages-link (of het icoon op het beginscherm) om de PDF te sturen. Hier kun je wel <b>Kopieer als tekst</b> gebruiken.</p><div class="r"><button class="pri" data-close>OK</button></div>`); return;}
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  markShared();
+  modal(`<h3>PDF opgeslagen</h3><p>De samenvatting staat in je downloads als <b>${esc(name)}</b>. Stuur hem als bijlage via WhatsApp of mail.${share ? ' (Direct delen kan niet op dit apparaat.)' : ''}</p><div class="r"><button class="pri" data-close>OK</button></div>`);
 }
 
 
@@ -3101,7 +3297,9 @@ function results(){
   ${domHTML}</section></div>`;
 }
 
+const PTABS = [['stand', 'Stand'], ['oefenen', 'Oefenen'], ['fouten', 'Fouten'], ['metingen', 'Metingen'], ['beheer', 'Delen en beheer']];
 function parent(){
+  const PT = PTABS.some(([k]) => k === view.tab) ? view.tab : 'stand';
   const r = S.route, R0 = ROUTES[r], rows = topicRows(r), focus = focusList(rows), pairInfo = pairs();
   const rulers = Object.entries(DOMS).map(([d, D]) => {
     const est = domEstimate(d), flag = R0.flag[d];
@@ -3124,48 +3322,51 @@ function parent(){
     return `<tr><td>${D.name}</td><td class="num">${its.length}</td><td class="num">${hiB}</td><td class="num">${POOL.filter(q => q.d === d).length}</td></tr>`;
   }).join('');
   const ladder = S.done.rek ? Object.keys(GEN).map(t => {const st = stage(t); return `<tr><td>${TOPICS.rek[t]}</td><td>${st.stage === 'kaal' ? `kale sommen, niveau ${st.lvl} van 3` : 'verhaaltjessommen'}</td></tr>`;}).join('') : '';
-  app.innerHTML = hero() + `<div class="wrap"><section style="margin-top:6px"><h2>Voor ouders en begeleiders · doel ${R0.name}</h2>
+  app.innerHTML = hero() + `<div class="wrap"><section style="margin-top:6px" class="pv pt-${PT}"><h2>Voor ouders en begeleiders · doel ${R0.name}</h2>
   <p>Hier staan de referentieniveaus en details. Elif ziet in haar eigen overzicht alleen sterren en voortgangsbalken.</p>
-  ${S.pinReset ? `<p class="note">De pincode is op <b>${dayDate(dayNum(new Date(S.pinReset)))}</b> opnieuw ingesteld via ‘Pincode vergeten?’. Was dat niet door jullie zelf? Kies dan hieronder een nieuwe pincode.</p>` : ''}
+  ${S.pinReset ? `<p class="note">De pincode is op <b>${dayDate(dayNum(new Date(S.pinReset)))}</b> opnieuw ingesteld via ‘Pincode vergeten?’. Was dat niet door jullie zelf? Kies dan onder <b>Delen en beheer</b> een nieuwe pincode.</p>` : ''}
+  <div class="ptabs" role="tablist">${PTABS.map(([k, lab]) => `<button role="tab" data-pt="${k}" class="${PT === k ? 'on' : ''}" aria-selected="${PT === k}">${lab}</button>`).join('')}</div>
+  <div class="ptab" data-pt="stand">
   <h3 style="margin-top:20px">Geschat niveau per vak (instaptoets)</h3>
   <div class="rulers">${rulers}</div>
   <p class="note">De rode streep is het doel voor ${R0.name}: lezen en taalverzorging 2F${r === 'gt' ? ', rekenen stevig 1F met een deel van 1S' : ', rekenen 1S'}. Het is een schatting op 20 tot 35 vragen per vak; het toetsadvies volgt uit de combinatie van de drie vakken.</p>
   ${(() => {const sp = Object.keys(DOMS).filter(d => S.done[d]).map(d => ({d, n: new Set(byDom(d).filter(q => S.ans[q.id]).map(q => dayNum(new Date(S.ans[q.id].t)))).size})).filter(x => x.n > 1);
     return sp.length ? `<p class="note">Let op: ${sp.map(x => `${DOMS[x.d].name.toLowerCase()} is over ${x.n} dagen verspreid gemaakt`).join(', ')}. Die schatting is daardoor iets minder betrouwbaar.</p>` : '';})()}
-  <h3 style="margin-top:24px">Metingen (Cito-voorbeeldmateriaal)</h3>
+  </div><div class="ptab" data-pt="metingen">
+  <h3 style="margin-top:20px">Metingen (Cito-voorbeeldmateriaal)</h3>
   <div class="scroll"><table class="ptable"><thead><tr><th>Meting</th>${Object.values(DOMS).map(D => `<th class="num">${D.name}</th>`).join('')}<th>Status</th></tr></thead><tbody>${citoRows}</tbody></table></div>
   <p class="note">De eindmeting deelt een deel van de opgaven met meting 1. Onder ‘nieuw’ staat de score op alleen de opgaven die Elif nog niet eerder zag; dat is de eerlijkste maat.</p>
+  ${citoSection()}
+  </div><div class="ptab" data-pt="stand">
   <h3 style="margin-top:24px">Advies oefentijd</h3>
   ${(() => {const a = advice(); if(!a) return '<p class="note">Komt na het eerste deel van de instaptoets.</p>';
     return `<p>Advies voor Elif: <b>${a.total} minuten per dag</b>, minstens 5 dagen per week, ${blocksText(a.total)}.${a.raised ? ` (Opgeteld kwam de vuistregel op ${a.raw} minuten; opgehoogd naar de ondergrens van ${ADV_MIN}, naar verhouding verdeeld over de vakken.)` : ''}${a.capped ? ` (Opgeteld ${a.raw} minuten; begrensd op ${ADV_MAX}. Langer dan 45 minuten per dag houdt een kind van groep 8 meestal niet vol. Er is veel in te halen, dus bespreek extra hulp met de leerkracht.)` : ''}${a.missing.length ? ` Nog zonder ${a.missing.map(d => DOMS[d].name.toLowerCase()).join(' en ')}: dat komt erbij zodra dat deel af is.` : ''}</p>
     <div class="scroll"><table class="ptable"><thead><tr><th>Vak</th><th class="num">Al bereikt van doel</th><th class="num">Minuten per dag</th></tr></thead><tbody>${a.per.map(x => `<tr><td>${DOMS[x.d].name}</td><td class="num">${pct(x.m)}</td><td class="num">${x.min}</td></tr>`).join('')}</tbody></table></div>
     <p class="note">Vuistregel: minder dan 15% van het doel af → 5 minuten onderhoud; 15–35% → 10; 35–60% → 15; meer → 20. Samen altijd minstens ${ADV_MIN} en hoogstens ${ADV_MAX} minuten per dag. Waarom: in onderzoek naar oefenapps (Khan Academy, i-Ready) zie je winst vanaf ongeveer 30–50 minuten per vak per week, en vaak oefenen telt zwaarder dan lang oefenen. Korte blokjes verspreid over de dag blijven beter hangen dan één lange sessie. Na de instaptoets telt de score per onderwerp; zodra Elif een onderwerp oefent, tellen haar laatste oefenvragen. Het advies daalt dus vanzelf als ze beter wordt. Het is een richtlijn, geen exacte berekening. De dagronde verdeelt rekenen en taal in dezelfde verhouding; vandaag geoefend: ongeveer ${minToday()} minuten.</p>`;})()}
-  <h3 style="margin-top:24px">Oefenen</h3>
+  </div><div class="ptab" data-pt="oefenen">
+  <h3 style="margin-top:20px">Oefenen</h3>
   <p>${practicedDays()} dagen geoefend · nog ${daysLeft()} dagen tot de toets (26 en 27 januari, 's ochtends).</p>
   <div class="scroll"><table class="ptable"><thead><tr><th>Dag</th><th>Plan</th><th class="num">Opgaven</th><th class="num">Minuten (±)</th></tr></thead><tbody>${weekRows().map(w => `<tr><td>${shortDay(w.n)}${w.today ? ' (vandaag)' : ''}</td><td>${!w.used ? '–' : w.isInsta ? `instaptoets ${w.insta}/3` : `${w.pd}/${w.pn} af${w.ok ? ' ✓' : ''}${exText(w) ? ' ' + exText(w) : ''}`}</td><td class="num">${w.used ? w.q : '–'}</td><td class="num">${w.used ? w.min : '–'}</td></tr>`).join('')}</tbody></table></div>
   <p class="note">Hoofdmaat is ‘plan gehaald’: alle onderdelen van het plan van die dag af (✓). Een ronde is ongeveer ${OPG_PER_RONDE} opgaven. De minuten tellen de tijd in rondes, toetsen en uitleg; pauzes van meer dan 5 minuten en tijd in andere apps tellen niet mee.</p>
   <div class="scroll"><table class="ptable"><thead><tr><th>Vak</th><th class="num">Vragen geoefend</th><th class="num">Goed vastgezet (bakje 4–5)</th><th class="num">Vragen beschikbaar</th></tr></thead><tbody>${boxes}</tbody></table></div>
   <p class="note">Naast deze vragen maakt de app eindeloos veel kale sommen en werkwoordvragen.</p>
   ${ladder ? `<h3 style="margin-top:24px">Rekenen: kale sommen of verhaaltjes</h3><div class="scroll"><table class="ptable"><thead><tr><th>Onderwerp</th><th>Fase</th></tr></thead><tbody>${ladder}</tbody></table></div>` : ''}
-  ${citoSection()}
-  ${errSection()}
+  </div><div class="ptab" data-pt="fouten">${errSection()}</div>
+  <div class="ptab" data-pt="stand">
   <h3 style="margin-top:24px">Onderwerpen</h3>
   <div class="scroll"><table class="ptable"><thead><tr><th>Vak</th><th>Onderwerp</th><th>Status</th><th class="num">Score</th><th>Bron</th></tr></thead><tbody>
   ${rows.map(x => `<tr><td>${DOMS[x.d].name}</td><td>${x.name}</td><td><span class="dot ${x.st}"></span>${x.st === 'g' ? 'beheerst' : x.st === 'o' ? 'wankel' : 'oefenen'}</td><td class="num">${pct(x.pct)}</td><td>${x.src === 'oefenen' ? 'laatste oefenvragen' : x.src === 'oefenen+meting' ? 'oefenvragen + laatste meting' : 'toetsen'}</td></tr>`).join('') || '<tr><td colspan="5">Nog geen gegevens.</td></tr>'}
   </tbody></table></div>
   ${pairInfo.length ? `<h3 style="margin-top:24px">Instaptoets: kale som of verhaaltjessom?</h3><div class="scroll"><table class="ptable"><thead><tr><th>Onderwerp</th><th>Kaal</th><th>Verhaal</th><th>Wat betekent dit?</th></tr></thead><tbody>${pairInfo.map(p => `<tr><td>${p.name}</td><td>${p.k ? '✅' : '❌'}</td><td>${p.c ? '✅' : '❌'}</td><td>${p.advice}</td></tr>`).join('')}</tbody></table></div>` : ''}
-  <h3 style="margin-top:24px">Samenvatting delen</h3>
-  <p class="note">Stuur eens per week een samenvatting naar wie meekijkt op afstand: of Elif haar plan haalde (met opgaven en minuten), de stand per vak en wat er sinds de vorige keer veranderd is.</p>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">${navigator.share ? '<button class="pri" id="share">Stuur samenvatting</button>' : ''}<button class="${navigator.share ? 'ghost' : 'pri'}" id="copy">Kopieer samenvatting</button></div>
+  </div><div class="ptab" data-pt="beheer">
+  <h3 style="margin-top:20px">Samenvatting delen</h3>
+  <p class="note">Stuur eens per week een samenvatting naar wie meekijkt op afstand, als PDF: of Elif haar plan haalde (met opgaven en minuten), de stand per vak, wat er sinds de vorige keer veranderd is, de meeste fouten en de metingen.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button class="pri" id="share">Stuur samenvatting (PDF)</button><button class="ghost" id="dlpdf">Download PDF</button><button class="ghost" id="copy">Kopieer als tekst</button></div>
   <h3 style="margin-top:28px">Beheer</h3>
   <p class="note">Deze knoppen staan alleen hier, achter de pincode.</p>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button class="ghost" data-pinchange="1">Pincode wijzigen</button><button class="ghost" data-reset="1">Opnieuw beginnen (alles wissen)</button></div></section></div>`;
-  const sh = document.getElementById('share');
-  if(sh) sh.addEventListener('click', async () => {
-    const txt = summaryText(rows, focus);
-    try{await navigator.share({title:'Doorstroomtrainer', text:txt}); markShared();}
-    catch(e){if(e && e.name !== 'AbortError') modal(`<h3>Kopieer deze tekst</h3><textarea readonly>${esc(txt)}</textarea><div class="r"><button class="pri" data-close>Sluiten</button></div>`);}
-  });
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button class="ghost" data-pinchange="1">Pincode wijzigen</button><button class="ghost" data-reset="1">Opnieuw beginnen (alles wissen)</button></div></div></section></div>`;
+  document.getElementById('share').addEventListener('click', () => sendSummaryPDF(rows, focus, true));
+  document.getElementById('dlpdf').addEventListener('click', () => sendSummaryPDF(rows, focus, false));
   document.getElementById('copy').addEventListener('click', async () => {
     const txt = summaryText(rows, focus); markShared();
     try{await navigator.clipboard.writeText(txt); modal('<h3>Gekopieerd</h3><p>Plak de samenvatting in een bericht of mail.</p><div class="r"><button class="pri" data-close>OK</button></div>');}
@@ -3346,6 +3547,8 @@ app.addEventListener('click', e => {
   else if(b.dataset.dictee){side = buildSession({dictee:true}); view = {v:'practice', side:true}; render(); top();}
   else if(b.dataset.rt){const tq = app.querySelector('.tq'); if(tq){tq.dataset.rt = b.dataset.rt; syncTabs(); top(); if(b.dataset.rt === 'vraag' && !isNarrow()) document.getElementById('open')?.focus();}}
   else if(b.dataset.cito){const [set, d] = b.dataset.cito.split(':'); view = {v:'cito', set, d}; render(); top();}
+  else if(b.dataset.pt){view.tab = b.dataset.pt; const pv = app.querySelector('.pv'); if(pv){pv.className = 'pv pt-' + view.tab; pv.querySelectorAll('[data-pt]').forEach(x => {if(x.tagName === 'BUTTON'){const on = x.dataset.pt === view.tab; x.classList.toggle('on', on); x.setAttribute('aria-selected', on);}});}}
+  else if(b.dataset.ef){const box = b.closest('.efouten'); box.querySelectorAll('[data-ef]').forEach(x => x.classList.toggle('on', x === b)); box.querySelectorAll('.ecard').forEach(c => {c.hidden = b.dataset.ef !== 'all' && c.dataset.d !== b.dataset.ef;});}
   else if(b.dataset.citoadv){view = {v:'citoadv', set:b.dataset.citoadv}; render(); top();}
   else if(b.dataset.unlock){S.unlock[b.dataset.unlock] = true; save(); render();}
   else if(b.dataset.lock){delete S.unlock[b.dataset.lock]; save(); render();}
