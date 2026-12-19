@@ -2635,6 +2635,98 @@ function tempoSummaryLines(){
   return lines;
 }
 
+/* ---------- VOORTGANG MEENEMEN naar een ander apparaat ----------
+   Opslaan: een tekstbestand (.txt, want WhatsApp en het deelmenu accepteren dat overal) met de hele stand.
+   Inladen: vervangt de stand op dit apparaat; de oude stand wordt eerst bewaard, zodat het ongedaan kan. */
+const backupKey = () => KEY + '-voor-inladen';
+const isFramed = () => {try{return window.self !== window.top;}catch(e){return true;}};
+function progressFileName(){
+  const d = new Date();
+  return `Voortgang ${(S.name || 'Elif').replace(/[\\/:*?"<>|]/g, '')} ${d.getDate()}-${d.getMonth() + 1}-${d.getFullYear()}.txt`;
+}
+function progressStats(s){
+  const insta = Object.keys(DOMS).filter(d => s.done && s.done[d]).map(d => DOMS[d].name.toLowerCase());
+  const ins = Object.keys(DOMS).filter(d => !(s.done && s.done[d]) && (s.pos?.[d] || 0) > 0).map(d => DOMS[d].name.toLowerCase());
+  const oef = Object.keys(s.box || {}).length;
+  const dagen = new Set([...Object.keys(s.days || {}), ...Object.entries(s.hist || {}).filter(([, h]) => h.q > 0).map(([n]) => n)]).size;
+  return {insta, ins, oef, dagen, any: insta.length + ins.length + oef + Object.keys(s.ans || {}).length > 0};
+}
+function statsText(st){
+  const parts = [];
+  parts.push(st.insta.length ? `instaptoets ${st.insta.join(', ')} af` : 'instaptoets nog niet af');
+  if(st.ins.length) parts.push(`bezig met ${st.ins.join(', ')}`);
+  parts.push(`${st.oef} ${st.oef === 1 ? "vraag" : "vragen"} geoefend`);
+  parts.push(`${st.dagen} ${st.dagen === 1 ? 'dag' : 'dagen'} geoefend`);
+  return parts.join(' · ');
+}
+async function exportProgress(){
+  save();
+  const data = {app:'doorstroomtrainer', soort:'voortgang', v:1, opgeslagen:Date.now(), naam:S.name || '', state:S};
+  const name = progressFileName(), blob = new Blob([JSON.stringify(data)], {type:'text/plain'}), file = new File([blob], name, {type:'text/plain'});
+  if(navigator.canShare && navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file], title:'Voortgang Doorstroomtrainer'}); return;}
+    catch(e){if(e && e.name === 'AbortError') return;}
+  }
+  if(isFramed()){modal(`<h3>Open de app via GitHub Pages</h3><p>In deze weergave kan de app geen bestanden opslaan. Open de Doorstroomtrainer via de GitHub Pages-link (of het icoon op het beginscherm) om de voortgang op te slaan.</p><div class="r"><button class="pri" data-close>OK</button></div>`); return;}
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  modal(`<h3>Voortgang opgeslagen</h3><p>Het bestand staat in je downloads als <b>${esc(name)}</b>. Stuur het naar het nieuwe apparaat (bijvoorbeeld via WhatsApp of mail) en kies daar <b>Voortgang inladen</b>.</p><div class="r"><button class="pri" data-close>OK</button></div>`);
+}
+function importProgress(){
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = '.txt,.json,text/plain,application/json'; inp.style.display = 'none';
+  document.body.appendChild(inp);
+  inp.addEventListener('change', () => {
+    const f = inp.files && inp.files[0]; inp.remove();
+    if(!f) return;
+    const rd = new FileReader();
+    rd.onload = () => checkImport(String(rd.result || ''));
+    rd.onerror = () => importFail('Het bestand kon niet gelezen worden.');
+    rd.readAsText(f);
+  });
+  inp.click();
+}
+function importFail(why){
+  modal(`<h3>Inladen lukt niet</h3><p>${why} Kies het bestand dat je met <b>Voortgang opslaan</b> hebt gemaakt (het heet ‘Voortgang … .txt’).</p><div class="r"><button class="pri" data-close>OK</button></div>`);
+}
+function checkImport(txt){
+  let data;
+  try{data = JSON.parse(txt);}catch(e){return importFail('Dit is geen voortgangsbestand van de Doorstroomtrainer.');}
+  if(!data || data.app !== 'doorstroomtrainer' || data.soort !== 'voortgang' || !data.state || typeof data.state.ans !== 'object') return importFail('Dit is geen voortgangsbestand van de Doorstroomtrainer.');
+  const inc = progressStats(data.state), cur = progressStats(S), when = new Date(data.opgeslagen || data.state.updated || Date.now());
+  const newer = (S.updated || 0) > (data.state.updated || 0) && cur.any;
+  modal(`<h3>Voortgang inladen?</h3>
+  <p><b>In het bestand:</b> ${esc(data.naam || 'zonder naam')}, opgeslagen op ${when.toLocaleDateString('nl-NL', {weekday:'long', day:'numeric', month:'long'})} om ${when.toLocaleTimeString('nl-NL', {hour:'2-digit', minute:'2-digit'})}.<br><span class="note">${statsText(inc)}</span></p>
+  ${cur.any ? `<p><b>Nu op dit apparaat:</b> ${esc(S.name || 'zonder naam')}.<br><span class="note">${statsText(cur)}</span></p>
+  <p>De voortgang op dit apparaat wordt <b>vervangen</b> door die uit het bestand.${newer ? ' <b>Let op:</b> op dit apparaat is later nog geoefend dan in het bestand; dat gaat dan verloren.' : ''} Direct na het inladen kun je het nog ongedaan maken.</p>` : '<p>Op dit apparaat is nog niets gedaan, dus er gaat niets verloren.</p>'}
+  <div class="r"><button class="ghost" data-close>Annuleren</button><button class="pri" id="doimp">Inladen</button></div>`);
+  document.getElementById('doimp').addEventListener('click', () => {
+    try{localStorage.setItem(backupKey(), JSON.stringify(S));}catch(e){}
+    const hadBackup = cur.any;
+    S = fix(JSON.parse(JSON.stringify(data.state)));
+    side = null;
+    save();
+    view = {v:'home'}; render(); window.scrollTo(0, 0);
+    modal(`<h3>Voortgang ingeladen</h3><p>Welkom terug${S.name ? ', ' + esc(S.name) : ''}! Je kunt verder waar je was.</p><p class="note">De pincode voor de ouderweergave is nu dezelfde als op het andere apparaat. Oefen voortaan op dit apparaat; op het oude apparaat gaat de voortgang niet automatisch mee.</p>
+    <div class="r">${hadBackup ? '<button class="ghost" id="undoimp">Ongedaan maken</button>' : ''}<button class="pri" data-close>OK</button></div>`);
+    document.getElementById('undoimp')?.addEventListener('click', undoImport);
+  });
+}
+function undoImport(){
+  let old = null;
+  try{old = JSON.parse(localStorage.getItem(backupKey()) || 'null');}catch(e){}
+  if(!old) return;
+  S = fix(old); side = null; save();
+  view = {v:'home'}; render();
+  modal(`<h3>Teruggezet</h3><p>De voortgang van voor het inladen staat er weer.</p><div class="r"><button class="pri" data-close>OK</button></div>`);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-export],[data-import]');
+  if(!b) return;
+  if(b.dataset.export) exportProgress(); else importProgress();
+});
+
 
 /* ---------- DATUMS ---------- */
 const dayNum = d => Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5);
@@ -3232,7 +3324,8 @@ function welcome(){
   const dots = `<div class="wdots" aria-label="Stap ${st} van 3">${[1,2,3].map(i => `<i class="${i <= st ? 'on' : ''}"></i>`).join('')}</div>`;
   let body;
   if(st === 1) body = `<h2>Hoe heet jij?</h2><div class="wfield">${nameHTML()}</div><div class="wfield">${colorHTML()}</div>
-    <div class="navrow"><span></span><button class="pri big" data-step="2">Volgende →</button></div>`;
+    <div class="navrow"><span></span><button class="pri big" data-step="2">Volgende →</button></div>
+    <p class="note" style="margin-top:18px">Al begonnen op een ander apparaat? <button class="link" data-import="1">Voortgang inladen</button></p>`;
   else if(st === 2) body = `<h2>Welk advies wil je halen?</h2><p>Kies je doel. Je kunt het later altijd nog veranderen.</p>${stairsHTML()}
     <div class="navrow" style="margin-top:22px"><button class="ghost" data-step="1">← Terug</button><button class="pri big" data-step="3">Volgende →</button></div>`;
   else body = `<h2>Eerst een instaptoets</h2>
@@ -3500,6 +3593,9 @@ function parent(){
   <h3 style="margin-top:20px">Samenvatting delen</h3>
   <p class="note">Stuur eens per week een samenvatting naar wie meekijkt op afstand, als PDF: of Elif haar plan haalde (met opgaven en minuten), de stand per vak, wat er sinds de vorige keer veranderd is, de meeste fouten en de metingen.</p>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button class="pri" id="share">Stuur samenvatting (PDF)</button><button class="ghost" id="dlpdf">Download PDF</button><button class="ghost" id="copy">Kopieer als tekst</button></div>
+  <h3 style="margin-top:28px">Voortgang meenemen naar een ander apparaat</h3>
+  <p class="note">De voortgang staat op dit apparaat. Wil Elif op een ander apparaat verder? Kies hier <b>Voortgang opslaan</b> en stuur het bestand naar het nieuwe apparaat (bijvoorbeeld via WhatsApp). Open daar de Doorstroomtrainer via dezelfde link en kies <b>Voortgang inladen</b> (hier, of op het eerste welkomstscherm). Dit is een verhuizing: oefen daarna op het nieuwe apparaat.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button class="pri" data-export="1">Voortgang opslaan</button><button class="ghost" data-import="1">Voortgang inladen</button></div>
   <h3 style="margin-top:28px">Beheer</h3>
   <p class="note">Deze knoppen staan alleen hier, achter de pincode.</p>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button class="ghost" data-pinchange="1">Pincode wijzigen</button><button class="ghost" data-reset="1">Opnieuw beginnen (alles wissen)</button></div></div></section></div>`;
