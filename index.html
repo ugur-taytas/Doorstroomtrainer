@@ -3294,9 +3294,9 @@ function home(){
       const inner = `<span class="ck" aria-hidden="true">${it.done ? '✓' : ''}</span><span class="pl">${planLabel(it)}${!it.done && plan.indexOf(it) > 0 && it.k !== 'kaal' && it.k !== 'dictee' ? ' <small>na een pauze</small>' : ''}</span><span class="pm">${it.min} min</span>`;
       return `<li class="${it.done ? 'done' : it === nxt ? 'next' : ''}">${it.done ? `<div class="pitem">${inner}<span class="sr">klaar</span></div>` : `<button class="pitem" ${planAttr(it)}>${inner}</button>`}</li>`;
     }).join('')}</ol>
-    ${plan[0]?.k === 'insta' ? `<p class="note">${nxt ? 'Vandaag maak je de instaptoets: de drie delen na elkaar, met een pauze van ongeveer 10 minuten ertussen. Morgen begint het oefenen.' : 'Je hebt de hele instaptoets gemaakt. Morgen begint het oefenen.'}</p>` : ''}
+    ${plan[0]?.k === 'insta' ? `<p class="note">${nxt ? 'Vandaag maak je de instaptoets: de drie delen na elkaar, met een pauze van ongeveer 10 minuten ertussen. Morgen begint het oefenen.' : 'Je hebt de hele instaptoets gemaakt. Morgen begint het oefenen. Heb je nog zin? Dan kun je nu alvast een ronde doen.'}</p>` : ''}
     ${nxt ? `<button class="pri big" ${planAttr(nxt)}>${plan.indexOf(nxt) === 0 && !nxt.cont && !(nxt.k === 'dag' && S.sess) ? 'Start' : 'Volgende'}: ${planLabel(nxt)} →</button>`
-      : `<p class="pdone">Klaar voor vandaag! 🎉 ${adv ? 'Morgen weer.' : ''}</p>${ready && plan[0]?.k !== 'insta' ? '<button class="ghost" data-practice="1">Nog een extra ronde</button>' : ''}`}
+      : `<p class="pdone">Klaar voor vandaag! 🎉 ${adv ? 'Morgen weer.' : ''}</p>${ready && plan[0]?.k !== 'insta' ? '<button class="ghost" data-practice="1">Nog een extra ronde</button>' : done ? `<button class="pri" data-practice="1">${S.sess ? 'Ga verder met oefenen' : 'Alvast beginnen met oefenen'} →</button>` : ''}`}
     ${adv && plan[0]?.k !== 'insta' ? `${advHTML}${dueN && nxt && nxt.k === 'dag' ? `<p class="note">Er staan ${dueN} herhaalvragen klaar.</p>` : ''}` : ''}
     <div class="chips"><span class="chip">Nog ${daysLeft()} dagen tot de toets</span>${ready ? `<span class="chip">${practicedDays()} ${practicedDays() === 1 ? 'dag' : 'dagen'} geoefend</span>` : ''}</div></div>`;
   const practice = ready ? `
