@@ -403,6 +403,10 @@ section h4{margin:16px 0 6px}
 .ecard .no{color:var(--bad)}.ecard .yes{color:var(--ok)}
 .ecard .dk{display:inline-block;margin-top:6px;font-size:12px;background:light-dark(#fff6db,#2b2410);border-radius:999px;padding:2px 9px}
 @media(max-width:520px){.kpis{grid-template-columns:minmax(0,1fr)}.kpi{display:flex;align-items:baseline;gap:10px}.kpi b{font-size:22px}}
+
+/* tempo */
+.piptip{background:#f3eefe;border-color:#d9ccf7}
+.tmlist{margin:8px 0;padding-left:20px}.tmlist li{margin:6px 0}
 </style>
 </head>
 <body>
@@ -2058,6 +2062,7 @@ function open(q){
   ov.addEventListener('click', e => {if(e.target === ov || e.target.closest('.anx')) close();});
   document.addEventListener('keydown', onKey);
   draw();
+  setTimeout(wakeSync, 0);
 }
 function onKey(e){if(e.key === 'Escape') close();}
 function close(){
@@ -2065,6 +2070,7 @@ function close(){
   clearTimeout(P.timer); stopSpeech();
   P.ov.remove(); P = null;
   document.removeEventListener('keydown', onKey);
+  setTimeout(wakeSync, 0);
 }
 function draw(){
   const body = P.ov.querySelector('.anbody');
@@ -2204,13 +2210,14 @@ function givenText(q, g){
   return String(g);
 }
 const citoRightText = c => c.k === 'mc' ? c.a : c.k === 'multi' ? c.o.filter((_, k) => c.a.includes('ABCDEF'[k])).join(' en ') : c.k === 'uurmin' ? `${c.o[0]} uur en ${c.o[1]} minuten` : c.o[0];
-function logErr(q, given, idk, src){
+function logErr(q, given, idk, src, tr){
   S.err = S.err || [];
   const e = {t:Date.now(), d:q.d, tp:q.t, src};
   if(q.gen){e.q = qPlain(q).slice(0, 160); e.r = plain(rightText(q));}
   else e.id = q.id;
   if(idk) e.idk = 1; else e.g = givenText(q, given).slice(0, 80);
   const k = idk ? null : errKind(q, given); if(k) e.k = k;
+  if(tr && tr.ms) e.ms = tr.ms; if(tr && tr.fast) e.fast = 1;
   S.err.push(e);
   if(S.err.length > 800) S.err = S.err.slice(-800);
   return e;
@@ -2306,7 +2313,7 @@ function errSection(){
   <div class="ecards">${recent.map(e => `<div class="ecard" data-d="${e.d}"><div class="meta">${shortDay(dayNum(new Date(e.t)))} · ${SRC[e.src] || e.src} · ${topicName(e.d, e.tp)}</div>
     <div class="vq">${esc(errQText(e).slice(0, 150))}</div>
     <div class="an"><span class="no">✗ ${e.idk ? 'Weet ik niet' : esc(e.g || '')}</span><span>Goed: <b>${esc(errRight(e))}</b></span>${e.fix ? '<span class="yes">✓ later goed</span>' : ''}</div>
-    ${e.k ? `<span class="dk">${ERRK[e.k]}</span>` : ''}</div>`).join('')}</div></div>
+    ${e.k ? `<span class="dk">${ERRK[e.k]}</span>` : ''}${e.fast ? `<span class="dk">te snel (${fmtMs(e.ms)})</span>` : ''}</div>`).join('')}</div></div>
   <p class="note">Elke fout wordt bewaard: bij het oefenen, de instaptoets en de metingen. ‘Later goed’: Elif had dezelfde vraag daarna wel goed.</p>`;
 }
 function citoSection(){
@@ -2342,6 +2349,7 @@ function errSummaryLines(){
     const ex = weak.filter(x => x.weak && lastSet(x.d) === set);
     lines.push(`- Wat er in het plan veranderd is: ${ex.length ? `extra oefenen met ${ex.map(x => x.name.toLowerCase()).join(', ')}${set === 'vo' ? ' tot de eindmeting' : ' tot de toets'}` : 'niets, geen onderwerp met 2 of meer fouten'}`);
   }
+  lines.push(...tempoSummaryLines());
   if(setDone('vo') && setDone('vt')){
     lines.push('', 'Meting 1 → eindmeting:');
     for(const [d, D] of Object.entries(DOMS)){const a = citoScore('vo', d), b = citoScore('vt', d); lines.push(`- ${D.name}: ${pct(a.ok / a.n)} → ${pct(b.ok / b.n)}`);}
@@ -2447,6 +2455,16 @@ function drawSummary(rows, focus){
     top.forEach(e => bullet(`${e.name} (${DOMS[e.d].name}): ${e.c}×`, {dot:DOMC[e.d]}));
     if(k.length) text(`Meest herkende denkfout bij rekenen: ${k[0].name} (${k[0].c}×).`, {size:23, color:soft});
   }
+  /* tempo */
+  const tw = tempoWeek();
+  if(tw.n){
+    need(200);
+    h2('Tempo');
+    text(`${tw.n} vragen gemeten deze week. ‘Goed maar traag’ = goed, maar meer dan twee keer zo lang als haar eigen gewone tijd bij dat onderwerp.`, {size:22, color:soft});
+    if(tw.slow.length) tw.slow.forEach(o => bullet(`${o.name} (${DOMS[o.d].name}): ${o.slow} van ${o.cmp} goed maar traag, gewoon ${fmtMs(o.med)} per vraag`, {dot:DOMC[o.d]}));
+    else text('Geen onderwerp waar ze vaak goed maar traag was.');
+    if(tw.fast) text(`Te snel fout (binnen 4 seconden, misschien gegokt of slordig): ${tw.fast}×.`, {size:23, color:soft});
+  }
   /* aandachtspunten */
   h2('Aandachtspunten');
   if(focus.length) focus.forEach(f => bullet(`${f.name} (${DOMS[f.d].name}, ${pct(f.pct)})`, {dot:DOMC[f.d]}));
@@ -2502,6 +2520,119 @@ async function sendSummaryPDF(rows, focus, share){
   setTimeout(() => URL.revokeObjectURL(url), 60000);
   markShared();
   modal(`<h3>PDF opgeslagen</h3><p>De samenvatting staat in je downloads als <b>${esc(name)}</b>. Stuur hem als bijlage via WhatsApp of mail.${share ? ' (Direct delen kan niet op dit apparaat.)' : ''}</p><div class="r"><button class="pri" data-close>OK</button></div>`);
+}
+
+/* ---------- TEMPO: werktijd per vraag ----------
+   Alleen echte werktijd telt: de klok loopt niet als de app weg is, als er een venster open is,
+   of als Elif 2 minuten niets aanraakt. Eén vraag telt hooguit 5 minuten.
+   'Goed maar traag' = goed, maar meer dan 2x haar eigen gewone tijd bij dat onderwerp (en > 15 sec).
+   Er is bewust geen vaste richttijd: haar eigen tempo is de maat. */
+const TM_IDLE = 120e3, TM_CAP = 300e3, TM_MIN_N = 5, TM_FAST = 4000, TM_FLOOR = 15000;
+let qClock = null;
+function clockStart(key){if(!qClock || qClock.key !== key) qClock = {key, ms:0};}
+function clockStop(key){const ms = qClock && qClock.key === key ? Math.min(TM_CAP, qClock.ms) : null; qClock = null; return ms;}
+setInterval(() => {
+  if(!qClock || document.visibilityState !== 'visible' || !['practice', 'test'].includes(view.v)) return;
+  if(Date.now() - lastAct > TM_IDLE || document.querySelector('.modal')) return;
+  qClock.ms += 1000;
+}, 1000);
+const median = xs => {const s = xs.slice().sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;};
+const tmKey = q => q.d + '.' + q.t + (q.d === 'rek' ? (q.gen || q.f === 'kaal' ? '.k' : '.v') : '');
+function tmBase(key){
+  const xs = (S.tm || []).filter(r => r.k === key && r.ok && !r.x1).slice(-30).map(r => r.ms);
+  return xs.length >= TM_MIN_N ? median(xs) : null;
+}
+function tmRecord(q, ms, ok, idk, src, x1){
+  if(ms == null) return {};
+  S.tm = S.tm || [];
+  const k = tmKey(q), base = x1 ? null : tmBase(k);
+  const r = {t:Date.now(), d:q.d, tp:q.t, k, ms, src};
+  if(q.gen) r.q = qPlain(q).slice(0, 160); else r.id = q.id;
+  if(ok) r.ok = 1; if(idk) r.idk = 1; if(x1) r.x1 = 1;
+  if(base) r.b = Math.round(base);
+  if(ok && base && ms > 2 * base && ms > TM_FLOOR) r.slow = 1;
+  if(!ok && !idk && ms < TM_FAST) r.fast = 1;
+  S.tm.push(r);
+  if(S.tm.length > 1500) S.tm = S.tm.slice(-1500);
+  return r;
+}
+/* onderwerp is 'traag' als van de laatste 10 goede (vergelijkbare) antwoorden er 3 of meer traag waren */
+function tmSlowTopic(d, t){
+  const ok = (S.tm || []).filter(r => r.d === d && r.tp === t && r.ok && r.b).slice(-10);
+  return ok.length >= 5 && ok.filter(r => r.slow).length / ok.length >= .3;
+}
+function tmTopics(since){
+  const by = {};
+  for(const r of S.tm || []){
+    if(since && r.t < since) continue;
+    const id = r.d + '.' + r.tp, o = by[id] = by[id] || {d:r.d, t:r.tp, name:topicName(r.d, r.tp), n:0, ok:[], cmp:0, slow:0, fast:0};
+    o.n++;
+    if(r.ok && !r.x1) o.ok.push(r.ms);
+    if(r.ok && r.b) o.cmp++;
+    if(r.slow) o.slow++;
+    if(r.fast) o.fast++;
+  }
+  return Object.values(by).map(o => Object.assign(o, {med:o.ok.length ? median(o.ok) : null}));
+}
+const weekStart = () => {const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime() - 6 * 864e5;};
+function fmtMs(ms){
+  const s = Math.round(ms / 1000);
+  return s < 60 ? `${s} sec` : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} min`;
+}
+function instaTime(d){
+  const list = byDom(d), ms = list.map(q => S.ans[q.id]?.ms).filter(Boolean);
+  return ms.length >= list.length * .8 ? ms.reduce((a, b) => a + b, 0) : null;
+}
+/* Pip-tips na een traag goed antwoord: een handige aanpak, nooit 'sneller' */
+const PIPTIPS = {
+  rekk:['Handig: schrijf de tussenstappen kort op je kladpapier. Dan houd je alles goed bij.',
+    'Probeer eens de som te splitsen in stukjes die je makkelijk vindt, bijvoorbeeld eerst de tientallen en dan de eenheden.',
+    'Soms helpt het om eerst met ronde getallen te schatten. Dan weet je ook meteen of je antwoord ongeveer klopt.'],
+  rekv:['Kijk eerst wat er precies gevraagd wordt. Welke getallen heb je echt nodig?',
+    'Zoek in het verhaaltje het woord dat vertelt wat je moet doen, zoals ‘samen’, ‘over’ of ‘per’.',
+    'Maak er een kale som van op je kladpapier. Dan zie je de som beter.'],
+  lez:['Lees eerst de vraag. Dan weet je waar je in de tekst naar zoekt.',
+    'Kijk naar de titel en de tussenkopjes: die vertellen waar het stukje staat dat je nodig hebt.',
+    'Zoek in de tekst een woord dat ook in de vraag staat. Het antwoord staat vaak in de buurt.'],
+  taal:['Lees de zin zachtjes in je hoofd voor. Vaak hoor je dan wat goed is.',
+    'Bij werkwoorden: zoek eerst het onderwerp van de zin. Wie doet het?',
+    'Twijfel je? Zet de zin even in een andere tijd, dan zie je beter welke vorm het moet zijn.']
+};
+function pipTip(q, sess){
+  if((sess.tipN || 0) >= 1 || Math.random() > .4) return null;
+  sess.tipN = (sess.tipN || 0) + 1;
+  const arr = PIPTIPS[q.d === 'rek' ? (q.gen || q.f === 'kaal' ? 'rekk' : 'rekv') : q.d] || PIPTIPS.taal;
+  S.tipI = (S.tipI || 0) + 1;
+  return arr[S.tipI % arr.length];
+}
+/* ouderweergave, tabblad Oefenen */
+function tempoSection(){
+  const all = tmTopics().filter(o => o.ok.length >= 3);
+  const ins = Object.entries(DOMS).map(([d, D]) => {const ms = instaTime(d); return ms ? `${D.name} ${fmtMs(ms)} (toets ${D.min} min)` : null;}).filter(Boolean);
+  let h = `<h3 style="margin-top:24px">Tempo</h3>`;
+  if(!all.length && !ins.length) return h + `<p class="note">De app meet vanaf 19 december hoe lang Elif over elke vraag doet. Zodra er per onderwerp een paar vragen zijn gemaakt, staat hier haar tempo.</p>`;
+  all.sort((a, b) => b.slow / Math.max(1, b.cmp) - a.slow / Math.max(1, a.cmp) || b.n - a.n);
+  if(all.length) h += `<div class="scroll"><table class="ptable"><thead><tr><th>Onderwerp</th><th class="num">Gewone tijd per vraag</th><th class="num">Goed maar traag</th><th class="num">Te snel fout</th></tr></thead><tbody>${all.map(o => `<tr><td>${esc(o.name)} <span class="note">${DOMS[o.d].name}</span></td><td class="num">${fmtMs(o.med)}</td><td class="num">${o.cmp ? `${o.slow} van ${o.cmp}` : '–'}${tmSlowTopic(o.d, o.t) ? ' ⚑' : ''}</td><td class="num">${o.fast || '–'}</td></tr>`).join('')}</tbody></table></div>`;
+  const recent = (S.tm || []).filter(r => r.slow).slice(-6).reverse();
+  if(recent.length) h += `<details class="edet"><summary>Laatste ‘goed maar traag’ (${recent.length})</summary><ul class="tmlist">${recent.map(r => `<li><span class="note">${shortDay(dayNum(new Date(r.t)))} · ${esc(topicName(r.d, r.tp))}</span><br>${esc(r.id && byId[r.id] ? qPlain(byId[r.id]).slice(0, 140) : r.q || '')} <b>${fmtMs(r.ms)}</b> <span class="note">(gewoon ${fmtMs(r.b)})</span></li>`).join('')}</ul></details>`;
+  if(ins.length) h += `<p>Tijd voor de instaptoets: ${ins.join(' · ')}.</p>`;
+  h += `<p class="note">Alleen echte werktijd telt (geen pauzes, hooguit 5 minuten per vraag). <b>Goed maar traag</b>: goed, maar meer dan twee keer zo lang als Elifs eigen gewone tijd bij dat onderwerp (dat kan pas na 5 goede antwoorden). Zo'n vraag gaat niet een bakje omhoog en komt dus eerder terug; bij de kale sommen telt hij half mee voor het volgende niveau. ⚑ = 3 of meer van haar laatste 10 goede antwoorden waren traag; dat onderwerp komt iets vaker terug. <b>Te snel fout</b>: fout binnen 4 seconden, misschien gegokt of slordig. Elif ziet geen klok; Pip geeft soms een tip over de aanpak.</p>`;
+  return h;
+}
+/* tekst- en pdf-samenvatting */
+function tempoWeek(){
+  const ts = tmTopics(weekStart());
+  const n = ts.reduce((a, o) => a + o.n, 0), slow = ts.filter(o => o.slow >= 2).sort((a, b) => b.slow - a.slow).slice(0, 4);
+  return {n, slow, fast:ts.reduce((a, o) => a + o.fast, 0)};
+}
+function tempoSummaryLines(){
+  const w = tempoWeek();
+  if(!w.n) return [];
+  const lines = ['', `Tempo deze week (${w.n} vragen gemeten):`];
+  if(w.slow.length) w.slow.forEach(o => lines.push(`- Goed maar traag bij ${o.name} (${DOMS[o.d].name}): ${o.slow} van ${o.cmp} (gewoon ${fmtMs(o.med)} per vraag)`));
+  else lines.push('- Geen onderwerp waar ze vaak goed maar traag was');
+  if(w.fast) lines.push(`- Te snel fout (binnen 4 sec): ${w.fast}×`);
+  return lines;
 }
 
 
@@ -2818,7 +2949,7 @@ function weightedTopic(d, skip){
   const W = {r:4, o:2.5, g:1, '':1.5};
   const ts = Object.keys(TOPICS[d]).filter(t => !skip?.(t));
   if(!ts.length) return null;
-  const ws = ts.map(t => W[status(topicPct(d, t).pct)] * (citoTopic(d, t)?.weak ? 1.6 : 1));
+  const ws = ts.map(t => W[status(topicPct(d, t).pct)] * (citoTopic(d, t)?.weak ? 1.6 : 1) * (tmSlowTopic(d, t) ? 1.3 : 1));
   let r = Math.random() * ws.reduce((a, b) => a + b, 0);
   for(let i = 0; i < ts.length; i++){r -= ws[i]; if(r <= 0) return ts[i];}
   return ts[ts.length - 1];
@@ -2891,7 +3022,7 @@ const itemOf = e => e.g || byId[e.ref];
 /* kale sommen en dictee zijn losse rondjes: ze onderbreken de dagelijkse oefening niet */
 let side = null;
 const curSess = () => view.side ? side : S.sess;
-function afterAnswer(e, ok, sess = S.sess){
+function afterAnswer(e, ok, sess = S.sess, slow = false){
   const q = itemOf(e), today = TODAY();
   if(!e.retry){
     countQ();
@@ -2900,14 +3031,14 @@ function afterAnswer(e, ok, sess = S.sess){
     S.th[k] = (S.th[k] || []).concat(ok ? 1 : 0).slice(-12);
     if(!q.gen){
       const b = S.box[q.id] || {b:0, due:today, n:0};
-      if(ok){b.b = Math.min(5, b.b + 1); let due = today + INT[b.b]; if(due >= TOETS - 1) due = Math.max(today + 1, TOETS - 2); b.due = due;}
+      if(ok){b.b = slow ? Math.max(1, b.b) : Math.min(5, b.b + 1); let due = today + INT[b.b]; if(due >= TOETS - 1) due = Math.max(today + 1, TOETS - 2); b.due = due;}
       else {b.b = 1; b.due = today + 1;}
       b.n++; S.box[q.id] = b;
     }
     if(q.d === 'rek' && GEN[q.t]){
       const st = stage(q.t);
       if(q.gen && st.stage === 'kaal'){
-        st.hist = st.hist.concat(ok ? 1 : 0).slice(-10);
+        st.hist = st.hist.concat(ok ? (slow ? .5 : 1) : 0).slice(-10);
         const need = st.need || 10, last = st.hist.slice(-need);
         if(last.length >= Math.min(need, 8) && last.reduce((a, b) => a + b, 0) >= Math.ceil(last.length * .8)){
           st.hist = [];
@@ -3149,12 +3280,15 @@ function test(){
       }
     }
     if(!S.ans[q.id]) countQ();
-    S.ans[q.id] = {a: idk ? null : given, ok: idk ? false : check(q, given), idk: !!idk, t: Date.now()};
+    const ms = clockStop('i:' + q.id), okA = idk ? false : check(q, given);
+    if(!prev) tmRecord(q, ms, okA, idk, 'insta', !!first);
+    S.ans[q.id] = {a: idk ? null : given, ok: okA, idk: !!idk, t: Date.now(), ms: Math.min(TM_CAP * 2, (prev?.ms || 0) + (ms || 0)) || undefined};
     dropErr(q.id, 'insta'); if(!S.ans[q.id].ok) logErr(q, given, idk, 'insta');
     if(delta > 0 && S.done[d]){const k = list.findIndex(x => !S.ans[x.id]); if(k < 0){save(); view = {v:'partdone', d}; render(); return;} S.pos[d] = k; save(); render(); window.scrollTo(0, 0); return;}
     if(delta > 0 && i === list.length - 1){S.done[d] = Date.now(); tlog().insta.push(d); save(); view = {v:'partdone', d}; render(); confetti(); return;}
     S.pos[d] = i + delta; save(); render(); window.scrollTo(0, 0);
   };
+  clockStart('i:' + q.id);
   wireInputs(q, () => document.getElementById('next').click());
   syncTabs();
   document.getElementById('next').addEventListener('click', () => go(1, false));
@@ -3186,7 +3320,7 @@ function practice(){
     ${dictHTML(q)}
     ${q.q ? `<div class="qtext">${q.q}</div>` : '<div class="qtext">Schrijf het woord dat je hoort:</div>'}
     ${inputFor(q, fb ? fb.given : null, !!fb)}
-    ${fb ? `<div class="fb ${fb.ok ? 'ok' : 'no'}"><b>${fb.ok ? '✓ Goed!' : fb.idk ? 'Geen probleem, hier is de uitleg:' : '✗ Nog niet goed.'}</b>${fb.ok ? '' : ` Het goede antwoord is: <b>${rightText(q)}</b>.`}${q.e ? `<div class="ex">${q.e}</div>` : ''}${!fb.ok && fb.k && ERRTIP[fb.k] ? `<div class="errtip">💡 ${ERRTIP[fb.k]}</div>` : ''}${!fb.ok && ANIM.has(q) ? `<button class="ghost anbtn" id="anb">▶ Laat zien hoe</button>` : ''}${fb.msgs.map(m => `<div class="lvlup">${m}</div>`).join('')}</div>` : ''}
+    ${fb ? `<div class="fb ${fb.ok ? 'ok' : 'no'}"><b>${fb.ok ? '✓ Goed!' : fb.idk ? 'Geen probleem, hier is de uitleg:' : '✗ Nog niet goed.'}</b>${fb.ok ? '' : ` Het goede antwoord is: <b>${rightText(q)}</b>.`}${q.e ? `<div class="ex">${q.e}</div>` : ''}${!fb.ok && fb.k && ERRTIP[fb.k] ? `<div class="errtip">💡 ${ERRTIP[fb.k]}</div>` : ''}${!fb.ok && ANIM.has(q) ? `<button class="ghost anbtn" id="anb">▶ Laat zien hoe</button>` : ''}${fb.tip ? `<div class="errtip piptip">🐾 <b>Tip van Pip:</b> ${fb.tip}</div>` : ''}${fb.msgs.map(m => `<div class="lvlup">${m}</div>`).join('')}</div>` : ''}
     <div class="navrow act"><span class="wide"></span>
     <div class="r">${fb ? `<button class="pri" id="next">${sess.i === sess.items.length - 1 ? 'Klaar!' : 'Volgende →'}</button>` : '<button class="ghost" id="idk">Weet ik niet</button><button class="pri" id="chk">Nakijken</button>'}</div></div>
     <p><button class="link" id="stop">${view.side ? 'Stoppen' : 'Stoppen en later verder'}</button></p>
@@ -3195,16 +3329,19 @@ function practice(){
     let given = null;
     if(!idk){given = readGiven(q); if(given === null || given === ''){modal(`<h3>Nog geen antwoord</h3><p>Vul een antwoord in, of klik op <b>Weet ik niet</b>.</p><div class="r"><button class="pri" data-close>OK</button></div>`); return;}}
     const ok = !idk && check(q, given);
+    const ms = clockStop(ckey), tr = e.retry ? {} : tmRecord(q, ms, ok, idk, sess.mode, !!firstOfText);
     sess.msgs = [];
-    afterAnswer(e, ok, sess);
+    afterAnswer(e, ok, sess, !!tr.slow);
     let k = null;
     if(ok) markFixed(q);
-    else if(!e.retry) k = logErr(q, given, idk, sess.mode).k || null;
+    else if(!e.retry) k = logErr(q, given, idk, sess.mode, tr).k || null;
     else k = idk ? null : errKind(q, given);
-    sess.fb = {ok, idk, given, k, msgs:sess.msgs.slice()};
+    sess.fb = {ok, idk, given, k, msgs:sess.msgs.slice(), tip: ok && tr.slow ? pipTip(q, sess) : null};
     save(); render();
     if(ok && !e.retry && Math.random() < .15) confetti();
   };
+  const ckey = 'p:' + sess.i + ':' + (e.ref || '') + (e.retry ? ':r' : '');
+  if(!fb) clockStart(ckey);
   wireInputs(q, () => (document.getElementById('chk') || document.getElementById('next'))?.click());
   document.getElementById('anb')?.addEventListener('click', () => ANIM.open(q));
   document.getElementById('chk')?.addEventListener('click', () => submit(false));
@@ -3351,6 +3488,7 @@ function parent(){
   <div class="scroll"><table class="ptable"><thead><tr><th>Vak</th><th class="num">Vragen geoefend</th><th class="num">Goed vastgezet (bakje 4–5)</th><th class="num">Vragen beschikbaar</th></tr></thead><tbody>${boxes}</tbody></table></div>
   <p class="note">Naast deze vragen maakt de app eindeloos veel kale sommen en werkwoordvragen.</p>
   ${ladder ? `<h3 style="margin-top:24px">Rekenen: kale sommen of verhaaltjes</h3><div class="scroll"><table class="ptable"><thead><tr><th>Onderwerp</th><th>Fase</th></tr></thead><tbody>${ladder}</tbody></table></div>` : ''}
+  ${tempoSection()}
   </div><div class="ptab" data-pt="fouten">${errSection()}</div>
   <div class="ptab" data-pt="stand">
   <h3 style="margin-top:24px">Onderwerpen</h3>
@@ -3521,7 +3659,30 @@ function render(){
   ({welcome, profile, home, test, partdone, practice, practicedone, results, review, cito, citoadv, parent})[view.v]();
   document.body.classList.toggle('tabs', view.v !== 'welcome');
   if(view.v !== 'welcome') app.insertAdjacentHTML('beforeend', tabbar());
+  wakeSync();
 }
+/* Scherm aan houden tijdens oefenen, toets, meting en animatie; na 5 min niets aanraken mag het weer slapen */
+const WAKE_IDLE = 5 * 60 * 1000;
+let wakeLock = null, wakeBusy = false;
+function wakeWanted(){
+  return (['test', 'practice', 'cito'].includes(view.v) || !!document.querySelector('.anmodal'))
+    && Date.now() - lastAct < WAKE_IDLE && document.visibilityState === 'visible';
+}
+function wakeSync(){
+  if(!('wakeLock' in navigator)) return;
+  if(wakeWanted()){
+    if(wakeLock || wakeBusy) return;
+    wakeBusy = true;
+    navigator.wakeLock.request('screen').then(l => {
+      wakeLock = l; l.addEventListener('release', () => { if(wakeLock === l) wakeLock = null; });
+      if(!wakeWanted()) wakeSync();
+    }).catch(() => {}).finally(() => { wakeBusy = false; });
+  } else if(wakeLock){ const l = wakeLock; wakeLock = null; l.release().catch(() => {}); }
+}
+['pointerdown', 'keydown', 'input', 'touchstart'].forEach(ev =>
+  document.addEventListener(ev, () => { lastAct = Date.now(); setTimeout(wakeSync, 50); }, {passive: true, capture: true}));
+document.addEventListener('visibilitychange', wakeSync);
+setInterval(wakeSync, 20000);
 app.addEventListener('click', e => {
   const b = e.target.closest('button');
   if(!b) return;
