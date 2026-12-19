@@ -407,6 +407,15 @@ section h4{margin:16px 0 6px}
 /* tempo */
 .piptip{background:#f3eefe;border-color:#d9ccf7}
 .tmlist{margin:8px 0;padding-left:20px}.tmlist li{margin:6px 0}
+svg.anv .unit{font-size:19px;font-weight:600;fill:#24456e}
+svg.anv .unitb{font-weight:800;fill:#1b2f52}
+svg.anv .arcf{stroke:#d9cfe6}
+svg.anv .labf{fill:#b9aed0}
+svg.anv .tick{stroke:#24456e;stroke-width:2.2}
+svg.anv .tl{stroke:#24456e;stroke-width:2.6}
+svg.anv .sum{font-size:18px;font-weight:700;fill:#24456e}
+svg.anv .calc{font-size:24px;font-weight:600}
+svg.anv .ls{text-anchor:start}
 </style>
 </head>
 <body>
@@ -1097,12 +1106,17 @@ r17:{an:['vh','€','%',400,100,60], w:'De korting is € 400 − € 340 = € 
 r18:{an:['vh','','',4,6,10]},
 r19:{an:['vh','personen','gram',3,240,5], w:'Bij 3 personen hoort 240 gram. Meer personen, meer pasta, steeds op dezelfde manier: dat is een <b>verhouding</b>. Maak een tabel.', s:'3 personen = 240 g, 5 personen = … g'},
 r20:{an:['vh','kaart','echt',1,50000,6], w:'Schaal 1 : 50 000 betekent: <b>1 cm op de kaart is 50 000 cm in het echt</b>. Maak een tabel. Daarna reken je de centimeters om naar kilometers.', s:'1 cm = 50 000 cm, 6 cm = … cm'},
-r21:{an:['ha','2,5','*','1000'], w:'1 liter = 1 000 ml. Van liter naar ml is dus <b>keer 1 000</b>.', s:'2,5 × 1 000'},
-r22:{an:['del','1500',250], w:'Maak eerst alles ml: 1,5 liter = 1 500 ml. <b>Hoeveel glazen van 250</b> passen in 1 500? Dat is <b>delen</b>.', s:'1 500 : 250'},
-r23:{an:['vh','minuten','km',60,90,1], w:'90 km <b>per uur</b> betekent: in 60 minuten 90 km. Maak een tabel en ga naar 1 minuut. Daarna km naar meter (× 1 000).', s:'60 min = 90 km, 1 min = … km'},
+r21:{an:['mt','2,5','liter','ml'], w:'Van liter naar ml: zoek ze op in de <b>maten-rij</b> voor inhoud en tel de sprongen.', s:'2,5 × 1 000'},
+r22:{an:[['mt','1,5','liter','ml'], ['del','1500',250]], w:'Maak eerst alles ml: 1,5 liter = 1 500 ml. <b>Hoeveel glazen van 250</b> passen in 1 500? Dat is <b>delen</b>.', s:'1,5 liter → ml, daarna 1 500 : 250'},
+r23:{an:[['vh','minuten','km',60,90,1], ['mt','1,5','km','m']], w:'90 km <b>per uur</b> betekent: in 60 minuten 90 km. Maak een tabel en ga naar 1 minuut. Daarna km naar meter.', s:'60 min = 90 km, 1 min = … km, daarna km → m'},
 r24:{an:['keer','9','4'], w:'Oppervlakte van een rechthoek = <b>lengte × breedte</b>.', s:'9 × 4'},
 r25:{an:[['keer','5','4'], ['del','20',2]], w:'Eerst de oppervlakte van de vloer: <b>lengte × breedte</b>. Dan: hoeveel keer past 2 m² in die vloer? Dat is <b>delen</b>.', s:'5 × 4 en daarna 20 : 2'},
-r27:{an:['keer','60','2,5'], w:'1 uur = 60 minuten. Van uren naar minuten is dus <b>keer 60</b>.', s:'60 × 2,5'},
+r28:{an:['tl','19.45','+',1,50], w:'Je weet hoe laat de film begint en hoelang hij duurt. <b>Tel de tijd erbij</b> op een tijdlijn.', s:'19.45 + 1 uur en 50 minuten'},
+'x-rek-27':{an:['tl','13.48','15.12'], w:'Je wilt weten <b>hoelang</b> de reis duurt: van vertrek naar aankomst. Maak een <b>tijdlijn</b>.', s:'van 13.48 naar 15.12'},
+'c-vt-rek-12':{an:['tl','14.45','17.15'], w:'Je wilt weten <b>hoelang</b> het duurt: van de begintijd naar de eindtijd. Maak een <b>tijdlijn</b>.', s:'van 14.45 naar 17.15'},
+'c-vt-rek-17':{an:['tm','3','week','dag'], w:'Reken eerst de weken om naar <b>dagen</b>. Tel daarna verder op de kalender.', s:'3 × 7 dagen'},
+'c-vt-rek-26':{an:[['tl','20.00','7.00'], ['tm','1','uur','minuut','30']], w:'Reken eerst uit <b>hoelang</b> Tom slaapt (tijdlijn, over middernacht heen). Vergelijk dat met het gemiddelde en reken het verschil om naar minuten.', s:'20.00 → 7.00, daarna 1 uur en 30 minuten → minuten'},
+r27:{an:['tm','2,5','uur','minuut'], w:'1 uur = 60 minuten. Van uren naar minuten is <b>keer 60</b>.', s:'2,5 × 60'},
 r30:{an:[['keer','1,75','3'], ['af','10','5,25']], w:'3 ijsjes van € 1,75: <b>keer</b>. Wisselgeld van € 10 is wat overblijft: <b>aftrekken</b>.', s:'3 × 1,75 en daarna 10 − 5,25'},
 r31:{an:['af','18','9'], w:'<b>Verschil</b> tussen de warmste (18) en de koudste dag (9): <b>aftrekken</b>.', s:'18 − 9'},
 r32:{an:[['opt',['12','15','9','18','14']], ['del','68',5,'komma']], w:'<b>Gemiddelde</b>: tel alles op en <b>deel</b> door het aantal dagen.', s:'12 + 15 + 9 + 18 + 14 en daarna 68 : 5'},
@@ -1122,9 +1136,9 @@ r34:{an:['vr','3 + 4 × 5']},
 'x-rek-21':{an:['vh','aantal','%',24,100,18], w:'<b>Hoeveel procent</b> is 18 van 24? Het hele aantal (24) is 100%. Maak een tabel.', s:'24 = 100%, 18 = … %'},
 'x-rek-22':{an:['pr',25,480,'af'], w:'<b>Korting</b>: de prijs gaat omlaag. Reken 25% van € 480 uit en haal dat eraf.', s:'480 neemt af met 25%'},
 'x-rek-23':{an:['vh','€','%',40,100,10], w:'De prijs stijgt € 50 − € 40 = € 10. <b>Hoeveel procent</b> is 10 van 40? De oude prijs (€ 40) is 100%.', s:'€ 40 = 100%, € 10 = … %'},
-'x-rek-24':{an:['ha','3,5','*','1000'], w:'1 km = 1 000 m. Van km naar m is dus <b>keer 1 000</b>.', s:'3,5 × 1 000'},
-'x-rek-25':{an:['vh','ml','liter',1000,1,750], w:'1 000 ml = 1 liter. Maak een tabel.', s:'1 000 ml = 1 liter, 750 ml = … liter'},
-'x-rek-26':{an:['keer','60','1,25'], w:'1 uur = 60 minuten: <b>keer 60</b>.', s:'60 × 1,25'},
+'x-rek-24':{an:['mt','3,5','km','m'], w:'Van km naar meter: zoek ze op in de <b>maten-rij</b> en tel de sprongen.', s:'3,5 × 1 000'},
+'x-rek-25':{an:['mt','750','ml','liter'], w:'Van ml naar liter: naar een <b>grotere</b> maat, dus delen. Tel de sprongen in de maten-rij.', s:'750 : 1 000'},
+'x-rek-26':{an:['tm','1,25','uur','minuut'], w:'1 uur = 60 minuten: <b>keer 60</b>.', s:'1,25 × 60'},
 'x-rek-29':{an:['keer','12,5','4'], w:'Een vierkant heeft <b>4 even lange zijden</b>. Omtrek = alle zijden samen: 4 × 12,5.', s:'12,5 × 4'},
 'x-rek-30':{an:['keer','6,5','8'], w:'Oppervlakte = <b>lengte × breedte</b>.', s:'6,5 × 8'},
 'x-rek-32':{an:['vh','kaart','echt',1,25000,4], w:'Schaal 1 : 25 000: <b>1 cm op de kaart is 25 000 cm in het echt</b>. Daarna cm omrekenen naar km.', s:'1 cm = 25 000 cm, 4 cm = … cm'},
@@ -1133,7 +1147,7 @@ r34:{an:['vr','3 + 4 × 5']},
 'x-rek-36':{an:[['opt',['12','15','9','14','10']], ['del','60',5]], w:'<b>Gemiddelde</b>: alles optellen en dan <b>delen</b> door het aantal dagen.', s:'12 + 15 + 9 + 14 + 10 en daarna 60 : 5'},
 'x-rek-37':{an:['af','15','9'], w:'<b>Verschil</b> tussen de warmste en de koudste dag: <b>aftrekken</b>.', s:'15 − 9'},
 // Cito-metingen: alleen de som achter de opgave
-'c-vo-rek-4':{an:['ha','2,3','*','1000'], w:'1 kg = 1 000 g: van kg naar g is <b>keer 1 000</b>.', s:'2,3 × 1 000'},
+'c-vo-rek-4':{an:['mt','2,3','kg','g'], w:'Van kg naar g: zoek ze op in de <b>maten-rij</b> voor gewicht en tel de sprongen.', s:'2,3 × 1 000'},
 'c-vo-rek-5':{an:['vr','100 − 15 − 20 − 35'], w:'Alle delen samen zijn <b>100%</b>. Haal de andere delen ervan af.', s:'100 − 15 − 20 − 35'},
 'c-vo-rek-7':{an:['keer','119','12']},
 'c-vo-rek-8':{an:['pr',25,180]},
@@ -1154,14 +1168,14 @@ r34:{an:['vr','3 + 4 × 5']},
 'c-vt-rek-25':{an:[['opt',['33,50','67,50']], ['af','101,00','87,75']], w:'Eerst samen tellen (<b>optellen</b>), dan wat er overblijft of tekortkomt (<b>aftrekken</b>).', s:'33,50 + 67,50 en daarna 101,00 − 87,75'},
 'c-vt-rek-27':{an:['vh','aantal','%',25000,100,2500], w:'<b>Hoeveel procent</b>: het hele aantal is 100%. Maak een tabel.', s:'25 000 = 100%, 2 500 = … %'},
 'c-vt-rek-28':{an:['opt',['1098','977']]},
-'c-vt-rek-30':{an:['ha','2,3','*','1000'], w:'1 kg = 1 000 g: <b>keer 1 000</b>.', s:'2,3 × 1 000'},
+'c-vt-rek-30':{an:['mt','2,3','kg','g'], w:'Van kg naar g: zoek ze op in de <b>maten-rij</b> voor gewicht en tel de sprongen.', s:'2,3 × 1 000'},
 };
 /* ---------- ANIMATIES "Laat zien hoe" ----------
    Motor en recepten zijn overgenomen uit de demo app/animatie-optellen.html; verander ze in beide.
    Alles zit in een eigen scope, zodat namen als fmt en gcd niet botsen met de rest van de app. */
 const ANIM = (() => {
 const CS = 44;
-const stepMs = html => {const n = html.replace(/<[^>]+>/g, '').length; return Math.max(2200, Math.min(9500, 1800 + 55 * n));};
+const stepMs = html => {const n = html.replace(/<[^>]+>/g, '').length; return Math.max(1600, Math.min(7000, 1200 + 40 * n));};
 const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 const gcd = (a, b) => b ? gcd(b, a % b) : a;
 const fr = (n, d) => `<span style="white-space:nowrap"><sup>${n}</sup>&frasl;<sub>${d}</sub></span>`;
@@ -1169,10 +1183,11 @@ const fr = (n, d) => `<span style="white-space:nowrap"><sup>${n}</sup>&frasl;<su
 function renderModel(m, idx, animate){
   const st = m.steps[idx];
   let h = '';
-  for(let r = 0; r < m.rows; r++) for(let c = 0; c < m.cols; c++) h += `<rect class="cell" x="${c * CS}" y="${r * CS}" width="${CS}" height="${CS}"/>`;
+  if(!m.nogrid) for(let r = 0; r < m.rows; r++) for(let c = 0; c < m.cols; c++) h += `<rect class="cell" x="${c * CS}" y="${r * CS}" width="${CS}" height="${CS}"/>`;
+  for(const it of m.items) if(it.k === 'cells' && it.at <= idx) for(let r = 0; r < it.h; r++) for(let c = 0; c < it.w; c++) h += `<rect class="cell ${animate && it.at === idx ? 'fade' : ''}" x="${(it.c + c) * CS}" y="${(it.r + r) * CS}" width="${CS}" height="${CS}"/>`;
   (st.hl || []).forEach(b => {h += `<rect class="hl" x="${b.c * CS + 1}" y="${b.r * CS + 1}" width="${b.w * CS - 2}" height="${b.h * CS - 2}" rx="4"/>`;});
   for(const it of m.items){
-    if(it.at > idx || (it.until !== undefined && idx > it.until)) continue;
+    if(it.k === 'cells' || it.at > idx || (it.until !== undefined && idx > it.until)) continue;
     const isNew = animate && it.at === idx, dl = isNew && it.d ? `animation-delay:${it.d}s;` : '';
     const X = c => c * CS, cx = it.c !== undefined ? (it.c + (it.w || 1) / 2) * CS : 0, cy = it.r !== undefined ? (it.r + .5) * CS : 0;
     if(it.k === 'txt'){
@@ -1186,13 +1201,13 @@ function renderModel(m, idx, animate){
     } else if(it.k === 'arc'){ // gebogen pijl tussen twee x-posities, boven (up) of onder
       const x1 = X(it.x1), x2 = X(it.x2), y = X(it.y), dy = it.up ? -CS * .85 : CS * .85, mx = (x1 + x2) / 2;
       const p = `M${x1},${y} Q${mx},${y + dy} ${x2},${y}`, len = Math.abs(x2 - x1) * 1.3 + 30;
-      const ay = y, ah = it.up ? `M${x2 - 7},${ay - 6} L${x2},${ay} L${x2 - 9},${ay + 2}` : `M${x2 - 7},${ay + 6} L${x2},${ay} L${x2 - 9},${ay - 2}`;
-      h += `<g class="${isNew ? 'fade' : ''}" style="${dl}"><path class="arc ${isNew ? 'draw' : ''}" style="--len:${len};${dl}" d="${p}"/><path class="arc" d="${ah}"/><text class="d lab" x="${mx}" y="${y + dy * .5 + (it.up ? -14 : 14)}">${it.s}</text></g>`;
+      const ay = y, sg = x2 >= x1 ? 1 : -1, ah = it.up ? `M${x2 - 7 * sg},${ay - 6} L${x2},${ay} L${x2 - 9 * sg},${ay + 2}` : `M${x2 - 7 * sg},${ay + 6} L${x2},${ay} L${x2 - 9 * sg},${ay - 2}`;
+      h += `<g class="${isNew ? 'fade' : ''}" style="${dl}"><path class="arc ${it.cls || ''} ${isNew ? 'draw' : ''}" style="--len:${len};${dl}" d="${p}"/><path class="arc ${it.cls || ''}" d="${ah}"/><text class="d lab ${it.cls ? 'labf' : ''}" x="${mx}" y="${y + dy * .5 + (it.up ? -14 : 14)}">${it.s}</text></g>`;
     } else if(it.k === 'qarc'){ // gebogen pijl van (x1,y1) naar (x2,y2) via controlepunt (cx,cy)
       const x1 = X(it.x1), y1 = X(it.y1), x2 = X(it.x2), y2 = X(it.y2), qx = X(it.cx), qy = X(it.cy), a = Math.atan2(y2 - qy, x2 - qx), L = 9;
       const ah = `M${x2 - L * Math.cos(a - .45)},${y2 - L * Math.sin(a - .45)} L${x2},${y2} L${x2 - L * Math.cos(a + .45)},${y2 - L * Math.sin(a + .45)}`;
       const len = (Math.hypot(qx - x1, qy - y1) + Math.hypot(x2 - qx, y2 - qy)) * 1.05;
-      h += `<g class="${isNew ? 'fade' : ''}" style="${dl}"><path class="arc ${isNew ? 'draw' : ''}" style="--len:${len};${dl}" d="M${x1},${y1} Q${qx},${qy} ${x2},${y2}"/><path class="arc" d="${ah}"/><text class="d lab" x="${X(it.lx)}" y="${X(it.ly)}">${it.s}</text></g>`;
+      h += `<g class="${isNew ? 'fade' : ''}" style="${dl}"><path class="arc ${it.cls || ''} ${isNew ? 'draw' : ''}" style="--len:${len};${dl}" d="M${x1},${y1} Q${qx},${qy} ${x2},${y2}"/><path class="arc ${it.cls || ''}" d="${ah}"/><text class="d lab ${it.cls ? 'labf' : ''}" x="${X(it.lx)}" y="${X(it.ly)}">${it.s}</text></g>`;
     } else if(it.k === 'seg'){
       h += `<rect class="seg ${it.on !== undefined && idx >= it.on ? 'on' : ''} ${isNew ? 'fade' : ''}" style="${dl}" x="${X(it.x)}" y="${X(it.y)}" width="${X(it.w)}" height="${X(it.h)}" rx="3"/>`;
       if(it.s !== undefined && (it.sAt === undefined || idx >= it.sAt)) h += `<text class="d seglab g ${animate && it.sAt === idx ? 'pop' : ''}" style="${animate && it.sAt === idx ? `animation-delay:${(it.sd || 0)}s` : ''}" x="${X(it.x + it.w / 2)}" y="${X(it.y + it.h / 2)}">${it.s}</text>`;
@@ -1233,8 +1248,8 @@ function putExpr(items, parts, c0, r, at, d = 0){
 function autoSize(m, padC = 1, padR = .6){
   let c = 0, r = 0;
   m.items.forEach(it => {
-    if(it.c !== undefined){c = Math.max(c, it.c + (it.w || 1)); r = Math.max(r, it.r + 1);}
-    if(it.x2 !== undefined){c = Math.max(c, it.x1, it.x2); r = Math.max(r, it.y1, it.y2);}
+    if(it.c !== undefined){c = Math.max(c, it.c + (it.w || 1) + ((it.cls || '').includes('ls') ? String(it.s).length * .42 : 0)); r = Math.max(r, it.r + 1);}
+    if(it.x2 !== undefined){c = Math.max(c, it.x1, it.x2); if(it.y1 !== undefined) r = Math.max(r, it.y1, it.y2);}
     if(it.lx !== undefined) c = Math.max(c, it.lx + .8);
     if(it.k === 'arc') r = Math.max(r, it.y + 1);
     if(it.k === 'seg' || it.k === 'box'){c = Math.max(c, it.x + it.w); r = Math.max(r, it.y + it.h);}
@@ -1942,11 +1957,224 @@ function mHandig(as, op, bs){
   return autoSize({items, steps, check:toNum(res)});
 }
 
+/* ---------- 13. Maten omrekenen met de maten-rij en de kommaschuif ---------- */
+const MROWS = {
+  len:{u:['km', 'hm', 'dam', 'm', 'dm', 'cm', 'mm'], name:'lengte', base:'meter'},
+  gew:{u:['kg', 'hg', 'dag', 'g', 'dg', 'cg', 'mg'], name:'gewicht', base:'gram'},
+  inh:{u:['kL', 'hL', 'daL', 'L', 'dL', 'cL', 'mL'], name:'inhoud', base:'liter'}
+};
+const UNORM = {liter:'L', l:'L', ml:'mL', cl:'cL', dl:'dL', kl:'kL', hl:'hL', dal:'daL'};
+function metricRow(u){
+  const k = UNORM[String(u).toLowerCase()] || u;
+  for(const [id, R] of Object.entries(MROWS)){const i = R.u.indexOf(k); if(i >= 0) return {id, R, i, k};}
+  return null;
+}
+const metricFactor = (fu, tu) => {const A = metricRow(fu), B = metricRow(tu); return A && B && A.id === B.id ? B.i - A.i : null;};
+/* komma k plaatsen verschuiven (k > 0: naar rechts) */
+function shiftComma(s, k){
+  s = nn(String(s)); const D = s.replace(',', ''), ci = s.includes(',') ? s.indexOf(',') : D.length;
+  const ci2 = ci + k, pre = Math.max(0, 1 - ci2), post = Math.max(0, ci2 - D.length);
+  const D2 = '0'.repeat(pre) + D + '0'.repeat(post), cpos = ci2 + pre;
+  let lead = 0; while(lead < cpos - 1 && D2[lead] === '0') lead++;
+  let trail = 0; if(cpos < D2.length) while(trail < D2.length - cpos && D2[D2.length - 1 - trail] === '0') trail++;
+  const keep = D2.slice(lead, D2.length - trail), kc = cpos - lead;
+  const res = kc < keep.length ? keep.slice(0, kc) + ',' + keep.slice(kc) : keep;
+  return {D, ci, pre, post, D2, cpos, lead, trail, res, hasComma: s.includes(',')};
+}
+function mMaat(vs, fu, tu){
+  const A = metricRow(fu), B = metricRow(tu);
+  if(!A || !B || A.id !== B.id || A.i === B.i) throw 'Geen maten uit dezelfde rij.';
+  const R = A.R, k = B.i - A.i, n = Math.abs(k), f = 10 ** n, op = k > 0 ? '×' : ':';
+  const items = [], steps = [], SP = 2, cx = i => 1.5 + SP * i, uhl = i => ({c:cx(i) - .5, r:1, w:1, h:1});
+  const both = [uhl(A.i), uhl(B.i)];
+  R.u.forEach((u, i) => items.push({k:'txt', s:u, c:cx(i) - .5, r:1, at:0, cls:i === 3 ? 'unit unitb' : 'unit', d:i * .08}));
+  for(let i = 0; i + 1 < R.u.length; i++){
+    items.push({k:'arc', x1:cx(i) + .32, x2:cx(i + 1) - .32, y:1.12, up:true, s:'×10', at:0, cls:'arcf', until:1});
+    items.push({k:'arc', x1:cx(i + 1) - .32, x2:cx(i) + .32, y:1.88, up:false, s:':10', at:0, cls:'arcf', until:1});
+  }
+  steps.push({say:`Dit is de <b>maten-rij voor ${R.name}</b>. In het midden staat de <b>${R.u[3]}</b> (${R.base}). Naar de maat rechts ernaast is steeds <b>× 10</b>, naar links <b>: 10</b>.`});
+  steps.push({hl:both, say:`Je begint bij <b>${A.k}</b> en gaat naar <b>${B.k}</b>. ${B.k} staat ${k > 0 ? 'rechts: een <b>kleinere</b> maat. Daar heb je er <b>meer</b> van nodig, dus je doet <b>keer</b>.' : 'links: een <b>grotere</b> maat. Daar heb je er <b>minder</b> van nodig, dus je <b>deelt</b>.'}`});
+  let at = steps.length;
+  for(let j = 0; j < n; j++){
+    const i0 = A.i + j * Math.sign(k), i1 = i0 + Math.sign(k);
+    items.push(k > 0 ? {k:'arc', x1:cx(i0) + .32, x2:cx(i1) - .32, y:1.12, up:true, s:'×10', at, d:j * .5}
+                     : {k:'arc', x1:cx(i0) - .32, x2:cx(i1) + .32, y:1.88, up:false, s:':10', at, d:j * .5});
+  }
+  const chainTxt = Array(n).fill(op + ' 10').join('   ') + (n > 1 ? `   =   ${op} ${fmt(f)}` : '');
+  items.push({k:'txt', s:chainTxt, c:.5, w:SP * (R.u.length - 1) + 2, r:3, at, d:n * .5, cls:'sum'});
+  steps.push({hl:both, say:`Tel de sprongen: <b>${n} ${n === 1 ? 'sprong' : 'sprongen'}</b> naar ${k > 0 ? 'rechts' : 'links'}. ${n > 1 ? `${Array(n).fill(op + ' 10').join(' ')} = <b>${op} ${fmt(f)}</b>.` : `Dat is <b>${op} 10</b>.`}`});
+  /* kommaschuif in hokjes */
+  const S = shiftComma(vs, k), c0 = 1, oc = c0 + S.pre, r1 = 4.6, r2 = 6.6;
+  at = steps.length;
+  items.push({k:'cells', c:c0, r:r1, w:S.D2.length, h:1, at});
+  [...S.D].forEach((ch, i) => items.push({k:'txt', s:ch, c:oc + i, r:r1, at, d:i * .08}));
+  items.push({k:'txt', s:',', c:oc + S.ci - .5, r:r1 + .28, at, d:.3, cls:S.hasComma ? '' : 'pad'});
+  items.push({k:'txt', s:A.k, c:c0 + S.D2.length + .25, w:1, r:r1, at, cls:'unit', d:.4});
+  steps.push({say:`Zet <b>${fmtD(nn(vs))} ${A.k}</b> in hokjes: één cijfer per hokje. ${S.hasComma ? `Kijk waar de komma staat.` : `Een heel getal heeft een <b>onzichtbare komma</b> achteraan.`}`});
+  at = steps.length;
+  items.push({k:'arc', x1:oc + S.ci, x2:c0 + S.cpos, y:r1 + 1.02, up:false, s:`${op}${fmt(f)}`, at});
+  items.push({k:'cells', c:c0, r:r2, w:S.D2.length, h:1, at});
+  [...S.D2].forEach((ch, i) => {const pad = i < S.pre || i >= S.pre + S.D.length; items.push({k:'txt', s:ch, c:c0 + i, r:r2, at, d:pad ? .9 + i * .1 : .3 + i * .05, cls:pad ? 'pad' : ''});});
+  if(S.cpos < S.D2.length) items.push({k:'txt', s:',', c:c0 + S.cpos - .5, r:r2 + .28, at, d:.8});
+  items.push({k:'txt', s:B.k, c:c0 + S.D2.length + .25, w:1, r:r2, at, cls:'unit', d:1});
+  steps.push({say:`Bij <b>${op} ${fmt(f)}</b> schuift de komma <b>${n} ${n === 1 ? 'plaats' : 'plaatsen'} naar ${k > 0 ? 'rechts' : 'links'}</b>: één hokje per sprong. ${S.pre || S.post ? `Een leeg hokje wordt een <b>0</b>.` : ''}${S.pre ? ' Vooraan komt een 0 vóór de komma.' : ''}`});
+  if(S.lead || S.trail){
+    at = steps.length;
+    for(let i = 0; i < S.lead; i++) items.push({k:'line', x1:c0 + i + .2, y1:r2 + .8, x2:c0 + i + .8, y2:r2 + .2, at, cls:'strike', d:i * .2});
+    for(let i = 0; i < S.trail; i++){const cc = c0 + S.D2.length - 1 - i; items.push({k:'line', x1:cc + .2, y1:r2 + .8, x2:cc + .8, y2:r2 + .2, at, cls:'strike', d:i * .2});}
+    const zs = `${S.lead ? 'een 0 <b>vooraan</b>' : ''}${S.lead && S.trail ? ' en ' : ''}${S.trail ? (S.trail === 1 ? 'de 0 <b>achteraan, achter de komma</b>,' : 'de nullen <b>achteraan, achter de komma</b>,') : ''} ${S.lead + S.trail === 1 ? 'mag' : 'mogen'} weg: <b>${fmtD(S.res)}</b>.`;
+    steps.push({say:zs[0].toUpperCase() + zs.slice(1)});
+  }
+  steps.push({say:`Klaar! ${fmtD(nn(vs))} ${A.k} = <b>${fmtD(S.res)} ${B.k}</b>.`, hl:[{c:c0 + S.lead, r:r2, w:S.D2.length - S.lead - S.trail, h:1}]});
+  const m = autoSize({items, steps, check:toNum(S.res), nogrid:true}, 1, .4);
+  m.cols = Math.max(m.cols, SP * (R.u.length - 1) + 3);
+  return m;
+}
+
+/* ---------- 14. Tijd omrekenen: kleine tijd, grote tijd en het jaar ---------- */
+const TROWS = {
+  klein:{u:['week', 'dag', 'uur', 'minuut', 'seconde'], f:[7, 24, 60, 60], name:'kleine tijd', uitleg:'1 week = 7 dagen, 1 dag = 24 uur, 1 uur = 60 minuten en 1 minuut = 60 seconden'},
+  groot:{u:['millennium', 'eeuw', 'decennium', 'jaar'], f:[10, 10, 10], name:'grote tijd', uitleg:'1 millennium = 10 eeuwen, 1 eeuw = 10 decennia en 1 decennium = 10 jaar'}
+};
+const TSTAR = {kwartaal:4, maand:12, week:52, dag:365};
+const TPL = {week:'weken', dag:'dagen', uur:'uur', minuut:'minuten', seconde:'seconden', millennium:'millennia', eeuw:'eeuwen', decennium:'decennia', jaar:'jaar', kwartaal:'kwartalen', maand:'maanden'};
+const TNORM = {uur:'uur', uren:'uur', minuut:'minuut', minuten:'minuut', min:'minuut', seconde:'seconde', seconden:'seconde', sec:'seconde', dag:'dag', dagen:'dag', week:'week', weken:'week', jaar:'jaar', jaren:'jaar', eeuw:'eeuw', eeuwen:'eeuw', decennium:'decennium', decennia:'decennium', millennium:'millennium', millennia:'millennium', kwartaal:'kwartaal', kwartalen:'kwartaal', maand:'maand', maanden:'maand'};
+const tw = (v, u) => `${fmtD(String(v))} ${toNum(v) === 1 ? u : TPL[u]}`;
+const exact3 = x => Math.abs(x * 1000 - Math.round(x * 1000)) < 1e-6;
+function timeRoute(fu, tu){
+  fu = TNORM[fu] || fu; tu = TNORM[tu] || tu;
+  for(const [id, R] of Object.entries(TROWS)){const a = R.u.indexOf(fu), b = R.u.indexOf(tu); if(a >= 0 && b >= 0 && a !== b) return {id, R, a, b, fu, tu};}
+  if(fu === 'jaar' && TSTAR[tu]) return {id:'ster', fu, tu};
+  if(tu === 'jaar' && TSTAR[fu]) return {id:'ster', fu, tu};
+  return null;
+}
+function mTijd(vs, fu, tu, extra){
+  const rt = timeRoute(fu, tu);
+  if(!rt) throw 'Deze tijdmaten staan niet in één rij.';
+  fu = rt.fu; tu = rt.tu;
+  const items = [], steps = [], hops = [];
+  let calcR;
+  if(rt.id === 'ster'){
+    const J = {x:7, y:3.5}, POS = {kwartaal:{x:7, y:.6}, maand:{x:12.6, y:3.5}, week:{x:7, y:6.4}, dag:{x:1.4, y:3.5}};
+    const put = (u, p, cls) => items.push({k:'txt', s:u, c:p.x - 1.2, w:2.4, r:p.y - .5, at:0, cls});
+    put('jaar', J, 'unit unitb');
+    const arrows = (u, at, cls) => {
+      const T = POS[u], dx = T.x - J.x, dy = T.y - J.y, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, px = -uy, py = ux;
+      const rJ = Math.abs(ux) > .5 ? 1.25 : .45, rT = Math.abs(ux) > .5 ? 1.35 : .45;
+      const s1 = {x:J.x + ux * rJ, y:J.y + uy * rJ}, s2 = {x:T.x - ux * rT, y:T.y - uy * rT}, mx = (s1.x + s2.x) / 2, my = (s1.y + s2.y) / 2, o = .28;
+      items.push({k:'qarc', x1:s1.x + px * o, y1:s1.y + py * o, x2:s2.x + px * o, y2:s2.y + py * o, cx:mx + px * .75, cy:my + py * .75, s:'×' + TSTAR[u], lx:mx + px * 1.15, ly:my + py * 1.15 + .1, at, cls, until:cls ? 1 : undefined});
+      items.push({k:'qarc', x1:s2.x - px * o, y1:s2.y - py * o, x2:s1.x - px * o, y2:s1.y - py * o, cx:mx - px * .75, cy:my - py * .75, s:':' + TSTAR[u], lx:mx - px * 1.15, ly:my - py * 1.15 + .1, at, cls, until:cls ? 1 : undefined});
+    };
+    Object.entries(POS).forEach(([u, p]) => {put(u, p, 'unit'); arrows(u, 0, 'arcf');});
+    steps.push({say:`Het <b>jaar</b> staat in het midden. 1 jaar = 4 kwartalen = 12 maanden = 52 weken = 365 dagen. Je springt direct van het jaar naar de andere maat, of terug.`});
+    const other = fu === 'jaar' ? tu : fu, hl = [{c:J.x - 1.2, r:J.y - .5, w:2.4, h:1}, {c:POS[other].x - 1.2, r:POS[other].y - .5, w:2.4, h:1}];
+    steps.push({hl, say:`Je gaat van <b>${fu}</b> naar <b>${tu}</b>. ${fu === 'jaar' ? `Een ${tu} is kleiner dan een jaar, dus je krijgt er <b>meer</b>: <b>keer</b>.` : `Een jaar is groter, dus je krijgt er <b>minder</b>: <b>delen</b>.`}`});
+    hops.push({u0:fu, u1:tu, f:TSTAR[other], op:fu === 'jaar' ? '×' : ':', draw:at => arrows(other, at, ''), hl});
+    calcR = 8;
+  } else {
+    const R = rt.R, SP = 3, cx = i => 2 + SP * i, dir = Math.sign(rt.b - rt.a);
+    R.u.forEach((u, i) => items.push({k:'txt', s:u, c:cx(i) - 1.2, w:2.4, r:1, at:0, cls:'unit', d:i * .08}));
+    for(let i = 0; i + 1 < R.u.length; i++){
+      items.push({k:'arc', x1:cx(i) + .75, x2:cx(i + 1) - .75, y:1.12, up:true, s:'×' + R.f[i], at:0, cls:'arcf', until:1});
+      items.push({k:'arc', x1:cx(i + 1) - .75, x2:cx(i) + .75, y:1.88, up:false, s:':' + R.f[i], at:0, cls:'arcf', until:1});
+    }
+    steps.push({say:`Dit is de rij voor <b>${R.name}</b>. Let op: de getallen bij de pijlen zijn niet steeds 10. ${R.uitleg}.`});
+    const hl = [{c:cx(rt.a) - 1.2, r:1, w:2.4, h:1}, {c:cx(rt.b) - 1.2, r:1, w:2.4, h:1}];
+    steps.push({hl, say:`Je gaat van <b>${fu}</b> naar <b>${tu}</b>. ${dir > 0 ? `Naar rechts: een <b>kleinere</b> maat, dus je krijgt er <b>meer</b>. Je doet <b>keer</b>.` : `Naar links: een <b>grotere</b> maat, dus je krijgt er <b>minder</b>. Je <b>deelt</b>.`}`});
+    for(let i = rt.a; i !== rt.b; i += dir){
+      const i1 = i + dir, f = R.f[Math.min(i, i1)], op = dir > 0 ? '×' : ':';
+      hops.push({u0:R.u[i], u1:R.u[i1], f, op, hl, draw:at => items.push(dir > 0 ? {k:'arc', x1:cx(i) + .75, x2:cx(i1) - .75, y:1.12, up:true, s:'×' + f, at} : {k:'arc', x1:cx(i) - .75, x2:cx(i1) + .75, y:1.88, up:false, s:':' + f, at})});
+    }
+    calcR = 3.3;
+  }
+  let cur = toNum(vs), curS = nn(String(vs));
+  hops.forEach((h, j) => {
+    const nx = h.op === '×' ? cur * h.f : cur / h.f;
+    if(!exact3(nx)) throw 'Deze uitkomst komt niet mooi uit.';
+    const nxS = fmtN(nx), at = steps.length, r = calcR + j * 1.25;
+    h.draw(at);
+    items.push({k:'txt', s:`${fmtD(curS)} ${h.op} ${h.f} = ${fmtD(nxS)} ${toNum(nxS) === 1 ? h.u1 : TPL[h.u1]}`, c:1, w:.001, r, at, cls:'calc ls', d:.3});
+    steps.push({hl:h.hl, say:`Van <b>${h.u0}</b> naar <b>${h.u1}</b>: 1 ${h.u0} = ${h.f} ${TPL[h.u1]}, dus <b>${h.op} ${h.f}</b>. ${fmtD(curS)} ${h.op} ${h.f} = <b>${fmtD(nxS)}</b>.`});
+    cur = nx; curS = nxS;
+  });
+  if(extra){
+    const at = steps.length, r = calcR + hops.length * 1.25, tot = fmtN(cur + toNum(extra));
+    items.push({k:'txt', s:`${fmtD(curS)} + ${fmtD(nn(String(extra)))} = ${fmtD(tot)} ${TPL[tu]}`, c:1, w:.001, r, at, cls:'calc ls', d:.3});
+    steps.push({say:`Tel de <b>${tw(extra, tu)}</b> er nog bij: ${fmtD(curS)} + ${fmtD(nn(String(extra)))} = <b>${fmtD(tot)}</b>.`});
+    curS = tot; cur = toNum(tot);
+  }
+  steps.push({say:`Klaar! ${tw(nn(String(vs)), fu)}${extra ? ` en ${tw(extra, tu)}` : ''} = <b>${tw(curS, tu)}</b>.`});
+  return autoSize({items, steps, check:cur, nogrid:true}, 1, .4);
+}
+
+/* ---------- 15. Tijdlijn: hoelang duurt het, of hoe laat is het afgelopen? ---------- */
+const tmin = s => {const [h, m] = String(s).replace(':', '.').split('.'); return Number(h) * 60 + Number(m || 0);};
+const tstr = x => {x = ((x % 1440) + 1440) % 1440; return `${Math.floor(x / 60)}.${String(x % 60).padStart(2, '0')}`;};
+const durS = m => m >= 60 ? `${Math.floor(m / 60)} uur${m % 60 ? ` en ${m % 60} min` : ''}` : `${m} min`;
+const durW = m => m >= 60 ? `${Math.floor(m / 60)} uur${m % 60 ? ` en ${m % 60} minuten` : ''}` : `${m} minuten`;
+function mTijdlijn(args){
+  const s = tmin(args[0]), plus = args[1] === '+', jumps = [];
+  let e;
+  if(plus){
+    const H = Number(args[2]) || 0, M = Number(args[3]) || 0; let t = s;
+    if(H){jumps.push({m:H * 60, kind:'uur'}); t += H * 60;}
+    if(M){const toH = (60 - t % 60) % 60; if(toH && M > toH){jumps.push({m:toH, kind:'heel'}); jumps.push({m:M - toH, kind:'rest'});} else jumps.push({m:M, kind:'rest'});}
+    e = s + H * 60 + M;
+  } else {
+    e = tmin(args[1]); if(e <= s) e += 1440;
+    let t = s; const toH = (60 - t % 60) % 60;
+    if(toH && t + toH <= e){jumps.push({m:toH, kind:'heel'}); t += toH;}
+    const hrs = Math.floor((e - t) / 60);
+    if(hrs && t < 1440 && t + hrs * 60 > 1440){const a1 = 1440 - t; jumps.push({m:a1, kind:'uur'}, {m:hrs * 60 - a1, kind:'uur'}); t += hrs * 60;}
+    else if(hrs){jumps.push({m:hrs * 60, kind:'uur'}); t += hrs * 60;}
+    if(e - t) jumps.push({m:e - t, kind:'rest'});
+  }
+  if(!jumps.length) throw 'Geen tijd.';
+  const items = [], steps = [], Y = 2.5;
+  let x = 1.6, t = s;
+  const tick = (xx, time, at) => {items.push({k:'line', x1:xx, y1:Y - .22, x2:xx, y2:Y + .22, at, cls:'tick'}); items.push({k:'txt', s:tstr(time), c:xx - 1, w:2, r:Y - .05, at, cls:'unit', d:.3});};
+  const W = jumps.map(j => j.m >= 60 ? 4.2 : 3.4), total = W.reduce((a, b) => a + b, 0);
+  items.push({k:'line', x1:.8, y1:Y, x2:1.6 + total + .8, y2:Y, at:0, cls:'tl'});
+  tick(x, t, 0);
+  steps.push({say:plus ? `Teken een <b>tijdlijn</b>. Het begint om <b>${tstr(s)}</b> en duurt ${durW(e - s)}. Je telt de tijd er in stukjes bij.` : `Teken een <b>tijdlijn</b>. Je begint om <b>${tstr(s)}</b> en je wilt naar <b>${tstr(e)}</b>. Spring in handige stukjes.`});
+  jumps.forEach((j, i) => {
+    const at = steps.length, x2 = x + W[i], t2 = t + j.m;
+    items.push({k:'arc', x1:x + .15, x2:x2 - .15, y:Y - .3, up:true, s:'+' + durS(j.m), at});
+    tick(x2, t2, at);
+    const mid = t2 % 1440 === 0 ? ' (middernacht)' : '';
+    steps.push({say: j.kind === 'heel' ? `Spring eerst naar het <b>hele uur</b>: van ${tstr(t)} naar ${tstr(t2)}${mid} is <b>${durW(j.m)}</b>.`
+      : j.kind === 'uur' ? `${plus ? 'Tel eerst de <b>hele uren</b> erbij' : 'Spring nu <b>hele uren</b>'}: van ${tstr(t)} naar ${tstr(t2)}${mid} is <b>${durW(j.m)}</b>.`
+      : `${plus ? 'Dan de minuten' : 'Dan de laatste minuten'}: van ${tstr(t)} naar ${tstr(t2)} is <b>${durW(j.m)}</b>.`});
+    x = x2; t = t2;
+  });
+  if(plus){
+    steps.push({say:`Klaar! Het is afgelopen om <b>${tstr(e)} uur</b>.`, hl:[{c:x - 1, r:Y - .05, w:2, h:1}]});
+    return autoSize({items, steps, check:tstr(e), nogrid:true}, 1, .6);
+  }
+  const at = steps.length, minSum = jumps.filter(j => j.kind !== 'uur').reduce((a, j) => a + j.m, 0);
+  if(jumps.length > 1) items.push({k:'txt', s:`${jumps.map(j => durS(j.m)).join(' + ')} = ${durS(e - s)}`, c:.5, w:total + 2, r:Y + 1.3, at, cls:'sum', d:.3});
+  if(jumps.length > 1) steps.push({say:`Tel de sprongen op: ${jumps.map(j => durW(j.m)).join(' + ')}.${minSum >= 60 ? ` De minuten samen zijn ${minSum} minuten = ${durW(minSum)}.` : ''} Samen <b>${durW(e - s)}</b>.`});
+  steps.push({say:`Klaar! Van ${tstr(s)} tot ${tstr(e)} is <b>${durW(e - s)}</b>${e - s >= 60 ? ` (= ${e - s} minuten)` : ''}.`});
+  return autoSize({items, steps, check:e - s, nogrid:true}, 1, .6);
+}
+/* twee maten optellen: eerst dezelfde maat, dan optellen */
+function maatOptellen(a, ua, b, ub, tu){
+  const list = [], vals = [];
+  for(const [v, u] of [[a, ua], [b, ub]]){
+    const k = metricFactor(u, tu);
+    if(k === null) return null;
+    if(k){list.push(['mt', v, u, tu]); vals.push(shiftComma(v, k).res);} else vals.push(nn(v));
+  }
+  list.push(['ha', vals[0], '+', vals[1]]);
+  return list;
+}
+
 /* ---------- bouw een model uit een spec ---------- */
 const BUILD = {
   opt:a => mOptellen(a[0]), af:a => mAftrekken(a[0], a[1]), keer:a => mKeer(a[0], a[1]), del:a => mDelen(a[0], a[1], a[2] || 'rest'),
   br:a => mBreuk(a[0], a[1], a[2]), ver:a => mVereenv(a[0], a[1]), deel:a => mDeelVan(a[0], a[1], a[2]), vh:a => mVerhouding(a[0], a[1], a[2], a[3], a[4]),
-  pr:a => mProcent(a[0], a[1], a[2] || 'van'), om:a => mOmrekenen(a[0], a[1]), vr:a => mVoorrang(a[0]), ha:a => mHandig(a[0], a[1], a[2])
+  pr:a => mProcent(a[0], a[1], a[2] || 'van'), om:a => mOmrekenen(a[0], a[1]), vr:a => mVoorrang(a[0]), ha:a => mHandig(a[0], a[1], a[2]),
+  mt:a => mMaat(a[0], a[1], a[2]), tm:a => mTijd(a[0], a[1], a[2], a[3]), tl:a => mTijdlijn(a)
 };
 function buildList(an){
   const list = Array.isArray(an[0]) ? an : [an];
@@ -2003,12 +2231,20 @@ function parseSpec(q){
     return {an:[['opt', v], ['del', String(sum), v.length, sum % v.length ? 'komma' : 'rest']], w:'<b>Gemiddelde</b>: tel alles op en <b>deel</b> door het aantal getallen.', s:`${v.join(' + ')} en daarna ${sum} : ${v.length}`};
   }
   if((m = t.match(/^\(?\d+ [+−×:] \(?\d+\)? [+−×:] \d+\)? =$/)) && /[×:]/.test(t)) return {an:['vr', t.replace(/ =$/, '')]};
-  const UN = {ml:1, cl:10, dl:100, liter:1000, mm:1, cm:10, dm:100, m:1000, km:1e6, g:1, kg:1000};
-  if((m = t.match(/^([\d ,]+) (ml|cl|dl|liter|mm|cm|dm|m|km|g|kg) = … (ml|cl|dl|liter|mm|cm|dm|m|km|g|kg)$/))){
-    const r = UN[m[2]] / UN[m[3]], v = nn(m[1]);
-    return r >= 1 ? {an:['ha', v, '*', String(r)], w:`1 ${m[2]} = ${fmt(r)} ${m[3]}: <b>keer ${fmt(r)}</b>.`, s:`${v} × ${fmt(r)}`}
-                  : {an:['ha', v, ':', String(1 / r)], w:`1 ${m[3]} = ${fmt(1 / r)} ${m[2]}: <b>gedeeld door ${fmt(1 / r)}</b>.`, s:`${v} : ${fmt(1 / r)}`};
+  const MU = '(km|hm|dam|m|dm|cm|mm|kg|hg|dag|g|dg|cg|mg|kl|hl|dal|liter|l|dl|cl|ml|kL|hL|daL|L|dL|cL|mL)';
+  if((m = t.match(new RegExp('^([\\d ,]+) ' + MU + ' = … ' + MU + '$'))) && metricFactor(m[2], m[3])){
+    const k = metricFactor(m[2], m[3]), f = fmt(10 ** Math.abs(k));
+    return {an:['mt', nn(m[1]), m[2], m[3]], w:`Van ${m[2]} naar ${m[3]}: zoek ze op in de <b>maten-rij</b> en tel de sprongen.`, s:`${fmtD(nn(m[1]))} ${k > 0 ? '×' : ':'} ${f}`};
   }
+  if((m = t.match(new RegExp('^([\\d ,]+) ' + MU + ' \\+ ([\\d ,]+) ' + MU + ' = … ' + MU + '$')))){
+    const an = maatOptellen(nn(m[1]), m[2], nn(m[3]), m[4], m[5]);
+    if(an) return {an, w:`Je kunt alleen optellen als het <b>dezelfde maat</b> is. Reken eerst om naar ${m[5]}, dan optellen.`, s:`eerst omrekenen naar ${m[5]}, dan +`};
+  }
+  const TU = '(weken|week|dagen|dag|uur|uren|minuten|minuut|seconden|seconde|millennia|millennium|eeuwen|eeuw|decennia|decennium|jaren|jaar|kwartalen|kwartaal|maanden|maand)';
+  if((m = t.match(/^(\d+) uur en (\d+) minuten = … minuten$/))) return {an:['tm', m[1], 'uur', 'minuut', m[2]], w:'Reken eerst de <b>hele uren</b> om naar minuten (1 uur = 60 minuten). Tel daarna de losse minuten erbij.', s:`${m[1]} × 60 + ${m[2]}`};
+  if((m = t.match(new RegExp('^([\\d ,]+) ' + TU + ' = … ' + TU + '$'))) && timeRoute(TNORM[m[2]], TNORM[m[3]])) return {an:['tm', nn(m[1]), TNORM[m[2]], TNORM[m[3]]], w:`Zoek ${TNORM[m[2]]} en ${TNORM[m[3]]} op in de rij met tijdmaten en spring stap voor stap.`, s:''};
+  if((m = t.match(/begint om (\d{1,2}[.:]\d\d) uur en eindigt om (\d{1,2}[.:]\d\d) uur/))) return {an:['tl', m[1], m[2]], w:'Je wilt weten <b>hoelang</b> het duurt: van de begintijd naar de eindtijd. Maak een <b>tijdlijn</b> en spring in handige stukjes.', s:`van ${m[1]} naar ${m[2]}`};
+  if((m = t.match(/begint om (\d{1,2}[.:]\d\d) uur en duurt (\d+) uur en (\d+) minuten/))) return {an:['tl', m[1], '+', +m[2], +m[3]], w:'Je weet hoe laat het begint en hoelang het duurt. <b>Tel de tijd erbij</b> op een tijdlijn.', s:`${m[1]} + ${m[2]} uur en ${m[3]} minuten`};
   return null;
 }
 
@@ -2062,6 +2298,7 @@ function open(q){
   ov.addEventListener('click', e => {if(e.target === ov || e.target.closest('.anx')) close();});
   document.addEventListener('keydown', onKey);
   draw();
+  if(P.part === 0) play();
   setTimeout(wakeSync, 0);
 }
 function onKey(e){if(e.key === 'Escape') close();}
@@ -2078,7 +2315,11 @@ function draw(){
   if(P.part === -1){
     body.innerHTML = `<div class="anctx"><div class="anq">Welke som moet je maken?</div><p>${sp.w}</p>${sp.s ? `<div class="ansum">De som: <b>${esc(sp.s)}</b></div>` : ''}</div>
     <div class="anctrl"><span></span><button class="pri" id="anGo">▶ Laat de som zien</button></div>`;
-    body.querySelector('#anGo').addEventListener('click', () => {P.part = 0; P.idx = 0; draw(); play();});
+    const me = P, go = () => {if(P !== me || P.part !== -1) return; clearTimeout(P.timer); stopSpeech(); P.part = 0; P.idx = 0; draw(); play();};
+    body.querySelector('#anGo').addEventListener('click', go);
+    clearTimeout(P.timer);
+    if(P.snd) pSpeak(sp.w + (sp.s ? ` De som: ${sp.s}.` : ''), () => {if(P === me && P.part === -1) P.timer = setTimeout(go, 600);});
+    else P.timer = setTimeout(go, stepMs(sp.w + (sp.s || '')));
     return;
   }
   body.innerHTML = `${n > 1 ? `<div class="anpart">Som ${P.part + 1} van ${n}</div>` : ''}
@@ -2112,7 +2353,7 @@ function show(animate){
   P.ov.querySelector('#anNext')?.addEventListener('click', () => {P.part++; P.idx = 0; draw(); play();});
   P.ov.querySelector('#anDone')?.addEventListener('click', close);
   if(P.playing){
-    if(P.snd){const me = P; pSpeak(st.say, () => {if(P === me && P.playing) schedule(Math.min(1600, 500 + 12 * plain(st.say).length));});}
+    if(P.snd){const me = P; pSpeak(st.say, () => {if(P === me && P.playing) schedule(Math.min(1100, 300 + 8 * plain(st.say).length));});}
     else schedule(stepMs(st.say));
   } else if(P.snd && animate) pSpeak(st.say, () => {});
 }
